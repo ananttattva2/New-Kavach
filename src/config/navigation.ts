@@ -22,13 +22,11 @@ export interface NavigationItem {
 }
 
 const ALL_ROLES = USER_ROLES;
-const INTERNAL_ROLES: readonly UserRole[] = ["Super Admin", "Admin", "Auditor", "Manager", "Compliance Team"];
 const ADMIN_ROLES: readonly UserRole[] = ["Super Admin", "Admin"];
 const NON_SUPPLIER_ROLES: readonly UserRole[] = USER_ROLES.filter((role) => role !== "Supplier");
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
   { label: "Dashboard", icon: "dashboard", href: "/dashboard", available: true, allowedRoles: NON_SUPPLIER_ROLES, requiredPermission: "dashboard.view" },
-  { label: "All Client", icon: "clients", available: false, allowedRoles: INTERNAL_ROLES, requiredPermission: "clients.view" },
   {
     label: "Audit",
     icon: "audit",

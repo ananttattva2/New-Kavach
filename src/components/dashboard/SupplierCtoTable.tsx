@@ -22,6 +22,7 @@ type Props = {
   componentRows: ComponentDetailRow[];
   supplierRows: SupplierDetailRow[];
   initialRows?: SupplierCtoRow[];
+  onSaved?: (rows: SupplierCtoRow[]) => void;
   readOnly?: boolean;
 };
 
@@ -38,7 +39,7 @@ function isCtoExpired(validUpto: string): boolean {
   return date.getTime() < Date.now();
 }
 
-export default function SupplierCtoTable({ registrationId, plantId, finishedGoodRows, componentRows, supplierRows, initialRows, readOnly = false }: Props) {
+export default function SupplierCtoTable({ registrationId, plantId, finishedGoodRows, componentRows, supplierRows, initialRows, onSaved, readOnly = false }: Props) {
   const supplierSources = useMemo(
     () => buildSupplierSources(finishedGoodRows, componentRows, supplierRows),
     [finishedGoodRows, componentRows, supplierRows],
@@ -97,6 +98,7 @@ export default function SupplierCtoTable({ registrationId, plantId, finishedGood
       if (!response.ok) throw new Error(result.error || "The supplier CTO details could not be saved.");
       setRows(normalized);
       setSavedRows(normalized);
+      onSaved?.(normalized);
       messageApi.success(successMessage);
       return true;
     } catch (error) {

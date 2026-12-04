@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { LuArrowRight, LuBuilding2, LuCircleCheck, LuCircleX, LuClipboardList, LuFactory, LuFileBadge, LuIndianRupee, LuPackage, LuRecycle, LuShieldCheck, LuShoppingCart, LuTarget, LuUserCheck, LuUserX, LuUsers } from "react-icons/lu";
 import type { ReactNode } from "react";
 import AnimatedFigure from "@/components/dashboard/AnimatedFigure";
@@ -22,6 +22,13 @@ const percent = (value: number, total: number) => total > 0 ? `${format(value / 
 const emptyVolumes = () => ({ purchase: 0, recycled: 0, virgin: 0, recycledAmount: 0, virginAmount: 0 });
 type Volumes = ReturnType<typeof emptyVolumes>;
 type SummaryGroup = Volumes & { suppliers: Set<string> };
+
+function supplierRegistrationStatus(statuses: ReadonlySet<string>) {
+  // Match the Supplier CTO check when component records disagree.
+  if (statuses.has("Registered")) return "Registered";
+  if (statuses.has("Unregistered")) return "Unregistered";
+  return "Status unavailable";
+}
 
 export function collectAudit(registration: IPiboRegistration, registrationId: string) {
   const total = emptyVolumes();
@@ -174,7 +181,7 @@ export function collectAudit(registration: IPiboRegistration, registrationId: st
 
   const supplierRows: SupplierReportRow[] = [...suppliers].map(([id, { name, states, statuses, products }]) => ({
     id, name, states: [...states].sort(), products,
-    status: statuses.size > 1 ? "Mixed status" : [...statuses][0] ?? "Status unavailable",
+    status: supplierRegistrationStatus(statuses),
   })).sort((a, b) => a.name.localeCompare(b.name));
   const registered = supplierRows.filter((row) => row.status === "Registered").length;
   const unregistered = supplierRows.filter((row) => row.status === "Unregistered").length;
@@ -204,7 +211,7 @@ export function collectAudit(registration: IPiboRegistration, registrationId: st
       virgin: volumes.virgin,
       skuCount: details.skus.size,
       suppliers: [...details.suppliers].map(([id, { name, statuses }]) => ({
-        id, name, skus: skusByStateSupplier.get(JSON.stringify([state, id])) ?? [], status: statuses.size > 1 ? "Mixed status" : [...statuses][0] ?? "Status unavailable",
+        id, name, skus: skusByStateSupplier.get(JSON.stringify([state, id])) ?? [], status: supplierRegistrationStatus(statuses),
       })).sort((a, b) => a.name.localeCompare(b.name)),
       plants: [...details.plantIds].flatMap((id) => {
         const plant = plants.get(id);
@@ -294,20 +301,20 @@ export default function ClientComplianceReport({ registration, registrationId, c
   const quantity = (value: number) => hasPurchases ? format(value) : "—";
   const metrics = [
     ["Total SKUs", audit.skuCount, LuPackage, "navy", "all"],
-    ["Compliant SKUs", audit.compliant, LuCircleCheck, "green", "Compliant"],
+    ["Compliant SKUs", audit.compliant, LuCircleCheck, "indigo", "Compliant"],
     ["Non-compliant SKUs", audit.nonCompliant, LuCircleX, "red", "Non-compliant"],
     ["Total suppliers", audit.suppliers, LuUsers, "blue", "suppliers"],
-    ["Registered suppliers", audit.registered, LuUserCheck, "green", "Registered"],
+    ["Registered suppliers", audit.registered, LuUserCheck, "indigo", "Registered"],
     ["Unregistered suppliers", audit.unregistered, LuUserX, "red", "Unregistered"],
     ["Annual purchase (MT)", hasPurchases ? total.purchase : "—", LuShoppingCart, "blue"],
-    ["Recycled target qty (MT)", targets ? targets.recycled : "Unavailable", LuRecycle, "green"],
+    ["Recycled target qty (MT)", targets ? targets.recycled : "Unavailable", LuRecycle, "indigo"],
     ["Virgin target qty (MT)", targets ? targets.virgin : "Unavailable", LuTarget, "blue"],
-    ["Recycled amount (₹)", hasPurchases ? total.recycledAmount : "—", LuIndianRupee, "green"],
+    ["Recycled amount (₹)", hasPurchases ? total.recycledAmount : "—", LuIndianRupee, "indigo"],
     ["Virgin amount (₹)", hasPurchases ? total.virginAmount : "—", LuIndianRupee, "blue"],
   ] as const;
   const metricTones = {
     navy: "bg-slate-100 text-[#102653] dark:bg-slate-700 dark:text-blue-100",
-    green: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
+    indigo: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-200",
     red: "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300",
     blue: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300",
   };
@@ -407,7 +414,7 @@ export default function ClientComplianceReport({ registration, registrationId, c
                 ))}
               </div>
             </Panel>
-            <Panel tone="performance" title="Summary Dashboard">
+            <Panel tone="profile" title="Summary Dashboard">
               <div className="@container">
                 <div className="report-metrics grid grid-cols-2 gap-2 p-3 @min-[520px]:grid-cols-12">
                   {metrics.map(([label, value, MetricIcon, tone, filter], index) => {

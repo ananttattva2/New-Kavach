@@ -21,6 +21,7 @@ type Props = {
   finishedGoodRows: FinishedGoodRow[];
   componentRows: ComponentDetailRow[];
   initialRows: PcrContentRow[];
+  onSaved?: (rows: PcrContentRow[]) => void;
   readOnly?: boolean;
 };
 
@@ -71,7 +72,7 @@ const formatNumber = (value: number) => {
   return String(rounded);
 };
 
-export default function PcrContentTable({ registrationId, plantId, companyName, finishedGoodRows, componentRows, initialRows, readOnly = false }: Props) {
+export default function PcrContentTable({ registrationId, plantId, companyName, finishedGoodRows, componentRows, initialRows, onSaved, readOnly = false }: Props) {
   const [rows, setRows] = useState<PcrContentRow[]>(() => initialRows.map(hydrateRow));
   const [savedRows, setSavedRows] = useState<PcrContentRow[]>(() => initialRows.map(hydrateRow));
   const [saving, setSaving] = useState(false);
@@ -131,6 +132,7 @@ export default function PcrContentTable({ registrationId, plantId, companyName, 
       if (!response.ok) throw new Error(result.error || "The table could not be saved.");
       setRows(nextRows);
       setSavedRows(nextRows);
+      onSaved?.(nextRows);
       messageApi.success(successMessage);
       return true;
     } catch (error) {

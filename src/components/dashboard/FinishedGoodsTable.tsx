@@ -35,6 +35,8 @@ type Props = {
   financialYear: string;
   initialRows: FinishedGoodRow[];
   initialImportFiles: ProductComplianceImportFile[];
+  onWorkbookUploaded?: (file: ProductComplianceImportFile) => void;
+  onSaved?: (rows: FinishedGoodRow[]) => void;
   readOnly?: boolean;
 };
 
@@ -111,7 +113,7 @@ function hydrateRow(row: FinishedGoodRow): FinishedGoodRow {
   };
 }
 
-export default function FinishedGoodsTable({ registrationId, plantId, plantName, companyName, financialYear, initialRows, initialImportFiles, readOnly = false }: Props) {
+export default function FinishedGoodsTable({ registrationId, plantId, plantName, companyName, financialYear, initialRows, initialImportFiles, onWorkbookUploaded, onSaved, readOnly = false }: Props) {
   const [rows, setRows] = useState<FinishedGoodRow[]>(() => initialRows.map(hydrateRow));
   const [savedRows, setSavedRows] = useState<FinishedGoodRow[]>(() => initialRows.map(hydrateRow));
   const [importFiles, setImportFiles] = useState<ProductComplianceImportFile[]>(initialImportFiles);
@@ -220,6 +222,7 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
       if (!response.ok) throw new Error(result.error || "The table could not be saved.");
       setRows(nextRows);
       setSavedRows(nextRows);
+      onSaved?.(nextRows);
       messageApi.success(successMessage);
       return true;
     } catch (error) {
@@ -322,14 +325,16 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
 
       const importId = crypto.randomUUID();
       const uploadedWorkbook = await uploadFile(file, `excel-${importId}`);
-      setImportFiles((current) => [...current, {
+      const importFile: ProductComplianceImportFile = {
         id: importId,
         fileId: uploadedWorkbook.fileId,
         fileName: uploadedWorkbook.fileName,
         contentType: uploadedWorkbook.contentType,
         size: uploadedWorkbook.size,
         uploadedAt: new Date().toISOString(),
-      }]);
+      };
+      setImportFiles((current) => [...current, importFile]);
+      onWorkbookUploaded?.(importFile);
 
       const text = (value: unknown) => String(value ?? "").trim();
       const choice = (value: unknown): CodeGenerationChoice => text(value).toLowerCase() === "yes" ? "Yes" : "No";

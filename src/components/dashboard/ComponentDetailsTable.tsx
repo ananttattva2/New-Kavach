@@ -20,6 +20,7 @@ type Props = {
   plantId: string;
   finishedGoodRows: FinishedGoodRow[];
   initialRows: ComponentDetailRow[];
+  onSaved?: (rows: ComponentDetailRow[]) => void;
   readOnly?: boolean;
   supplierEditMode?: boolean;
 };
@@ -84,7 +85,7 @@ function normalizeRows(raw: ComponentDetailRow[]): ComponentDetailRow[] {
   });
 }
 
-export default function ComponentDetailsTable({ registrationId, plantId, finishedGoodRows, initialRows, readOnly = false, supplierEditMode = false }: Props) {
+export default function ComponentDetailsTable({ registrationId, plantId, finishedGoodRows, initialRows, onSaved, readOnly = false, supplierEditMode = false }: Props) {
   const [rows, setRows] = useState<ComponentDetailRow[]>(() => normalizeRows(initialRows));
   const [savedRows, setSavedRows] = useState<ComponentDetailRow[]>(() => normalizeRows(initialRows));
   const [saving, setSaving] = useState(false);
@@ -176,6 +177,7 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
       if (!response.ok) throw new Error(result.error || "The table could not be saved.");
       setRows(nextRows);
       setSavedRows(nextRows);
+      onSaved?.(nextRows);
       messageApi.success(successMessage);
       return true;
     } catch (error) {

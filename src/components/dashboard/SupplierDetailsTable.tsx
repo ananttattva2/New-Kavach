@@ -17,6 +17,7 @@ type Props = {
   finishedGoodRows: FinishedGoodRow[];
   componentRows: ComponentDetailRow[];
   initialRows?: SupplierDetailRow[];
+  onSaved?: (rows: SupplierDetailRow[]) => void;
   readOnly?: boolean;
   supplierEditMode?: boolean;
 };
@@ -104,7 +105,7 @@ function normalizeDate(value: unknown): string {
   return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
 }
 
-export default function SupplierDetailsTable({ registrationId, plantId, finishedGoodRows, componentRows, initialRows, readOnly = false, supplierEditMode = false }: Props) {
+export default function SupplierDetailsTable({ registrationId, plantId, finishedGoodRows, componentRows, initialRows, onSaved, readOnly = false, supplierEditMode = false }: Props) {
   const sources = useMemo(() => buildSources(finishedGoodRows, componentRows), [finishedGoodRows, componentRows]);
   const sourceById = useMemo(() => new Map(sources.map((source) => [source.id, source])), [sources]);
   const [rows, setRows] = useState<SupplierDetailRow[]>(() => getInitialRows(sources, initialRows, supplierEditMode));
@@ -161,6 +162,7 @@ export default function SupplierDetailsTable({ registrationId, plantId, finished
       const saved = (result.rows ?? nextRows) as SupplierDetailRow[];
       setRows(saved);
       setSavedRows(saved);
+      onSaved?.(saved);
       messageApi.success(successMessage);
       return true;
     } catch (error) {

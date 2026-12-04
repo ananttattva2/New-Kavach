@@ -54,6 +54,12 @@ export default function ProductComplianceWorkspace({ registrationId, plantId, pl
     : PRODUCT_COMPLIANCE_TABS;
   const [activeModule, setActiveModule] = useState<WorkspaceModule>("product-compliance");
   const [activeTab, setActiveTab] = useState<ProductComplianceTab>(() => supplierView ? "suppliers" : "finished-goods");
+  const [finishedGoodRows, setFinishedGoodRows] = useState(initialRows);
+  const [importFiles, setImportFiles] = useState(initialImportFiles);
+  const [componentRows, setComponentRows] = useState(initialComponentRows);
+  const [pcrRows, setPcrRows] = useState(initialPcrRows);
+  const [supplierRows, setSupplierRows] = useState(initialSupplierRows ?? []);
+  const [supplierCtoRows, setSupplierCtoRows] = useState(initialSupplierCtoRows ?? []);
   const selectedTab = activeModule === "fg-sku-audit"
     ? FG_SKU_AUDIT_SECTION
     : visibleTabs.find((tab) => tab.id === activeTab) ?? visibleTabs[0];
@@ -115,10 +121,10 @@ export default function ProductComplianceWorkspace({ registrationId, plantId, pl
             <FgSkuAuditTable
               registrationId={registrationId}
               plantId={plantId}
-              finishedGoodRows={initialRows}
-              componentRows={initialComponentRows}
-              supplierRows={initialSupplierRows ?? []}
-              pcrRows={initialPcrRows}
+              finishedGoodRows={finishedGoodRows}
+              componentRows={componentRows}
+              supplierRows={supplierRows}
+              pcrRows={pcrRows}
               initialData={initialFgSkuAudit}
               readOnly={readOnly}
             />
@@ -129,16 +135,19 @@ export default function ProductComplianceWorkspace({ registrationId, plantId, pl
               plantName={plantName}
               companyName={companyName}
               financialYear={financialYear}
-              initialRows={initialRows}
-              initialImportFiles={initialImportFiles}
+              initialRows={finishedGoodRows}
+              initialImportFiles={importFiles}
+              onSaved={setFinishedGoodRows}
+              onWorkbookUploaded={(file) => setImportFiles((previous) => [...previous, file])}
               readOnly={readOnly}
             />
           ) : activeTab === "components" ? (
             <ComponentDetailsTable
               registrationId={registrationId}
               plantId={plantId}
-              finishedGoodRows={initialRows}
-              initialRows={initialComponentRows}
+              finishedGoodRows={finishedGoodRows}
+              initialRows={componentRows}
+              onSaved={setComponentRows}
               readOnly={readOnly}
               supplierEditMode={supplierView}
             />
@@ -147,18 +156,20 @@ export default function ProductComplianceWorkspace({ registrationId, plantId, pl
               registrationId={registrationId}
               plantId={plantId}
               companyName={companyName}
-              finishedGoodRows={initialRows}
-              componentRows={initialComponentRows}
-              initialRows={initialPcrRows}
+              finishedGoodRows={finishedGoodRows}
+              componentRows={componentRows}
+              initialRows={pcrRows}
+              onSaved={setPcrRows}
               readOnly={readOnly}
             />
           ) : activeTab === "suppliers" ? (
             <SupplierDetailsTable
               registrationId={registrationId}
               plantId={plantId}
-              finishedGoodRows={initialRows}
-              componentRows={initialComponentRows}
-              initialRows={initialSupplierRows}
+              finishedGoodRows={finishedGoodRows}
+              componentRows={componentRows}
+              initialRows={supplierRows}
+              onSaved={setSupplierRows}
               readOnly={readOnly}
               supplierEditMode={supplierView}
             />
@@ -166,10 +177,11 @@ export default function ProductComplianceWorkspace({ registrationId, plantId, pl
             <SupplierCtoTable
               registrationId={registrationId}
               plantId={plantId}
-              finishedGoodRows={initialRows}
-              componentRows={initialComponentRows}
-              supplierRows={initialSupplierRows ?? []}
-              initialRows={initialSupplierCtoRows}
+              finishedGoodRows={finishedGoodRows}
+              componentRows={componentRows}
+              supplierRows={supplierRows}
+              initialRows={supplierCtoRows}
+              onSaved={setSupplierCtoRows}
               readOnly={readOnly}
             />
           ) : activeTab === "summary-report" ? (
@@ -177,11 +189,11 @@ export default function ProductComplianceWorkspace({ registrationId, plantId, pl
               companyName={companyName}
               plantName={plantName}
               financialYear={financialYear}
-              finishedGoodRows={initialRows}
-              componentRows={initialComponentRows}
-              supplierRows={initialSupplierRows ?? []}
-              pcrRows={initialPcrRows}
-              supplierCtoRows={initialSupplierCtoRows ?? []}
+              finishedGoodRows={finishedGoodRows}
+              componentRows={componentRows}
+              supplierRows={supplierRows}
+              pcrRows={pcrRows}
+              supplierCtoRows={supplierCtoRows}
             />
           ) : null}
         </div>
