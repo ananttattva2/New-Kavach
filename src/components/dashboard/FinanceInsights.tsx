@@ -10,6 +10,17 @@ const mt = (value: number | null) => value === null ? "—" : quantity.format(va
 const input = "kj-focus-ring w-28 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-right text-sm dark:border-slate-600 dark:bg-slate-900";
 const cell = "px-3 py-2.5 text-right tabular-nums";
 
+function RateComparison({ rate, increase }: { rate: number | null; increase: number }) {
+  return (
+    <>
+      <span className="block">{cash(rate)}</span>
+      {rate !== null && <span className="mt-0.5 block text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+        Higher (+{quantity.format(increase)}%): {cash(rate * (1 + increase / 100))}
+      </span>}
+    </>
+  );
+}
+
 export default function FinanceInsights({ year, categories, prices, actualSpend, recordedSpendComplete }: {
   year: string;
   categories: ForecastCategory[];
@@ -79,8 +90,8 @@ export default function FinanceInsights({ year, categories, prices, actualSpend,
                 <td className={cell}>{category.targetPercent === null ? "—" : `${category.targetPercent}%`}</td>
                 <td className={cell}>{mt(forecast?.recycled ?? null)}</td>
                 <td className={cell}>{mt(forecast?.virgin ?? null)}</td>
-                <td className={cell}>{cash(weightedPrice(category.prices.recycled) ?? weightedPrice(prices.recycled))}</td>
-                <td className={cell}>{cash(weightedPrice(category.prices.virgin) ?? weightedPrice(prices.virgin))}</td>
+                <td className={cell}><RateComparison rate={weightedPrice(category.prices.recycled) ?? weightedPrice(prices.recycled)} increase={recycledPriceChange} /></td>
+                <td className={cell}><RateComparison rate={weightedPrice(category.prices.virgin) ?? weightedPrice(prices.virgin)} increase={virginPriceChange} /></td>
               </tr>
             ))}
           </tbody>
@@ -89,11 +100,11 @@ export default function FinanceInsights({ year, categories, prices, actualSpend,
       {invalidPlan && <p role="alert" className="text-sm text-red-700 dark:text-red-300">Full-year plans must be at least as high as the quantities already purchased.</p>}
       {forecasts.some((row) => (row.shortfall ?? 0) > 0.0005) && <p className="text-sm text-amber-800 dark:text-amber-200">The remaining purchase plan is too small to meet at least one recycled target.</p>}
       <div className="flex flex-wrap items-end gap-3">
-        <label className="grid gap-1 text-xs font-semibold">Recycled price change (%)
+        <label className="grid gap-1 text-xs font-semibold">Recycled rate adjustment (%)
           <input type="number" min="0" max="100" step="any" className={input} value={recycledSwing}
             onChange={(event) => setRecycledSwing(event.target.value)} onBlur={() => setRecycledSwing(String(recycledPriceChange))} />
         </label>
-        <label className="grid gap-1 text-xs font-semibold">Virgin price change (%)
+        <label className="grid gap-1 text-xs font-semibold">Virgin rate adjustment (%)
           <input type="number" min="0" max="100" step="any" className={input} value={virginSwing}
             onChange={(event) => setVirginSwing(event.target.value)} onBlur={() => setVirginSwing(String(virginPriceChange))} />
         </label>
@@ -102,13 +113,17 @@ export default function FinanceInsights({ year, categories, prices, actualSpend,
         {scenarios.map(([label, recycledChange, virginChange]) => {
           const spend = remainingSpend === null ? null : scenarioSpend(forecasts, recycledChange, virginChange);
           const yearEnd = actualSpend === null || spend === null || incompletePlan || !recordedSpendComplete ? null : actualSpend + spend;
+          const change = spend === null || remainingSpend === null ? null : spend - remainingSpend;
           return <div key={label} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
             <h3 className="font-semibold">{label}</h3>
+            {label !== "Current prices" && <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
+              Recycled {recycledChange > 0 ? "+" : ""}{recycledChange}% · Virgin {virginChange > 0 ? "+" : ""}{virginChange}%
+            </p>}
             <dl className="mt-2 space-y-1 text-sm tabular-nums">
               <div className="flex justify-between gap-2"><dt>Remaining spend</dt><dd>{cash(spend)}</dd></div>
-              <div className="flex justify-between gap-2"><dt>Change vs current prices</dt><dd>{cash(spend === null || remainingSpend === null ? null : spend - remainingSpend)}</dd></div>
               <div className="flex justify-between gap-2 font-bold"><dt>Year-end spend</dt><dd>{cash(yearEnd)}</dd></div>
-              <div className="flex justify-between gap-2"><dt>Change vs current</dt><dd>{cash(spend === null || remainingSpend === null ? null : spend - remainingSpend)}</dd></div>
+              {label === "Higher prices" && <div className="mt-2 flex justify-between gap-2 rounded-lg bg-indigo-50 px-2 py-1 font-semibold text-indigo-900 dark:bg-indigo-950 dark:text-indigo-100"><dt>Budget buffer</dt><dd>{cash(change)}</dd></div>}
+              {label === "Lower prices" && <div className="flex justify-between gap-2"><dt>Savings vs current</dt><dd>{cash(change === null ? null : -change)}</dd></div>}
             </dl>
           </div>;
         })}
