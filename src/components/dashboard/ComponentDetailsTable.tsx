@@ -91,6 +91,7 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
   const [saving, setSaving] = useState(false);
   const [messageApi, messageContext] = message.useMessage();
   const importInput = useRef<HTMLInputElement>(null);
+  const importedCount = savedRows.filter((row) => row.importedFromExcel).length;
 
   const fgIdSet = useMemo(() => new Set(finishedGoodRows.map((fg) => fg.id)), [finishedGoodRows]);
 
@@ -165,19 +166,21 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
     });
   }
 
-  async function persist(nextRows: ComponentDetailRow[], successMessage = "Component details saved.") {
+  async function persist(nextRows: ComponentDetailRow[] | null, successMessage = "Component details saved.") {
     setSaving(true);
     try {
       const response = await fetch(`/api/pibo-registrations/${registrationId}/product-compliance/${encodeURIComponent(plantId)}/component-details`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rows: nextRows }),
+        body: JSON.stringify(nextRows === null ? { action: "delete-excel-imports" } : { rows: nextRows }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "The table could not be saved.");
-      setRows(nextRows);
-      setSavedRows(nextRows);
-      onSaved?.(nextRows);
+      const saved = normalizeRows(result.rows ?? nextRows ?? []);
+      if (nextRows === null) setRows((current) => current.filter((row) => !row.importedFromExcel));
+      else setRows(saved);
+      setSavedRows(saved);
+      onSaved?.(saved);
       messageApi.success(successMessage);
       return true;
     } catch (error) {
@@ -268,6 +271,7 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
         const row = emptyComponentRow(matchedFg ? matchedFg.id : crypto.randomUUID());
         return {
           ...row,
+          importedFromExcel: true,
           componentCode: matchedFg ? matchedFg.componentCode : componentCode,
           componentDescription: matchedFg ? matchedFg.componentDescription : text(record["Component Description"]),
           polymerType: text(record["Polymer Type"]),
@@ -282,7 +286,7 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
       });
 
       const incoming = new Map(appended.map((row) => [row.id, row]));
-      const next = [...rows.filter((row) => !incoming.has(row.id)), ...appended];
+      const next = [...rows.filter((row) => !incoming.has(row.id)), ...incoming.values()];
       const saved = await persist(next, `${imported.length} component row${imported.length === 1 ? "" : "s"} imported and saved.`);
       if (saved) notifyPolymerMismatches(next, "imported");
     } catch (error) {
@@ -470,6 +474,15 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
           {!readOnly && <Button icon={<UploadOutlined />} onClick={() => importInput.current?.click()}>Upload Excel</Button>}
           <Button icon={<DownloadOutlined />} onClick={exportExcel}>Export Excel</Button>
           {!readOnly && <Button icon={<PlusOutlined />} onClick={addComponent}>Add Component</Button>}
+          {!readOnly && !supplierEditMode && (
+            <Popconfirm title="Delete all Excel imports for this plant?"
+              description="Imported details will be cleared. Finished Goods and separately added rows will stay."
+              okText="Delete all" okButtonProps={{ danger: true }}
+              onConfirm={() => persist(null, "Imported component details deleted.")}>
+              <Button danger disabled={saving || importedCount === 0} icon={<DeleteOutlined />}
+                title={importedCount === 0 ? "No tracked Excel imports to delete" : undefined}>Delete All Excel Imports</Button>
+            </Popconfirm>
+          )}
           {(!readOnly || supplierEditMode) && <Button type="primary" icon={<SaveOutlined />} loading={saving} onClick={() => void saveAll()}>Save All</Button>}
         </div>
       </div>

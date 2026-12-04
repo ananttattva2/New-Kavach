@@ -64,6 +64,7 @@ export const SUPPLIER_CATEGORY_OPTIONS = ["Producer", "Importer", "Brand Owner"]
 
 export interface ComponentDetailRow {
   id: string;
+  importedFromExcel?: boolean;
   componentCode: string;
   componentDescription: string;
   polymerType: string;

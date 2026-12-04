@@ -11,6 +11,7 @@ const text = (maximum: number) => z.string().trim().max(maximum);
 
 const componentDetailRowSchema = z.object({
   id: z.string().min(1).max(100),
+  importedFromExcel: z.literal(true).optional(),
   componentCode: text(100),
   componentDescription: text(300),
   polymerType: text(60),
@@ -23,7 +24,10 @@ const componentDetailRowSchema = z.object({
   thicknessMicron: text(60),
 });
 
-const payloadSchema = z.object({ rows: z.array(componentDetailRowSchema).max(500) });
+const payloadSchema = z.union([
+  z.object({ action: z.literal("delete-excel-imports") }),
+  z.object({ rows: z.array(componentDetailRowSchema).max(500) }),
+]);
 
 type RouteContext = { params: Promise<{ registrationId: string; plantId: string }> };
 
@@ -65,6 +69,25 @@ export async function PUT(request: Request, { params }: RouteContext) {
     const writeFilter = isSupplier
       ? { _id: registration._id }
       : { _id: registration._id, ...clientVisibilityFilter(session.role, session.sub) };
+
+    if ("action" in parsed.data) {
+      if (isSupplier) return NextResponse.json({ error: "Only audit editors can delete Excel imports." }, { status: 403 });
+      const field = `componentDetails.${plantId}`;
+      const updated = await PiboRegistration.collection.findOneAndUpdate(
+        writeFilter,
+        [{ $set: {
+          [field]: { $filter: {
+            input: { $ifNull: [`$${field}`, []] },
+            as: "row",
+            cond: { $ne: [{ $ifNull: ["$$row.importedFromExcel", false] }, true] },
+          } },
+          updatedAt: new Date(),
+        } }],
+        { returnDocument: "after", projection: { [field]: 1 } },
+      );
+      if (!updated) return NextResponse.json({ error: "This plant audit could not be found." }, { status: 404 });
+      return NextResponse.json({ ok: true, rows: updated.componentDetails?.[plantId] ?? [] });
+    }
 
     if (isSupplier) {
       const allowedRowIds = new Set(
