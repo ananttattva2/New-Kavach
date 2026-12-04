@@ -472,9 +472,6 @@ export default function ClientComplianceReport({ registration, registrationId, c
               </div>
             </Panel>
           </div>
-          <FinanceInsights key={registrationId} year={basicInfo.financialYear} categories={financeCategories}
-            prices={audit.prices} actualSpend={hasPurchases || financeCategories.length ? audit.prices.recycled.amount + audit.prices.virgin.amount : null}
-            recordedSpendComplete={recordedSpendComplete} />
           <div className="report-breakdowns grid gap-3 lg:grid-cols-2">
             {([
               { title: "Category-wise Summary", label: "EPR category", countLabel: "Categories with records", rows: groups.category, dimension: "Category", group: "category" },
@@ -508,6 +505,9 @@ export default function ClientComplianceReport({ registration, registrationId, c
                 totals={{ suppliers: audit.suppliers, skuCount: audit.skuCount, purchase: total.purchase, recycled: total.recycled, virgin: total.virgin }} />
             }><Breakdown label="State" rows={groups.state} showSuppliers hasPurchases={hasPurchases} /></Panel>
           </div>
+          <FinanceInsights key={registrationId} year={basicInfo.financialYear} categories={financeCategories}
+            prices={audit.prices} actualSpend={hasPurchases || financeCategories.length ? audit.prices.recycled.amount + audit.prices.virgin.amount : null}
+            recordedSpendComplete={recordedSpendComplete} />
         </>}
 
       </div>
