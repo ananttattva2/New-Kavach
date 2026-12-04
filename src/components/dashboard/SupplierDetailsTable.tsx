@@ -1,5 +1,6 @@
 "use client";
 
+import DeleteAllTableButton from "@/components/dashboard/DeleteAllTableButton";
 import { DeleteOutlined, DownloadOutlined, PlusOutlined, SaveOutlined, UndoOutlined, UploadOutlined } from "@ant-design/icons";
 import { Button, Input, message, Modal, Popconfirm, Select, Table, type TableColumnsType } from "antd";
 import { useMemo, useRef, useState } from "react";
@@ -421,6 +422,8 @@ export default function SupplierDetailsTable({ registrationId, plantId, finished
           {!readOnly && <Button icon={<UploadOutlined />} onClick={() => importInput.current?.click()}>Upload Excel</Button>}
           <Button icon={<DownloadOutlined />} onClick={exportExcel}>Export Excel</Button>
           {!readOnly && <Button icon={<PlusOutlined />} onClick={addSupplier}>Add Supplier</Button>}
+          {!readOnly && !supplierEditMode && <DeleteAllTableButton table="supplier details" description="All saved supplier details in this table will be cleared."
+            disabled={saving || !rows.length} onDelete={() => persist([], "Supplier details cleared.")} />}
           {(!readOnly || supplierEditMode) && <Button type="primary" icon={<SaveOutlined />} loading={saving} onClick={() => void persist(rows)}>Save All</Button>}
         </div>
       </div>

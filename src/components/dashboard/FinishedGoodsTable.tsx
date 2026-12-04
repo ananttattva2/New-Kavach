@@ -1,5 +1,6 @@
 "use client";
 
+import DeleteAllTableButton from "@/components/dashboard/DeleteAllTableButton";
 import {
   DeleteOutlined,
   DownloadOutlined,
@@ -36,6 +37,7 @@ type Props = {
   initialRows: FinishedGoodRow[];
   initialImportFiles: ProductComplianceImportFile[];
   onWorkbookUploaded?: (file: ProductComplianceImportFile) => void;
+  onWorkbooksCleared?: () => void;
   onSaved?: (rows: FinishedGoodRow[]) => void;
   readOnly?: boolean;
 };
@@ -113,7 +115,7 @@ function hydrateRow(row: FinishedGoodRow): FinishedGoodRow {
   };
 }
 
-export default function FinishedGoodsTable({ registrationId, plantId, plantName, companyName, financialYear, initialRows, initialImportFiles, onWorkbookUploaded, onSaved, readOnly = false }: Props) {
+export default function FinishedGoodsTable({ registrationId, plantId, plantName, companyName, financialYear, initialRows, initialImportFiles, onWorkbookUploaded, onWorkbooksCleared, onSaved, readOnly = false }: Props) {
   const [rows, setRows] = useState<FinishedGoodRow[]>(() => initialRows.map(hydrateRow));
   const [savedRows, setSavedRows] = useState<FinishedGoodRow[]>(() => initialRows.map(hydrateRow));
   const [importFiles, setImportFiles] = useState<ProductComplianceImportFile[]>(initialImportFiles);
@@ -210,19 +212,23 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
     });
   }
 
-  async function persist(nextRows: FinishedGoodRow[], successMessage = "Finished goods details saved.") {
+  async function persist(nextRows: FinishedGoodRow[], successMessage = "Finished goods details saved.", clearUploads = false) {
     setSaving(true);
     try {
       const response = await fetch(`/api/pibo-registrations/${registrationId}/product-compliance/${encodeURIComponent(plantId)}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rows: nextRows }),
+        body: JSON.stringify({ rows: nextRows, clearUploads }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "The table could not be saved.");
       setRows(nextRows);
       setSavedRows(nextRows);
       onSaved?.(nextRows);
+      if (clearUploads) {
+        setImportFiles([]);
+        onWorkbooksCleared?.();
+      }
       messageApi.success(successMessage);
       return true;
     } catch (error) {
@@ -527,6 +533,8 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
           {!readOnly && <Button icon={<UploadOutlined />} onClick={() => importInput.current?.click()}>Upload Excel</Button>}
           <Button icon={<DownloadOutlined />} onClick={exportExcel}>Export Excel</Button>
           {!readOnly && <Button icon={<PlusOutlined />} onClick={addRow}>Add Product</Button>}
+          {!readOnly && <DeleteAllTableButton table="finished-good rows" description="All product rows and saved Excel uploads in this table will be removed."
+            disabled={saving || (!rows.length && !importFiles.length)} onDelete={() => persist([], "Finished goods cleared.", true)} />}
           {!readOnly && <Button type="primary" icon={<SaveOutlined />} loading={saving} onClick={() => void persist(normalizeGeneratedCodes(rows))}>Save All</Button>}
         </div>
       </div>

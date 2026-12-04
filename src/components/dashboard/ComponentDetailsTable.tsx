@@ -1,5 +1,6 @@
 "use client";
 
+import DeleteAllTableButton from "@/components/dashboard/DeleteAllTableButton";
 import { DeleteOutlined, DownloadOutlined, PlusOutlined, SaveOutlined, UndoOutlined, UploadOutlined } from "@ant-design/icons";
 import { Button, Input, message, Popconfirm, Select, Table, type TableColumnsType } from "antd";
 import { useMemo, useRef, useState } from "react";
@@ -91,7 +92,6 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
   const [saving, setSaving] = useState(false);
   const [messageApi, messageContext] = message.useMessage();
   const importInput = useRef<HTMLInputElement>(null);
-  const importedCount = savedRows.filter((row) => row.importedFromExcel).length;
 
   const fgIdSet = useMemo(() => new Set(finishedGoodRows.map((fg) => fg.id)), [finishedGoodRows]);
 
@@ -166,19 +166,18 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
     });
   }
 
-  async function persist(nextRows: ComponentDetailRow[] | null, successMessage = "Component details saved.") {
+  async function persist(nextRows: ComponentDetailRow[], successMessage = "Component details saved.") {
     setSaving(true);
     try {
       const response = await fetch(`/api/pibo-registrations/${registrationId}/product-compliance/${encodeURIComponent(plantId)}/component-details`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(nextRows === null ? { action: "delete-excel-imports" } : { rows: nextRows }),
+        body: JSON.stringify({ rows: nextRows }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "The table could not be saved.");
-      const saved = normalizeRows(result.rows ?? nextRows ?? []);
-      if (nextRows === null) setRows((current) => current.filter((row) => !row.importedFromExcel));
-      else setRows(saved);
+      const saved = normalizeRows(result.rows ?? nextRows);
+      setRows(saved);
       setSavedRows(saved);
       onSaved?.(saved);
       messageApi.success(successMessage);
@@ -271,7 +270,6 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
         const row = emptyComponentRow(matchedFg ? matchedFg.id : crypto.randomUUID());
         return {
           ...row,
-          importedFromExcel: true,
           componentCode: matchedFg ? matchedFg.componentCode : componentCode,
           componentDescription: matchedFg ? matchedFg.componentDescription : text(record["Component Description"]),
           polymerType: text(record["Polymer Type"]),
@@ -474,15 +472,8 @@ export default function ComponentDetailsTable({ registrationId, plantId, finishe
           {!readOnly && <Button icon={<UploadOutlined />} onClick={() => importInput.current?.click()}>Upload Excel</Button>}
           <Button icon={<DownloadOutlined />} onClick={exportExcel}>Export Excel</Button>
           {!readOnly && <Button icon={<PlusOutlined />} onClick={addComponent}>Add Component</Button>}
-          {!readOnly && !supplierEditMode && (
-            <Popconfirm title="Delete all Excel imports for this plant?"
-              description="Imported details will be cleared. Finished Goods and separately added rows will stay."
-              okText="Delete all" okButtonProps={{ danger: true }}
-              onConfirm={() => persist(null, "Imported component details deleted.")}>
-              <Button danger disabled={saving || importedCount === 0} icon={<DeleteOutlined />}
-                title={importedCount === 0 ? "No tracked Excel imports to delete" : undefined}>Delete All Excel Imports</Button>
-            </Popconfirm>
-          )}
+          {!readOnly && !supplierEditMode && <DeleteAllTableButton table="component details" description="Saved and imported component details will be cleared. Rows linked to Finished Goods will still show their product information."
+            disabled={saving || !rows.length} onDelete={() => persist([], "Component details cleared.")} />}
           {(!readOnly || supplierEditMode) && <Button type="primary" icon={<SaveOutlined />} loading={saving} onClick={() => void saveAll()}>Save All</Button>}
         </div>
       </div>

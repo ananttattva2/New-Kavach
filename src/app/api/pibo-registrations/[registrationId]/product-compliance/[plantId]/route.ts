@@ -31,7 +31,10 @@ const finishedGoodRowSchema = z.object({
   supplierType: text(100),
   supplierCategory: text(100),
 });
-const payloadSchema = z.object({ rows: z.array(finishedGoodRowSchema).max(500) });
+const payloadSchema = z.object({
+  rows: z.array(finishedGoodRowSchema).max(500),
+  clearUploads: z.boolean().optional(),
+}).refine(({ rows, clearUploads }) => !clearUploads || rows.length === 0, "Clear the finished-good rows before clearing their uploads.");
 type RouteContext = { params: Promise<{ registrationId: string; plantId: string }> };
 
 export async function PUT(request: Request, { params }: RouteContext) {
@@ -115,6 +118,7 @@ export async function PUT(request: Request, { params }: RouteContext) {
       {
         $set: {
           [`productCompliance.${plantId}`]: parsed.data.rows,
+          ...(parsed.data.clearUploads ? { [`productComplianceImports.${plantId}`]: [] } : {}),
           updatedAt: new Date(),
         },
       },
@@ -123,7 +127,7 @@ export async function PUT(request: Request, { params }: RouteContext) {
     await PiboRegistrationFile.deleteMany({
       registrationId: registration._id,
       ...clientVisibilityFilter(session.role, session.sub),
-      documentKey: { $regex: `^product-compliance:${escapedPlantId}:(product|component)-` },
+      documentKey: { $regex: `^product-compliance:${escapedPlantId}:(product|component${parsed.data.clearUploads ? "|excel" : ""})-` },
       ...(referencedIds.length ? { _id: { $nin: referencedIds } } : {}),
     });
     return NextResponse.json({ ok: true, rows: parsed.data.rows });

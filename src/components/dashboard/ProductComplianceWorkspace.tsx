@@ -139,6 +139,7 @@ export default function ProductComplianceWorkspace({ registrationId, plantId, pl
               initialImportFiles={importFiles}
               onSaved={setFinishedGoodRows}
               onWorkbookUploaded={(file) => setImportFiles((previous) => [...previous, file])}
+              onWorkbooksCleared={() => setImportFiles([])}
               readOnly={readOnly}
             />
           ) : activeTab === "components" ? (

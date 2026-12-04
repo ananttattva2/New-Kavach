@@ -1,5 +1,6 @@
 "use client";
 
+import DeleteAllTableButton from "@/components/dashboard/DeleteAllTableButton";
 import { calcMonthlyPurchaseMT, calcRecycledQty, calcRecycledQrtAmount, calcVirginQty, calcVirginQtyAmount } from "@/lib/pcr-quantities";
 import { DeleteOutlined, DownloadOutlined, SaveOutlined, UndoOutlined, UploadOutlined } from "@ant-design/icons";
 import { Button, Input, message, Popconfirm, Select, Table, type TableColumnsType } from "antd";
@@ -344,6 +345,8 @@ export default function PcrContentTable({ registrationId, plantId, companyName, 
           <input ref={importInput} type="file" accept=".xlsx,.xls" className="hidden" onChange={(event) => event.target.files?.[0] && void importExcel(event.target.files[0])} />
           {!readOnly && <Button icon={<UploadOutlined />} disabled={saving} onClick={() => importInput.current?.click()}>Upload Excel</Button>}
           <Button icon={<DownloadOutlined />} onClick={exportExcel}>Export Excel</Button>
+          {!readOnly && <DeleteAllTableButton table="PCR details" description="Saved and imported PCR values will be cleared. Finished Goods rows will still appear as placeholders."
+            disabled={saving || !rows.length} onDelete={() => persist([], "PCR details cleared.")} />}
           {!readOnly && <Button type="primary" icon={<SaveOutlined />} loading={saving} onClick={() => void persist(rows)}>Save All</Button>}
         </div>
       </div>

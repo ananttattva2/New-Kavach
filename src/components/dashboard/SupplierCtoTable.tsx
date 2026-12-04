@@ -1,5 +1,6 @@
 "use client";
 
+import DeleteAllTableButton from "@/components/dashboard/DeleteAllTableButton";
 import { DownloadOutlined, EyeOutlined, SaveOutlined, UploadOutlined } from "@ant-design/icons";
 import { Button, Input, message, Select, Table, Tag, type TableColumnsType } from "antd";
 import { useMemo, useRef, useState } from "react";
@@ -96,8 +97,9 @@ export default function SupplierCtoTable({ registrationId, plantId, finishedGood
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "The supplier CTO details could not be saved.");
-      setRows(normalized);
-      setSavedRows(normalized);
+      const visibleRows = normalized.length ? normalized : rowsForUniqueSuppliers(supplierSources, []);
+      setRows(visibleRows);
+      setSavedRows(visibleRows);
       onSaved?.(normalized);
       messageApi.success(successMessage);
       return true;
@@ -283,6 +285,8 @@ export default function SupplierCtoTable({ registrationId, plantId, finishedGood
             event.target.value = "";
           }} />
           <Button icon={<DownloadOutlined />} onClick={exportExcel}>Export Excel</Button>
+          {!readOnly && <DeleteAllTableButton table="supplier CTO details" description="Saved CTO checks will be cleared. Suppliers will still appear with default values."
+            disabled={saving || !rows.length} onDelete={() => persist([], "Supplier CTO details cleared.")} />}
           {!readOnly && <Button type="primary" icon={<SaveOutlined />} loading={saving} onClick={() => void persist(rows)}>Save All</Button>}
         </div>
       </div>
