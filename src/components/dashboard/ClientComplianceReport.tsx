@@ -10,6 +10,8 @@ import SkuDetailsTable, { type SkuDetail } from "@/components/dashboard/SkuDetai
 import ComplianceBreakdownDialog from "@/components/dashboard/ComplianceBreakdownDialog";
 import StateSupplierReport, { type StateSupplierRow } from "@/components/dashboard/StateSupplierReport";
 import ReportPdfButton from "@/components/dashboard/ReportPdfButton";
+import FinanceInsights from "@/components/dashboard/FinanceInsights";
+import { emptyPrices, type MaterialPrices } from "@/lib/material-forecast";
 import Breadcrumb from "@/components/dashboard/Breadcrumb";
 import { DASHBOARD_MODULES } from "@/config/dashboard";
 import { calcMonthlyPurchaseMT, calcRecycledQty, calcRecycledQrtAmount, calcVirginQty, calcVirginQtyAmount } from "@/lib/pcr-quantities";
@@ -32,6 +34,8 @@ function supplierRegistrationStatus(statuses: ReadonlySet<string>) {
 
 export function collectAudit(registration: IPiboRegistration, registrationId: string) {
   const total = emptyVolumes();
+  const prices = emptyPrices();
+  const categoryPrices = new Map<string, MaterialPrices>();
   const componentsByGroup = {
     category: new Map<string, ComponentSpend[]>(),
     polymer: new Map<string, ComponentSpend[]>(),
@@ -133,6 +137,21 @@ export function collectAudit(registration: IPiboRegistration, registrationId: st
 
       const polymer = component?.polymerType?.trim() || component?.componentPolymer?.trim() || "Unspecified";
       const category = component?.categoryOfEpr?.trim() || "Unspecified";
+      if (purchase) {
+        const categoryBasis = categoryPrices.get(category) ?? emptyPrices();
+        for (const [material, rawRate, quantity] of [
+          ["recycled", purchase.recycledRate, volumes.recycled],
+          ["virgin", purchase.virginRate, volumes.virgin],
+        ] as const) {
+          const rate = Number.parseFloat(rawRate ?? "");
+          if (!Number.isFinite(rate) || rate < 0 || quantity <= 0) continue;
+          for (const basis of [prices[material], categoryBasis[material]]) {
+            basis.quantity += quantity;
+            basis.amount += quantity * rate;
+          }
+        }
+        categoryPrices.set(category, categoryBasis);
+      }
       const industry = good.industryCategory?.trim() || "Unspecified";
       const detail: ComponentSpend = {
         id: JSON.stringify([plantId, good.id]),
@@ -219,7 +238,7 @@ export function collectAudit(registration: IPiboRegistration, registrationId: st
       }),
     };
   });
-  return { total, groups, componentsByGroup, stateRows, supplierRows, purchaseRecords, skuDetails, skuCount: skuDetails.length, compliant, nonCompliant, suppliers: suppliers.size, registered, unregistered };
+  return { total, groups, prices, categoryPrices, componentsByGroup, stateRows, supplierRows, purchaseRecords, skuDetails, skuCount: skuDetails.length, compliant, nonCompliant, suppliers: suppliers.size, registered, unregistered };
 }
 
 function addVolumes(total: Volumes, row: Volumes) {
@@ -294,6 +313,17 @@ export default function ClientComplianceReport({ registration, registrationId, c
   ].map((plant) => plant.plantName.trim()).filter(Boolean))];
   const audit = collectAudit(registration, registrationId);
   const { total, groups } = audit;
+  const financeTargets = new Map<string, number>(urepTargets.filter((row) => row.year === basicInfo.financialYear)
+    .map((row) => [row.category, row.targetValue]));
+  const financeCategories = [...new Set([...financeTargets.keys(), ...groups.category.keys()])].map((name) => ({
+    name,
+    purchased: groups.category.get(name)?.purchase ?? 0,
+    recycled: groups.category.get(name)?.recycled ?? 0,
+    targetPercent: financeTargets.get(name) ?? null,
+    prices: audit.categoryPrices.get(name) ?? emptyPrices(),
+  }));
+  const recordedSpendComplete = Math.abs(total.recycled - audit.prices.recycled.quantity) < 1e-6
+    && Math.abs(total.virgin - audit.prices.virgin.quantity) < 1e-6;
   const hasPurchases = audit.purchaseRecords > 0;
   const targets = hasPurchases
     ? calculateUrepQuantities([...groups.category].map(([category, volumes]) => [category, volumes.purchase]), urepTargets, basicInfo.financialYear)
@@ -442,6 +472,9 @@ export default function ClientComplianceReport({ registration, registrationId, c
               </div>
             </Panel>
           </div>
+          <FinanceInsights key={registrationId} year={basicInfo.financialYear} categories={financeCategories}
+            prices={audit.prices} actualSpend={hasPurchases || financeCategories.length ? audit.prices.recycled.amount + audit.prices.virgin.amount : null}
+            recordedSpendComplete={recordedSpendComplete} />
           <div className="report-breakdowns grid gap-3 lg:grid-cols-2">
             {([
               { title: "Category-wise Summary", label: "EPR category", countLabel: "Categories with records", rows: groups.category, dimension: "Category", group: "category" },
