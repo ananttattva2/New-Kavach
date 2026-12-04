@@ -378,7 +378,7 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
         onChange={(event) => updateRow(row.id, field, event.target.value)}
         placeholder={placeholder}
         readOnly={isLocked}
-        className={`${fieldClassName} ${isLocked ? "bg-[#F5F7F5] text-[#53645B]" : ""}`}
+        className={`${fieldClassName} ${isLocked ? "bg-[#F5F7F5] text-[#475569]" : ""}`}
       />
     );
   };
@@ -405,7 +405,7 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
     return (
       <div className="flex min-h-10 items-center gap-2">
         {fileId && !isPdf && (
-          <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-md border border-[#DCE7DF] bg-[#F7F9F6]">
+          <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-md border border-[#E2E8F0] bg-[#EEF2FF]">
             <AntImage src={url} alt={fileName} width={34} height={34} preview={false} className="object-contain" />
           </span>
         )}
@@ -425,7 +425,7 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
             </button>
             {!readOnly && (
               <Upload accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" showUploadList={false} beforeUpload={(file) => attachmentUpload(row.id, kind, file)}>
-                <button type="button" className="kj-focus-ring mt-0.5 text-[10px] text-[#667085] hover:text-[#276749]">Change</button>
+                <button type="button" className="kj-focus-ring mt-0.5 text-[10px] text-[#667085] hover:text-[#4f46e5]">Change</button>
               </Upload>
             )}
           </div>
@@ -435,10 +435,10 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
               <Upload accept="image/jpeg,image/png,image/webp,application/pdf,.pdf" showUploadList={false} beforeUpload={(file) => attachmentUpload(row.id, kind, file)}>
                 <Button size="small" icon={<UploadOutlined />} aria-label={`Upload ${kind} image or PDF`} />
               </Upload>
-              <span className="max-w-24 truncate text-[11px] text-[#66766D]">No image</span>
+              <span className="max-w-24 truncate text-[11px] text-[#64748B]">No image</span>
             </>
           ) : (
-            <span className="max-w-24 truncate text-[11px] text-[#66766D]">No image</span>
+            <span className="max-w-24 truncate text-[11px] text-[#64748B]">No image</span>
           )
         )}
       </div>
@@ -495,12 +495,12 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
         ] : null}
       >
         {attachmentPreview && (
-          <div className="mt-5 flex min-h-[420px] items-center justify-center rounded-xl bg-[#F4F6F5] p-4 sm:p-7 dark:bg-[#17231D]">
+          <div className="mt-5 flex min-h-[420px] items-center justify-center rounded-xl bg-[#F4F6F5] p-4 sm:p-7 dark:bg-[#0F172A]">
             {attachmentPreview.isPdf ? (
               <iframe
                 src={attachmentPreview.url}
                 title={attachmentPreview.fileName}
-                className="h-[560px] w-full rounded-lg border border-[#DCE7DF] bg-white dark:border-[#354A40]"
+                className="h-[560px] w-full rounded-lg border border-[#E2E8F0] bg-white dark:border-[#334155]"
               />
             ) : (
               <AntImage
@@ -517,8 +517,8 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#B54708] dark:text-[#F0A276]">Wide table focus</span>
-            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#5E7066] shadow-sm dark:bg-[#213129] dark:text-[#B6C4BC]">{rows.length} product row{rows.length === 1 ? "" : "s"}</span>
-            <span className="text-[11px] text-[#667085] dark:text-[#AAB8B0]">Pinned: System Code and FG Code</span>
+            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#64748B] shadow-sm dark:bg-[#1e293b] dark:text-[#CBD5E1]">{rows.length} product row{rows.length === 1 ? "" : "s"}</span>
+            <span className="text-[11px] text-[#667085] dark:text-[#94A3B8]">Pinned: System Code and FG Code</span>
           </div>
           <p className="mt-1 text-[11px] text-[#7A6557] dark:text-[#C5B2A5]">Select <b>No</b> to auto-generate a component or supplier code; select <b>Yes</b> to enter your own. Identical supplier names reuse one supplier code.</p>
         </div>
@@ -532,15 +532,15 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
       </div>
 
       {importFiles.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#DCE7DF] bg-[#F8FAF8] px-3 py-2 dark:border-[#354A40] dark:bg-[#26382F]">
-          <span className="text-[11px] font-semibold text-[#5E7066] dark:text-[#B6C4BC]">Saved Excel uploads:</span>
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAF8] px-3 py-2 dark:border-[#334155] dark:bg-[#1E293B]">
+          <span className="text-[11px] font-semibold text-[#64748B] dark:text-[#CBD5E1]">Saved Excel uploads:</span>
           {importFiles.slice(-3).reverse().map((file) => (
             <a
               key={file.id}
               href={fileHref(`excel-${file.id}`, file.fileId)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex max-w-64 items-center gap-1.5 rounded-full border border-[#CFE1D5] bg-white px-2.5 py-1 text-[11px] font-medium text-[#276749] hover:border-[#8CC5A0] dark:border-[#45574D] dark:bg-[#213129] dark:text-[#9BD2AF]"
+              className="inline-flex max-w-64 items-center gap-1.5 rounded-full border border-[#C7D2FE] bg-white px-2.5 py-1 text-[11px] font-medium text-[#4f46e5] hover:border-[#A5B4FC] dark:border-[#475569] dark:bg-[#1e293b] dark:text-[#A5B4FC]"
               title={file.fileName}
             >
               <FileExcelOutlined /> <span className="truncate">{file.fileName}</span>
@@ -549,7 +549,7 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
         </div>
       )}
 
-      <div className="rounded-xl border border-[#DCE7DF] bg-white dark:border-[#354A40] dark:bg-[#213129]">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white dark:border-[#334155] dark:bg-[#1e293b]">
         <Table<FinishedGoodRow>
           rowKey="id"
           columns={columns}
@@ -563,7 +563,7 @@ export default function FinishedGoodsTable({ registrationId, plantId, plantName,
           className="finished-goods-table kavach-table"
         />
       </div>
-      <p className="text-[11px] text-[#667085] dark:text-[#AAB8B0]">Images and PDFs are stored securely with their product rows. Imported Excel workbooks and their parsed table data are both retained.</p>
+      <p className="text-[11px] text-[#667085] dark:text-[#94A3B8]">Images and PDFs are stored securely with their product rows. Imported Excel workbooks and their parsed table data are both retained.</p>
     </div>
   );
 }

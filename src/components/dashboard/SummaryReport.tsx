@@ -31,8 +31,8 @@ type StatCard = {
 const SUMMARY_REFERENCE_DATE = new Date().toISOString().slice(0, 10);
 
 const toneClasses: Record<StatCard["tone"], string> = {
-  default: "border-[#DCE7DF] bg-[#FAFCFA] text-[#172B24] dark:border-[#354A40] dark:bg-[#26382F] dark:text-[#E7EEE9]",
-  green: "border-[#B7DFC5] bg-[#ECF8F0] text-[#276749] dark:border-[#416A52] dark:bg-[#253D30] dark:text-[#9BD2AF]",
+  default: "border-[#E2E8F0] bg-[#FAFCFA] text-[#1E293B] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#E2E8F0]",
+  green: "border-[#C7D2FE] bg-[#EEF2FF] text-[#4f46e5] dark:border-[#4F46E5] dark:bg-[#334155] dark:text-[#A5B4FC]",
   amber: "border-[#F5D5A4] bg-[#FFF8E7] text-[#B54708] dark:border-[#5B4637] dark:bg-[#302820] dark:text-[#F0A276]",
   red: "border-[#F3B7B7] bg-[#FEF0F0] text-[#B42318] dark:border-[#5A3333] dark:bg-[#332323] dark:text-[#F1A0A0]",
   blue: "border-[#B7D7F0] bg-[#ECF6FE] text-[#1D4ED8] dark:border-[#33506A] dark:bg-[#1F3040] dark:text-[#9AC8F0]",
@@ -126,14 +126,14 @@ export default function SummaryReport({
       title: "Supplier Status",
       dataIndex: "supplierStatus",
       key: "supplierStatus",
-      render: (status: string) => <Tag color={status === "Registered" ? "green" : "gold"}>{status}</Tag>,
+      render: (status: string) => <Tag color={status === "Registered" ? "geekblue" : "gold"}>{status}</Tag>,
     },
     {
       title: "Registration Status",
       dataIndex: "registrationStatus",
       key: "registrationStatus",
       render: (status: string) => {
-        const color = status === "Approved" ? "green" : status === "In Progress" ? "gold" : status === "Pending" ? "red" : "default";
+        const color = status === "Approved" ? "geekblue" : status === "In Progress" ? "gold" : status === "Pending" ? "red" : "default";
         return <Tag color={color}>{status}</Tag>;
       },
     },
@@ -141,13 +141,13 @@ export default function SummaryReport({
       title: "CTO AV/NA",
       dataIndex: "ctoAvailability",
       key: "ctoAvailability",
-      render: (value: string) => value === "Available" ? <Tag color="green">Available</Tag> : value === "Not Available" ? <Tag color="red">Not Available</Tag> : "—",
+      render: (value: string) => value === "Available" ? <Tag color="geekblue">Available</Tag> : value === "Not Available" ? <Tag color="red">Not Available</Tag> : "—",
     },
     {
       title: "Food Grade",
       dataIndex: "foodGrade",
       key: "foodGrade",
-      render: (value: string) => <Tag color={value === "Yes" ? "green" : "default"}>{value}</Tag>,
+      render: (value: string) => <Tag color={value === "Yes" ? "geekblue" : "default"}>{value}</Tag>,
     },
     { title: "EPR Certificate No.", dataIndex: "eprCertificateNumber", key: "eprCertificateNumber", render: (value: string) => value || "—" },
   ];
@@ -183,11 +183,11 @@ export default function SummaryReport({
         <Button icon={<DownloadOutlined />} onClick={exportSummary}>Export Report</Button>
       </div>
 
-      <Card size="small" className="!border-[#DCE7DF] dark:!border-[#354A40]">
+      <Card size="small" className="!border-[#E2E8F0] dark:!border-[#334155]">
         <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3 lg:grid-cols-4">
-          <div><dt className="text-[11px] uppercase tracking-wide text-[#667085] dark:text-[#AAB8B0]">Company</dt><dd className="mt-0.5 font-semibold text-[#172B24] dark:text-[#E7EEE9]">{companyName}</dd></div>
-          <div><dt className="text-[11px] uppercase tracking-wide text-[#667085] dark:text-[#AAB8B0]">Plant</dt><dd className="mt-0.5 font-semibold text-[#172B24] dark:text-[#E7EEE9]">{plantName}</dd></div>
-          <div><dt className="text-[11px] uppercase tracking-wide text-[#667085] dark:text-[#AAB8B0]">Financial Year</dt><dd className="mt-0.5 font-semibold text-[#172B24] dark:text-[#E7EEE9]">{financialYear}</dd></div>
+          <div><dt className="text-[11px] uppercase tracking-wide text-[#667085] dark:text-[#94A3B8]">Company</dt><dd className="mt-0.5 font-semibold text-[#1E293B] dark:text-[#E2E8F0]">{companyName}</dd></div>
+          <div><dt className="text-[11px] uppercase tracking-wide text-[#667085] dark:text-[#94A3B8]">Plant</dt><dd className="mt-0.5 font-semibold text-[#1E293B] dark:text-[#E2E8F0]">{plantName}</dd></div>
+          <div><dt className="text-[11px] uppercase tracking-wide text-[#667085] dark:text-[#94A3B8]">Financial Year</dt><dd className="mt-0.5 font-semibold text-[#1E293B] dark:text-[#E2E8F0]">{financialYear}</dd></div>
         </dl>
       </Card>
 
@@ -204,8 +204,8 @@ export default function SummaryReport({
 
       <Card
         size="small"
-        title={<span className="text-sm font-semibold text-[#31463C] dark:text-[#E1E8E4]">Supplier-wise Summary</span>}
-        className="!border-[#DCE7DF] dark:!border-[#354A40]"
+        title={<span className="text-sm font-semibold text-[#334155] dark:text-[#E2E8F0]">Supplier-wise Summary</span>}
+        className="!border-[#E2E8F0] dark:!border-[#334155]"
       >
         <Table
           rowKey="key"

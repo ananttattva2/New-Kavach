@@ -97,11 +97,11 @@ export default async function PiboAuditReviewPage({ params, searchParams, preAud
         <Breadcrumb items={preAuditOnly ? [{ label: "Client Connect", href: "/dashboard/client-connect" }, { label: "Pre-Audit Details" }] : [{ label: "Dashboard", href: "/dashboard" }, { label: "Plastic Waste", href: "/dashboard/plastic-waste" }, { label: "Client Audit Review" }]} />
         <header className="mt-5 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#276749] dark:text-[#87C9A5]">{preAuditOnly ? "Pre-Audit Details" : "Client Audit Workflow"}</p>
-            <h1 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#172B24] dark:text-[#F0F5F2] sm:text-[28px]">{registration.basicInfo.legalName}</h1>
-            <p className="mt-2 text-sm text-[#5E7066] dark:text-[#AAB8B0]">{preAuditOnly ? registration.basicInfo.financialYear : "Review the submitted client information before progressing through the audit stages."}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4f46e5] dark:text-[#A5B4FC]">{preAuditOnly ? "Pre-Audit Details" : "Client Audit Workflow"}</p>
+            <h1 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#1E293B] dark:text-[#EEF2FF] sm:text-[28px]">{registration.basicInfo.legalName}</h1>
+            <p className="mt-2 text-sm text-[#64748B] dark:text-[#94A3B8]">{preAuditOnly ? registration.basicInfo.financialYear : "Review the submitted client information before progressing through the audit stages."}</p>
           </div>
-          <span className="rounded-full border border-[#B7DFC5] bg-[#ECF8F0] px-3 py-1.5 text-xs font-semibold text-[#276749] dark:border-[#416A52] dark:bg-[#253D30] dark:text-[#9BD2AF]">{registration.status === "submitted" ? "Submitted" : "Draft"}</span>
+          <span className="rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 text-xs font-semibold text-[#4f46e5] dark:border-[#4F46E5] dark:bg-[#334155] dark:text-[#A5B4FC]">{registration.status === "submitted" ? "Submitted" : "Draft"}</span>
         </header>
         <section className="mt-6" aria-label="Client audit review">
           <PiboAuditReview

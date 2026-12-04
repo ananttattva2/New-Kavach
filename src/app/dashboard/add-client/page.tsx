@@ -18,15 +18,15 @@ export default async function AddClientPage() {
         <Breadcrumb items={[{ label: "Dashboard", href: "/dashboard" }, { label: "Add Client" }]} />
 
         <header className="mt-7 max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#276749] dark:text-[#88CDA7]">Client Registration</p>
-          <h1 className="mt-2 text-2xl font-bold tracking-[-0.035em] text-[#172B24] dark:text-[#F0F5F2] sm:text-3xl">Choose a Waste Module</h1>
-          <p className="mt-2 text-sm leading-6 text-[#5E7066] dark:text-[#AAB8B0]">Select a waste module first. Plastic Waste will take you to the PIBO, PWP, and Paper registration options.</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#4f46e5] dark:text-[#A5B4FC]">Client Registration</p>
+          <h1 className="mt-2 text-2xl font-bold tracking-[-0.035em] text-[#1E293B] dark:text-[#EEF2FF] sm:text-3xl">Choose a Waste Module</h1>
+          <p className="mt-2 text-sm leading-6 text-[#64748B] dark:text-[#94A3B8]">Select a waste module first. Plastic Waste will take you to the PIBO, PWP, and Paper registration options.</p>
         </header>
 
         <section aria-labelledby="add-client-modules-heading" className="mt-8">
           <div className="mb-5">
-            <h2 id="add-client-modules-heading" className="text-lg font-bold text-[#172B24] dark:text-[#EDF3EF]">Waste modules</h2>
-            <p className="mt-1 text-sm text-[#5E7066] dark:text-[#9FB1A7]">Choose Plastic Waste to continue to its registration types.</p>
+            <h2 id="add-client-modules-heading" className="text-lg font-bold text-[#1E293B] dark:text-[#EEF2FF]">Waste modules</h2>
+            <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">Choose Plastic Waste to continue to its registration types.</p>
           </div>
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-6 2xl:gap-6">
             {ADD_CLIENT_MODULES.map((module, index) => (

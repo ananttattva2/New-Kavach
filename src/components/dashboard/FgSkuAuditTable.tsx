@@ -358,7 +358,7 @@ export default function FgSkuAuditTable({
   }
 
   const readonlyText = (value: string) => (
-    <span className="block min-h-8 rounded-md bg-[#F5F7F5] px-2 py-1.5 text-xs text-[#53645B] dark:bg-[#2A3A31] dark:text-[#B6C4BC]">{value || "—"}</span>
+    <span className="block min-h-8 rounded-md bg-[#F5F7F5] px-2 py-1.5 text-xs text-[#475569] dark:bg-[#334155] dark:text-[#CBD5E1]">{value || "—"}</span>
   );
 
   const componentColumns: TableColumnsType<JoinedAuditRow> = [
@@ -377,7 +377,7 @@ export default function FgSkuAuditTable({
     {
       title: "Supplier Status",
       width: 130,
-      render: (_v, row) => <Tag color={row.supplierStatus === "Registered" ? "green" : "gold"} className="m-0 text-xs">{row.supplierStatus}</Tag>,
+      render: (_v, row) => <Tag color={row.supplierStatus === "Registered" ? "geekblue" : "gold"} className="m-0 text-xs">{row.supplierStatus}</Tag>,
     },
     { title: "EPR Cert. No", width: 150, render: (_v, row) => readonlyText(row.supplierStatus === "Registered" ? row.eprCertificateNumber : "") },
     { title: "Polymer Type", width: 120, render: (_v, row) => readonlyText(row.polymerType) },
@@ -427,7 +427,7 @@ export default function FgSkuAuditTable({
               href={`/api/pibo-registrations/${registrationId}/product-compliance/${encodeURIComponent(plantId)}/files/audit-${row.sourceComponentId}?fileId=${row.additionalDocumentFileId}`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1 text-xs text-[#276749] hover:underline"
+              className="flex items-center gap-1 text-xs text-[#4f46e5] hover:underline"
             >
               <EyeOutlined /> View
             </a>
@@ -502,7 +502,7 @@ export default function FgSkuAuditTable({
       width: 130,
       render: (_v, record) => {
         const status = skuCompliance(record.components);
-        return <Tag color={status === "Compliant" ? "green" : "red"} className="m-0 text-xs font-semibold">{status}</Tag>;
+        return <Tag color={status === "Compliant" ? "geekblue" : "red"} className="m-0 text-xs font-semibold">{status}</Tag>;
       },
     },
     {
@@ -516,7 +516,7 @@ export default function FgSkuAuditTable({
             readOnly
             placeholder="Component remarks will appear here..."
             autoSize={{ minRows: 1, maxRows: 3 }}
-            className="min-w-0 bg-[#F5F7F5] text-xs dark:bg-[#2A3A31]"
+            className="min-w-0 bg-[#F5F7F5] text-xs dark:bg-[#334155]"
           />
         );
       },
@@ -534,7 +534,7 @@ export default function FgSkuAuditTable({
                 href={`/api/pibo-registrations/${registrationId}/product-compliance/${encodeURIComponent(plantId)}/files/${extra.additionalDocumentFileKey}?fileId=${extra.additionalDocumentFileId}`}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 text-xs text-[#276749] hover:underline"
+                className="flex items-center gap-1 text-xs text-[#4f46e5] hover:underline"
               >
                 <EyeOutlined /> View
               </a>
@@ -569,8 +569,8 @@ export default function FgSkuAuditTable({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#F0DDC9] bg-[#FFF9F2] px-4 py-3 dark:border-[#5B4637] dark:bg-[#302820]">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`text-[10px] font-bold uppercase tracking-[0.16em] ${postAuditMode ? "text-[#276749] dark:text-[#87C9A5]" : "text-[#B54708] dark:text-[#F0A276]"}`}>{postAuditMode ? "Manager post-audit review" : "Auditor review"}</span>
-            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#5E7066] shadow-sm dark:bg-[#213129] dark:text-[#B6C4BC]">{skuGroups.length} SKU{skuGroups.length === 1 ? "" : "s"} · {joinedRows.length} component{joinedRows.length === 1 ? "" : "s"}</span>
+            <span className={`text-[10px] font-bold uppercase tracking-[0.16em] ${postAuditMode ? "text-[#4f46e5] dark:text-[#A5B4FC]" : "text-[#B54708] dark:text-[#F0A276]"}`}>{postAuditMode ? "Manager post-audit review" : "Auditor review"}</span>
+            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#64748B] shadow-sm dark:bg-[#1e293b] dark:text-[#CBD5E1]">{skuGroups.length} SKU{skuGroups.length === 1 ? "" : "s"} · {joinedRows.length} component{joinedRows.length === 1 ? "" : "s"}</span>
           </div>
           <p className="mt-1 text-[11px] text-[#7A6557] dark:text-[#C5B2A5]">{postAuditMode ? "Review all onsite audit findings and enter manager remarks for each SKU or component." : "Mark each component as Compliant or Non-Compliant and add auditor remarks. If any component of an SKU is Non-Compliant, the SKU is automatically marked Non-Compliant."}</p>
         </div>
@@ -600,7 +600,7 @@ export default function FgSkuAuditTable({
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#DCE7DF] bg-white dark:border-[#354A40] dark:bg-[#213129]">
+      <div className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white dark:border-[#334155] dark:bg-[#1e293b]">
         <Table
           rowKey="fgCode"
           columns={skuColumns}

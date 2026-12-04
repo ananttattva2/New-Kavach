@@ -40,13 +40,13 @@ const AUDIT_STAGES: ReadonlyArray<{ id: AuditStage; label: string }> = [
 ];
 
 function Value({ children }: { children?: ReactNode }) {
-  return <span className="font-medium text-[#172B24] dark:text-[#E7EEE9]">{children || "N/A"}</span>;
+  return <span className="font-medium text-[#1E293B] dark:text-[#E2E8F0]">{children || "N/A"}</span>;
 }
 
 function Detail({ label, children }: { label: string; children?: ReactNode }) {
   return (
     <div className="grid min-w-0 gap-1 sm:grid-cols-[145px_minmax(0,1fr)] sm:gap-3">
-      <dt className="text-[#667085] dark:text-[#AAB8B0]">{label}</dt>
+      <dt className="text-[#667085] dark:text-[#94A3B8]">{label}</dt>
       <dd className="min-w-0 break-words"><Value>{children}</Value></dd>
     </div>
   );
@@ -54,10 +54,10 @@ function Detail({ label, children }: { label: string; children?: ReactNode }) {
 
 function ReviewSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="overflow-hidden rounded-xl border border-[#DCE7DF] bg-white shadow-[0_1px_3px_rgba(23,43,36,0.04)] dark:border-[#354A40] dark:bg-[#213129]">
-      <header className="flex items-center justify-between gap-3 border-b border-[#E8EFEA] bg-[#FAFCFA] px-4 py-3.5 sm:px-5 dark:border-[#354A40] dark:bg-[#26382F]">
-        <h3 className="text-sm font-semibold text-[#31463C] dark:text-[#E1E8E4]">{title}</h3>
-        <span className="rounded-full border border-[#B7DFC5] bg-[#ECF8F0] px-2.5 py-1 text-[11px] font-semibold text-[#276749] dark:border-[#416A52] dark:bg-[#253D30] dark:text-[#9BD2AF]">
+    <section className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_1px_3px_rgba(23,43,36,0.04)] dark:border-[#334155] dark:bg-[#1e293b]">
+      <header className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] bg-[#FAFCFA] px-4 py-3.5 sm:px-5 dark:border-[#334155] dark:bg-[#1E293B]">
+        <h3 className="text-sm font-semibold text-[#334155] dark:text-[#E2E8F0]">{title}</h3>
+        <span className="rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#4f46e5] dark:border-[#4F46E5] dark:bg-[#334155] dark:text-[#A5B4FC]">
           Read only
         </span>
       </header>
@@ -71,9 +71,9 @@ function AddressBlock({ title, value }: { title: string; value: PiboAddressData[
     .filter(Boolean)
     .join(", ");
   return (
-    <div className="rounded-lg border border-[#DCE7DF] bg-[#FAFCFA] p-4 dark:border-[#3A4A42] dark:bg-[#192720]">
-      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#5E7066] dark:text-[#AAB8B0]">{title}</p>
-      <p className="mt-2 text-sm leading-6 text-[#172B24] dark:text-[#E7EEE9]">{formatted || "N/A"}</p>
+    <div className="rounded-lg border border-[#E2E8F0] bg-[#FAFCFA] p-4 dark:border-[#334155] dark:bg-[#171c2c]">
+      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[#64748B] dark:text-[#94A3B8]">{title}</p>
+      <p className="mt-2 text-sm leading-6 text-[#1E293B] dark:text-[#E2E8F0]">{formatted || "N/A"}</p>
     </div>
   );
 }
@@ -82,7 +82,7 @@ function FileLink({ registrationId, documentKey, fileId, fileName }: { registrat
   if (!fileId) return <span className="text-[#98A2B3]">Not uploaded</span>;
   const href = `/api/pibo-registrations/${encodeURIComponent(registrationId)}/files/${encodeURIComponent(documentKey)}?fileId=${encodeURIComponent(fileId)}`;
   return (
-    <a href={href} target="_blank" rel="noreferrer" className="kj-focus-ring inline-flex max-w-full items-center gap-1.5 rounded text-[#276749] hover:underline dark:text-[#87C9A5]">
+    <a href={href} target="_blank" rel="noreferrer" className="kj-focus-ring inline-flex max-w-full items-center gap-1.5 rounded text-[#4f46e5] hover:underline dark:text-[#A5B4FC]">
       <Icon name="paper" className="h-4 w-4 shrink-0" />
       <span className="truncate">{fileName || "View document"}</span>
     </a>
@@ -90,7 +90,7 @@ function FileLink({ registrationId, documentKey, fileId, fileName }: { registrat
 }
 
 function EmptyState({ children }: { children: ReactNode }) {
-  return <p className="rounded-lg border border-dashed border-[#DCE7DF] bg-[#FAFCFA] px-4 py-8 text-center text-sm text-[#667085] dark:border-[#3A4A42] dark:bg-[#192720] dark:text-[#AAB8B0]">{children}</p>;
+  return <p className="rounded-lg border border-dashed border-[#E2E8F0] bg-[#FAFCFA] px-4 py-8 text-center text-sm text-[#667085] dark:border-[#334155] dark:bg-[#171c2c] dark:text-[#94A3B8]">{children}</p>;
 }
 
 function ConsentTable({ title, rows, kind, registrationId }: {
@@ -101,28 +101,28 @@ function ConsentTable({ title, rows, kind, registrationId }: {
 }) {
   return (
     <div>
-      <h4 className="mb-2.5 text-sm font-semibold text-[#344054] dark:text-[#E1E8E4]">{title}</h4>
+      <h4 className="mb-2.5 text-sm font-semibold text-[#344054] dark:text-[#E2E8F0]">{title}</h4>
       {rows.length === 0 ? <EmptyState>No details were added.</EmptyState> : (
-        <div className="overflow-x-auto rounded-lg border border-[#DCE7DF] dark:border-[#3A4A42]">
+        <div className="overflow-x-auto rounded-lg border border-[#E2E8F0] dark:border-[#334155]">
           <table className="w-full min-w-[1050px] border-collapse text-left text-xs">
-            <thead className="bg-[#F4F7F5] text-[10px] uppercase tracking-[0.05em] text-[#52625A] dark:bg-[#26382F] dark:text-[#B6C4BC]">
+            <thead className="bg-[#F1F5F9] text-[10px] uppercase tracking-[0.05em] text-[#475569] dark:bg-[#1E293B] dark:text-[#CBD5E1]">
               <tr>
                 <th className="px-3 py-3">Plant</th><th className="px-3 py-3">Consent No.</th><th className="px-3 py-3">Category</th>
                 <th className="px-3 py-3">Issue Date</th><th className="px-3 py-3">Valid Upto</th><th className="px-3 py-3">Location</th>
                 <th className="px-3 py-3">Factory Head</th><th className="px-3 py-3">Contact Person</th><th className="px-3 py-3">Document</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E8EFEA] dark:divide-[#354A40]">
+            <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#334155]">
               {rows.map((row) => {
                 const consentNumber = "consentNumber" in row ? row.consentNumber : row.consentOrderNumber;
                 return (
-                  <tr key={row.id} className="align-top text-[#475467] dark:text-[#C4D0C9]">
-                    <td className="px-3 py-3 font-medium text-[#172B24] dark:text-[#E7EEE9]">{row.plantName || "N/A"}</td>
+                  <tr key={row.id} className="align-top text-[#475467] dark:text-[#CBD5E1]">
+                    <td className="px-3 py-3 font-medium text-[#1E293B] dark:text-[#E2E8F0]">{row.plantName || "N/A"}</td>
                     <td className="px-3 py-3">{consentNumber || "N/A"}</td><td className="px-3 py-3">{row.category || "N/A"}</td>
                     <td className="px-3 py-3">{row.issueDate || "N/A"}</td><td className="px-3 py-3">{row.validUpto || "N/A"}</td>
                     <td className="max-w-[190px] px-3 py-3">{row.plantLocation || "N/A"}</td>
-                    <td className="px-3 py-3"><p>{row.factoryHead.name || "N/A"}</p><p className="mt-1 text-[11px] text-[#7A8981]">{row.factoryHead.phone || row.factoryHead.email}</p></td>
-                    <td className="px-3 py-3"><p>{row.contactPerson.name || "N/A"}</p><p className="mt-1 text-[11px] text-[#7A8981]">{row.contactPerson.phone || row.contactPerson.email}</p></td>
+                    <td className="px-3 py-3"><p>{row.factoryHead.name || "N/A"}</p><p className="mt-1 text-[11px] text-[#64748B]">{row.factoryHead.phone || row.factoryHead.email}</p></td>
+                    <td className="px-3 py-3"><p>{row.contactPerson.name || "N/A"}</p><p className="mt-1 text-[11px] text-[#64748B]">{row.contactPerson.phone || row.contactPerson.email}</p></td>
                     <td className="max-w-[180px] px-3 py-3"><FileLink registrationId={registrationId} documentKey={`${kind}-${row.id}`} fileId={row.fileId} fileName={row.fileName} /></td>
                   </tr>
                 );
@@ -177,13 +177,13 @@ export default function PiboAuditReview({
   return (
     <div>
       {submittedNow && (
-        <div role="status" className="mb-5 flex items-start gap-2 rounded-lg border border-[#ABEFC6] bg-[#ECFDF3] px-4 py-3 text-sm text-[#067647] dark:border-[#315E45] dark:bg-[#1E3428] dark:text-[#91D0AE]">
+        <div role="status" className="mb-5 flex items-start gap-2 rounded-lg border border-[#E0E7FF] bg-[#EEF2FF] px-4 py-3 text-sm text-[#4f46e5] dark:border-[#4338CA] dark:bg-[#1E293B] dark:text-[#A5B4FC]">
           <Icon name="check-circle" className="mt-0.5 h-4 w-4 shrink-0" />
           Client submitted successfully for Pre-Audit Check.
         </div>
       )}
 
-      {!preAuditOnly && <div role="tablist" aria-label="Audit stages" className="grid grid-cols-3 gap-1 rounded-xl border border-[#DCE7DF] bg-white p-1.5 shadow-[0_2px_8px_rgba(23,43,36,0.06)] dark:border-[#354A40] dark:bg-[#213129]">
+      {!preAuditOnly && <div role="tablist" aria-label="Audit stages" className="grid grid-cols-3 gap-1 rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-[0_2px_8px_rgba(23,43,36,0.06)] dark:border-[#334155] dark:bg-[#1e293b]">
         {AUDIT_STAGES.map((stage, index) => (
           <button
             key={stage.id}
@@ -191,13 +191,13 @@ export default function PiboAuditReview({
             role="tab"
             aria-selected={activeStage === stage.id}
             onClick={() => setActiveStage(stage.id)}
-            className={`kj-focus-ring group relative flex min-h-12 items-center justify-center rounded-lg px-1.5 py-2 text-center text-[11px] font-semibold leading-4 transition sm:min-h-14 sm:px-4 sm:text-base ${activeStage === stage.id ? "bg-[#E4F2E8] text-[#176B43] shadow-sm ring-1 ring-inset ring-[#A9D8B8] dark:bg-[#274334] dark:text-[#A5DFB9] dark:ring-[#416A52]" : "text-[#475467] hover:bg-[#F4F7F5] hover:text-[#276749] dark:text-[#C4D0C9] dark:hover:bg-[#26382F] dark:hover:text-[#9BD2AF]"}`}
+            className={`kj-focus-ring group relative flex min-h-12 items-center justify-center rounded-lg px-1.5 py-2 text-center text-[11px] font-semibold leading-4 transition sm:min-h-14 sm:px-4 sm:text-base ${activeStage === stage.id ? "bg-[#EEF2FF] text-[#4F46E5] shadow-sm ring-1 ring-inset ring-[#C7D2FE] dark:bg-[#334155] dark:text-[#C7D2FE] dark:ring-[#4F46E5]" : "text-[#475467] hover:bg-[#F1F5F9] hover:text-[#4f46e5] dark:text-[#CBD5E1] dark:hover:bg-[#1E293B] dark:hover:text-[#A5B4FC]"}`}
           >
-            <span className={`mr-1.5 hidden h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold sm:inline-flex ${activeStage === stage.id ? "bg-[#276749] text-white dark:bg-[#7EC79D] dark:text-[#173C29]" : "bg-[#EDF2EE] text-[#667085] dark:bg-[#354A40] dark:text-[#B6C4BC]"}`}>
+            <span className={`mr-1.5 hidden h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold sm:inline-flex ${activeStage === stage.id ? "bg-[#4f46e5] text-white dark:bg-[#A5B4FC] dark:text-[#1E293B]" : "bg-[#F1F5F9] text-[#667085] dark:bg-[#334155] dark:text-[#CBD5E1]"}`}>
               {index + 1}
             </span>
             <span>{stage.label}</span>
-            {activeStage === stage.id && <span aria-hidden="true" className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-[#2C9B61]" />}
+            {activeStage === stage.id && <span aria-hidden="true" className="absolute inset-x-4 bottom-0 h-0.5 rounded-full bg-[#818CF8]" />}
           </button>
         ))}
       </div>}
@@ -206,28 +206,28 @@ export default function PiboAuditReview({
         <section className="mt-5 space-y-3" aria-label="Onsite audit plants">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 className="text-base font-semibold text-[#172B24] dark:text-[#E7EEE9]">Select a plant for onsite audit</h2>
-              <p className="mt-1 text-sm text-[#667085] dark:text-[#AAB8B0]">Start the onsite audit for one of the client&apos;s registered plants.</p>
+              <h2 className="text-base font-semibold text-[#1E293B] dark:text-[#E2E8F0]">Select a plant for onsite audit</h2>
+              <p className="mt-1 text-sm text-[#667085] dark:text-[#94A3B8]">Start the onsite audit for one of the client&apos;s registered plants.</p>
             </div>
-            <span className="text-xs font-medium text-[#5E7066] dark:text-[#AAB8B0]">{onsitePlants.length} {onsitePlants.length === 1 ? "plant" : "plants"}</span>
+            <span className="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">{onsitePlants.length} {onsitePlants.length === 1 ? "plant" : "plants"}</span>
           </div>
 
           {onsitePlants.length ? onsitePlants.map((plant) => {
             return (
-              <article key={plant.id} className="overflow-hidden rounded-xl border border-[#DCE7DF] bg-white shadow-[0_2px_8px_rgba(23,43,36,0.05)] dark:border-[#354A40] dark:bg-[#213129]">
+              <article key={plant.id} className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_2px_8px_rgba(23,43,36,0.05)] dark:border-[#334155] dark:bg-[#1e293b]">
                 <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#FFF5E8] text-[#D96520] dark:bg-[#443126] dark:text-[#F0A276]">
                       <Icon name="factory" className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
-                      <h3 className="truncate text-sm font-semibold text-[#172B24] dark:text-[#E7EEE9]">{plant.name}</h3>
-                      <p className="mt-0.5 truncate text-xs text-[#667085] dark:text-[#AAB8B0]">{plant.location || plant.address || "Plant Unit"}</p>
+                      <h3 className="truncate text-sm font-semibold text-[#1E293B] dark:text-[#E2E8F0]">{plant.name}</h3>
+                      <p className="mt-0.5 truncate text-xs text-[#667085] dark:text-[#94A3B8]">{plant.location || plant.address || "Plant Unit"}</p>
                     </div>
                   </div>
                   <Link
                     href={`/dashboard/plastic-waste/audit/${encodeURIComponent(data.registrationId)}/onsite/${encodeURIComponent(plant.id)}`}
-                    className="kj-focus-ring inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#276749] bg-white px-5 text-sm font-semibold text-[#276749] shadow-sm transition hover:bg-[#EDF7F1] sm:w-auto dark:bg-[#213129] dark:text-[#9BD2AF] dark:hover:bg-[#29483A]"
+                    className="kj-focus-ring inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#4f46e5] bg-white px-5 text-sm font-semibold text-[#4f46e5] shadow-sm transition hover:bg-[#EEF2FF] sm:w-auto dark:bg-[#1e293b] dark:text-[#A5B4FC] dark:hover:bg-[#334155]"
                   >
                     <Icon name="check-circle" className="h-4 w-4" />
                     Start Audit
@@ -247,11 +247,11 @@ export default function PiboAuditReview({
           ))} />
       ) : (
       <>
-      <div className="mt-5 rounded-xl border border-[#DCE7DF] bg-white p-1.5 shadow-sm dark:border-[#354A40] dark:bg-[#213129]">
+      <div className="mt-5 rounded-xl border border-[#E2E8F0] bg-white p-1.5 shadow-sm dark:border-[#334155] dark:bg-[#1e293b]">
         <div role="tablist" aria-label="Client read-only details" className="grid gap-1 sm:grid-cols-2 xl:grid-cols-4">
           {REVIEW_TABS.map((tab) => (
             <button key={tab.id} type="button" role="tab" aria-selected={activeTab === tab.id} onClick={() => setActiveTab(tab.id)}
-              className={`kj-focus-ring min-h-10 rounded-lg px-3 py-2 text-xs font-semibold transition sm:text-sm ${activeTab === tab.id ? "bg-[#276749] text-white shadow-sm" : "text-[#5E7066] hover:bg-[#EDF4EF] hover:text-[#276749] dark:text-[#B6C4BC] dark:hover:bg-[#26382F] dark:hover:text-[#9BD2AF]"}`}
+              className={`kj-focus-ring min-h-10 rounded-lg px-3 py-2 text-xs font-semibold transition sm:text-sm ${activeTab === tab.id ? "bg-[#4f46e5] text-white shadow-sm" : "text-[#64748B] hover:bg-[#EEF2FF] hover:text-[#4f46e5] dark:text-[#CBD5E1] dark:hover:bg-[#1E293B] dark:hover:text-[#A5B4FC]"}`}
             >{tab.label}</button>
           ))}
         </div>
@@ -265,11 +265,11 @@ export default function PiboAuditReview({
               <Detail label="Company Group">{basicInfo.companyGroupName}</Detail><Detail label="Company Type">{basicInfo.companyType}</Detail>
               <Detail label="Financial Year">{basicInfo.financialYear}</Detail><Detail label="PIBO Category">{basicInfo.piboCategory}</Detail>
             </dl>
-            <div className="my-5 border-t border-[#E8EFEA] dark:border-[#354A40]" />
-            <h4 className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-[#276749] dark:text-[#87C9A5]">Authorised Person Details</h4>
+            <div className="my-5 border-t border-[#E2E8F0] dark:border-[#334155]" />
+            <h4 className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-[#4f46e5] dark:text-[#A5B4FC]">Authorised Person Details</h4>
             <dl className="grid gap-x-10 gap-y-4 text-sm lg:grid-cols-2"><Detail label="Name">{basicInfo.authorisedName}</Detail><Detail label="Contact Number">{basicInfo.authorisedPhone}</Detail><Detail label="Email">{basicInfo.authorisedEmail}</Detail></dl>
-            <div className="my-5 border-t border-[#E8EFEA] dark:border-[#354A40]" />
-            <h4 className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-[#276749] dark:text-[#87C9A5]">Coordinating Person Details</h4>
+            <div className="my-5 border-t border-[#E2E8F0] dark:border-[#334155]" />
+            <h4 className="mb-3 text-xs font-bold uppercase tracking-[0.08em] text-[#4f46e5] dark:text-[#A5B4FC]">Coordinating Person Details</h4>
             <dl className="grid gap-x-10 gap-y-4 text-sm lg:grid-cols-2"><Detail label="Name">{basicInfo.coordinatingName}</Detail><Detail label="Contact Number">{basicInfo.coordinatingPhone}</Detail><Detail label="Email">{basicInfo.coordinatingEmail}</Detail></dl>
           </ReviewSection>
         )}
@@ -283,22 +283,22 @@ export default function PiboAuditReview({
         {activeTab === "documents" && (
           <div className="space-y-4">
             <ReviewSection title="Company Documents">
-              <div className="divide-y divide-[#E8EFEA] text-sm dark:divide-[#354A40]">
+              <div className="divide-y divide-[#E2E8F0] text-sm dark:divide-[#334155]">
                 {PIBO_CERTIFICATE_TYPES.map((certificate) => {
                   const record = documents.certificates.find((item) => item.type === certificate.id);
-                  return <div key={certificate.id} className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[220px_1fr_1fr]"><span className="font-medium text-[#344054] dark:text-[#E1E8E4]">{certificate.label}</span><span className="text-[#667085] dark:text-[#AAB8B0]">{record?.certificateNumber || "No certificate number"}</span>{record ? <FileLink registrationId={data.registrationId} documentKey={certificate.id} fileId={record.fileId} fileName={record.fileName} /> : <span className="text-[#98A2B3]">Not uploaded</span>}</div>;
+                  return <div key={certificate.id} className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[220px_1fr_1fr]"><span className="font-medium text-[#344054] dark:text-[#E2E8F0]">{certificate.label}</span><span className="text-[#667085] dark:text-[#94A3B8]">{record?.certificateNumber || "No certificate number"}</span>{record ? <FileLink registrationId={data.registrationId} documentKey={certificate.id} fileId={record.fileId} fileName={record.fileName} /> : <span className="text-[#98A2B3]">Not uploaded</span>}</div>;
                 })}
               </div>
             </ReviewSection>
             <ReviewSection title="MSME Details">
-              {documents.msmeDetails.length === 0 ? <EmptyState>No MSME details were added.</EmptyState> : <div className="grid gap-3 md:grid-cols-2">{documents.msmeDetails.map((row) => <div key={row.id} className="rounded-lg border border-[#DCE7DF] p-4 text-sm dark:border-[#3A4A42]"><p className="font-semibold text-[#172B24] dark:text-[#E7EEE9]">{row.udyamNumber || "MSME record"}</p><p className="mt-1 text-[#667085] dark:text-[#AAB8B0]">{[row.year, row.status, row.majorActivity].filter(Boolean).join(" · ") || "N/A"}</p><div className="mt-3"><FileLink registrationId={data.registrationId} documentKey={`msme-${row.id}`} fileId={row.fileId} fileName={row.fileName} /></div></div>)}</div>}
+              {documents.msmeDetails.length === 0 ? <EmptyState>No MSME details were added.</EmptyState> : <div className="grid gap-3 md:grid-cols-2">{documents.msmeDetails.map((row) => <div key={row.id} className="rounded-lg border border-[#E2E8F0] p-4 text-sm dark:border-[#334155]"><p className="font-semibold text-[#1E293B] dark:text-[#E2E8F0]">{row.udyamNumber || "MSME record"}</p><p className="mt-1 text-[#667085] dark:text-[#94A3B8]">{[row.year, row.status, row.majorActivity].filter(Boolean).join(" · ") || "N/A"}</p><div className="mt-3"><FileLink registrationId={data.registrationId} documentKey={`msme-${row.id}`} fileId={row.fileId} fileName={row.fileName} /></div></div>)}</div>}
             </ReviewSection>
           </div>
         )}
 
         {activeTab === "consents" && (
           <ReviewSection title="CTE & CTO/CCA Details">
-            {consents ? <div className="space-y-6"><ConsentTable title="CTE Details" rows={consents.cteDetails} kind="cte" registrationId={data.registrationId} /><ConsentTable title="CTO/CCA Details" rows={consents.ctoDetails} kind="cto" registrationId={data.registrationId} /><div className="grid gap-3 sm:grid-cols-3"><div className="rounded-lg bg-[#F4F7F5] p-4 dark:bg-[#192720]"><p className="text-xs text-[#667085]">Plant locations</p><p className="mt-1 text-xl font-bold text-[#172B24] dark:text-[#E7EEE9]">{consents.numberOfPlantLocations}</p></div><div className="rounded-lg bg-[#F4F7F5] p-4 dark:bg-[#192720]"><p className="text-xs text-[#667085]">CTE products</p><p className="mt-1 text-xl font-bold text-[#172B24] dark:text-[#E7EEE9]">{consents.cteProductionCapacity.length}</p></div><div className="rounded-lg bg-[#F4F7F5] p-4 dark:bg-[#192720]"><p className="text-xs text-[#667085]">CTO/CCA products</p><p className="mt-1 text-xl font-bold text-[#172B24] dark:text-[#E7EEE9]">{consents.ctoProducts.length}</p></div></div><div><h4 className="mb-2 text-sm font-semibold text-[#344054] dark:text-[#E1E8E4]">Regulations Covered</h4><div className="flex flex-wrap gap-2">{consents.regulationsCovered.length ? consents.regulationsCovered.map((item) => <span key={item} className="rounded-full border border-[#B7DFC5] bg-[#ECF8F0] px-3 py-1.5 text-xs font-medium text-[#276749] dark:border-[#416A52] dark:bg-[#253D30] dark:text-[#9BD2AF]">{item}</span>) : <span className="text-sm text-[#98A2B3]">None selected</span>}</div></div></div> : <EmptyState>No CTE or CTO/CCA details were saved.</EmptyState>}
+            {consents ? <div className="space-y-6"><ConsentTable title="CTE Details" rows={consents.cteDetails} kind="cte" registrationId={data.registrationId} /><ConsentTable title="CTO/CCA Details" rows={consents.ctoDetails} kind="cto" registrationId={data.registrationId} /><div className="grid gap-3 sm:grid-cols-3"><div className="rounded-lg bg-[#F1F5F9] p-4 dark:bg-[#171c2c]"><p className="text-xs text-[#667085]">Plant locations</p><p className="mt-1 text-xl font-bold text-[#1E293B] dark:text-[#E2E8F0]">{consents.numberOfPlantLocations}</p></div><div className="rounded-lg bg-[#F1F5F9] p-4 dark:bg-[#171c2c]"><p className="text-xs text-[#667085]">CTE products</p><p className="mt-1 text-xl font-bold text-[#1E293B] dark:text-[#E2E8F0]">{consents.cteProductionCapacity.length}</p></div><div className="rounded-lg bg-[#F1F5F9] p-4 dark:bg-[#171c2c]"><p className="text-xs text-[#667085]">CTO/CCA products</p><p className="mt-1 text-xl font-bold text-[#1E293B] dark:text-[#E2E8F0]">{consents.ctoProducts.length}</p></div></div><div><h4 className="mb-2 text-sm font-semibold text-[#344054] dark:text-[#E2E8F0]">Regulations Covered</h4><div className="flex flex-wrap gap-2">{consents.regulationsCovered.length ? consents.regulationsCovered.map((item) => <span key={item} className="rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-3 py-1.5 text-xs font-medium text-[#4f46e5] dark:border-[#4F46E5] dark:bg-[#334155] dark:text-[#A5B4FC]">{item}</span>) : <span className="text-sm text-[#98A2B3]">None selected</span>}</div></div></div> : <EmptyState>No CTE or CTO/CCA details were saved.</EmptyState>}
           </ReviewSection>
         )}
       </div>

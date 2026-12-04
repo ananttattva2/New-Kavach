@@ -6,9 +6,9 @@ import type { PostAuditPlantData } from "@/components/dashboard/PostAuditCheck";
 import { calcMonthlyPurchaseMT, calcRecycledQty } from "@/lib/pcr-quantities";
 import { UREP_YEARS, normalizeUrepTarget, type UrepTarget, type UrepYear } from "@/lib/urep-targets";
 
-const field = "kj-focus-ring rounded-md border border-slate-300 bg-white px-2 py-1 text-xs dark:border-[#45574D] dark:bg-[#192720]";
-const tableHeader = "border-y border-slate-200 bg-slate-50 text-slate-700 dark:border-[#354A40] dark:bg-[#26382F] dark:text-slate-200";
-const rowsClass = "divide-y divide-slate-100 dark:divide-[#354A40]";
+const field = "kj-focus-ring rounded-md border border-slate-300 bg-white px-2 py-1 text-xs dark:border-[#475569] dark:bg-[#171c2c]";
+const tableHeader = "border-y border-slate-200 bg-slate-50 text-slate-700 dark:border-[#334155] dark:bg-[#1E293B] dark:text-slate-200";
+const rowsClass = "divide-y divide-slate-100 dark:divide-[#334155]";
 const decimal = new Intl.NumberFormat("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const keyFor = ({ category, year }: UrepTarget) => `${year}:${category}`;
 
@@ -72,11 +72,11 @@ export default function UrepTargetTable({ targets, plants, financialYear, canEdi
   }
 
   return (
-    <section className="rounded-xl border border-[#DCE7DF] bg-white p-4 shadow-sm sm:p-5 dark:border-[#354A40] dark:bg-[#213129]">
+    <section className="rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm sm:p-5 dark:border-[#334155] dark:bg-[#1e293b]">
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold">UREP Target (Normalized)</h3>
-          <p className="mt-1 text-sm text-[#5E7066] dark:text-[#AAB8B0]">
+          <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">
             {canEdit ? "Shared recycled-content targets. Changes save when you leave a field." : "Read-only view of shared recycled-content targets."}
           </p>
         </div>
@@ -101,8 +101,8 @@ export default function UrepTargetTable({ targets, plants, financialYear, canEdi
                   <td className="px-3 py-1 tabular-nums">{row.year}</td>
                   <td className="px-3 py-1">
                     <div className="flex flex-wrap items-center justify-end gap-2">
-                      <span role="status" className="text-xs text-[#5E7066] dark:text-[#AAB8B0]">{feedback[key]}</span>
-                      <input type="number" min={0} max={100} step="any" className={`${field} w-20 text-right tabular-nums read-only:bg-[#F4F7F5] dark:read-only:bg-[#26382F]`}
+                      <span role="status" className="text-xs text-[#64748B] dark:text-[#94A3B8]">{feedback[key]}</span>
+                      <input type="number" min={0} max={100} step="any" className={`${field} w-20 text-right tabular-nums read-only:bg-[#F1F5F9] dark:read-only:bg-[#1E293B]`}
                         aria-label={`${row.category} recycled target for ${row.year} in percent`}
                         value={drafts[key] ?? row.targetValue} readOnly={!canEdit || saving[key]}
                         onChange={(event) => {
@@ -124,7 +124,7 @@ export default function UrepTargetTable({ targets, plants, financialYear, canEdi
       </div>
       <section className="mt-6" aria-labelledby="urep-performance-heading">
         <h3 id="urep-performance-heading" className="text-base font-semibold">UREP Performance Summary</h3>
-        <p className="mb-3 mt-1 text-xs text-[#5E7066] dark:text-[#AAB8B0]">
+        <p className="mb-3 mt-1 text-xs text-[#64748B] dark:text-[#94A3B8]">
           {matchesAuditYear ? "Compare recycled targets with recorded performance by EPR category across all plants." : `Purchase and recycled quantities are available for this audit’s financial year (${financialYear || "unspecified"}).`}
         </p>
         <div className="overflow-x-auto">
@@ -151,7 +151,7 @@ export default function UrepTargetTable({ targets, plants, financialYear, canEdi
                     ))}
                     <td className="px-3 py-1.5">
                       {matchesAuditYear ? (
-                        <span className={`inline-flex items-center gap-1 font-medium ${shortfall ? "text-red-700 dark:text-red-300" : "text-emerald-700 dark:text-emerald-300"}`}>
+                        <span className={`inline-flex items-center gap-1 font-medium ${shortfall ? "text-red-700 dark:text-red-300" : "text-indigo-700 dark:text-indigo-300"}`}>
                           {shortfall ? <LuCircleAlert aria-hidden="true" /> : <LuCircleCheck aria-hidden="true" />}
                           <span className="sr-only">{shortfall ? "Below target: " : "At or above target: "}</span>
                           {decimal.format(Math.abs(deviation) < 0.005 ? 0 : deviation)}

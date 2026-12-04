@@ -272,11 +272,11 @@ export default function PcrContentTable({ registrationId, plantId, companyName, 
   );
 
   const readonlyText = (value: string) => (
-    <span className="block rounded-md bg-[#F5F7F5] px-2 py-1.5 text-xs text-[#53645B] dark:bg-[#2A3A31] dark:text-[#B6C4BC]">{value || "—"}</span>
+    <span className="block rounded-md bg-[#F5F7F5] px-2 py-1.5 text-xs text-[#475569] dark:bg-[#334155] dark:text-[#CBD5E1]">{value || "—"}</span>
   );
 
   const calcText = (value: number) => (
-    <span className="block rounded-md bg-[#EEF4EF] px-2 py-1.5 text-xs font-medium text-[#167A45] dark:bg-[#24362C] dark:text-[#9BD2AF]">{formatNumber(value)}</span>
+    <span className="block rounded-md bg-[#EEF2FF] px-2 py-1.5 text-xs font-medium text-[#4F46E5] dark:bg-[#1E293B] dark:text-[#A5B4FC]">{formatNumber(value)}</span>
   );
 
   const columns: TableColumnsType<JoinedRow> = [
@@ -336,7 +336,7 @@ export default function PcrContentTable({ registrationId, plantId, companyName, 
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#B54708] dark:text-[#F0A276]">Auto-fetched from Finished Goods & Component Details</span>
-            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#5E7066] shadow-sm dark:bg-[#213129] dark:text-[#B6C4BC]">{joinedRows.length} PCR row{joinedRows.length === 1 ? "" : "s"}</span>
+            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#64748B] shadow-sm dark:bg-[#1e293b] dark:text-[#CBD5E1]">{joinedRows.length} PCR row{joinedRows.length === 1 ? "" : "s"}</span>
           </div>
           <p className="mt-1 text-[11px] text-[#7A6557] dark:text-[#C5B2A5]">System Code, SKU Code, Supplier Name, Component details, Polymer Type and Category of EPR are auto-fetched. Monthly purchase MT, Recycled QTY, Recycled Qrt Amount, Virgin Qty and Virgin Qty Amount are auto-calculated. Enter Recycled % as a whole number (e.g. 25 for 25%); it is converted to 0.25 automatically.</p>
         </div>
@@ -348,7 +348,7 @@ export default function PcrContentTable({ registrationId, plantId, companyName, 
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#DCE7DF] bg-white dark:border-[#354A40] dark:bg-[#213129]">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white dark:border-[#334155] dark:bg-[#1e293b]">
         <Table<JoinedRow>
           rowKey="id"
           columns={columns}

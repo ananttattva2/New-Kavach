@@ -30,7 +30,7 @@ export default function ComplianceSummaryTable({ label, rows, showSuppliers = fa
             <th scope="col" className="px-3 py-1">{label}</th>
             <th scope="col" className="px-3 py-1 text-right">{showSuppliers ? "Suppliers" : "Recycled share"}</th>
             <th scope="col" className="px-3 py-1 text-right">Purchase (MT)</th>
-            <th scope="col" className="px-3 py-1 text-right text-emerald-800 dark:text-emerald-300">Recycled (MT)</th>
+            <th scope="col" className="px-3 py-1 text-right text-indigo-800 dark:text-indigo-300">Recycled (MT)</th>
             <th scope="col" className="px-3 py-1 text-right">Virgin (MT)</th>
           </tr>
         </thead>
@@ -40,7 +40,7 @@ export default function ComplianceSummaryTable({ label, rows, showSuppliers = fa
               <th scope="row" className="break-words px-3 py-1 font-semibold text-[#102653] dark:text-slate-100">{name}</th>
               <td className="px-3 py-1 text-right text-slate-600 dark:text-slate-300">{showSuppliers ? row.suppliers : percent(row.recycled, row.purchase)}</td>
               {[row.purchase, row.recycled, row.virgin].map((value, index) => (
-                <td key={index} className={`break-words px-3 py-1 text-right ${index === 1 && value > 0 ? "font-semibold text-emerald-800 dark:text-emerald-300" : ""}`}>{hasPurchases ? format(value) : "—"}</td>
+                <td key={index} className={`break-words px-3 py-1 text-right ${index === 1 && value > 0 ? "font-semibold text-indigo-800 dark:text-indigo-300" : ""}`}>{hasPurchases ? format(value) : "—"}</td>
               ))}
             </tr>
           ))}

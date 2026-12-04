@@ -16,9 +16,9 @@ export default async function AddPlasticWasteClientPage() {
         ]} />
 
         <header className="mx-auto mt-6 max-w-2xl text-center sm:mt-8">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#276749] dark:text-[#87C9A5]">Plastic Waste Registration</p>
-          <h1 className="mt-2 text-2xl font-bold tracking-[-0.035em] text-[#172B24] dark:text-[#F0F5F2] sm:text-[30px]">Register New Client</h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#5E7066] dark:text-[#AAB8B0]">Choose the entity type to continue. The registration form and compliance requirements will be configured for the selected entity.</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4f46e5] dark:text-[#A5B4FC]">Plastic Waste Registration</p>
+          <h1 className="mt-2 text-2xl font-bold tracking-[-0.035em] text-[#1E293B] dark:text-[#EEF2FF] sm:text-[30px]">Register New Client</h1>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#64748B] dark:text-[#94A3B8]">Choose the entity type to continue. The registration form and compliance requirements will be configured for the selected entity.</p>
         </header>
 
         <section aria-label="Choose a Plastic Waste entity type" className="mt-8 sm:mt-10"><PlasticWasteEntityGrid /></section>

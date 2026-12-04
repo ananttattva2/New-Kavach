@@ -9,10 +9,10 @@ type FieldErrors = { email?: string; password?: string; code?: string };
 type LoginResponse = { error?: string; requiresOtp?: boolean; challengeId?: string; maskedEmail?: string };
 
 const inputClass =
-  "kj-focus-ring h-[46px] w-full rounded-xl border bg-white pl-11 pr-4 text-[14px] text-[#172B24] shadow-[0_1px_2px_rgba(23,43,36,0.03)] transition placeholder:text-[#8B9A91] hover:border-[#d6c3b0] focus:border-[#ea7c2c] focus:ring-4 focus:ring-[#f4b860]/25 focus:outline-none disabled:cursor-not-allowed disabled:bg-[#F3F6F3]";
+  "kj-focus-ring h-[46px] w-full rounded-xl border bg-white pl-11 pr-4 text-[14px] text-[#1E293B] shadow-[0_1px_2px_rgba(23,43,36,0.03)] transition placeholder:text-[#94A3B8] hover:border-[#d6c3b0] focus:border-[#ea7c2c] focus:ring-4 focus:ring-[#f4b860]/25 focus:outline-none disabled:cursor-not-allowed disabled:bg-[#F1F5F9]";
 
 const inputIcon =
-  "pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#9aa8a0]";
+  "pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94a3b8]";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -130,21 +130,21 @@ export default function LoginForm() {
   if (step === "otp") {
     return (
       <form onSubmit={handleOtp} noValidate className="mt-5 space-y-4">
-        <div className="rounded-xl border border-[#DCE7DF] bg-[#F7F9F6] px-4 py-3 text-sm leading-6 text-[#5E7066]">
-          Enter the 6-digit code sent to <span className="font-semibold text-[#172B24]">{maskedEmail}</span>. It expires in 5 minutes.
+        <div className="rounded-xl border border-[#E2E8F0] bg-[#EEF2FF] px-4 py-3 text-sm leading-6 text-[#64748B]">
+          Enter the 6-digit code sent to <span className="font-semibold text-[#1E293B]">{maskedEmail}</span>. It expires in 5 minutes.
         </div>
-        {notice && <div role="status" className="rounded-xl border border-[#BFD8C7] bg-[#EDF7F0] px-4 py-3 text-sm text-[#276749]">{notice}</div>}
+        {notice && <div role="status" className="rounded-xl border border-[#C7D2FE] bg-[#EEF2FF] px-4 py-3 text-sm text-[#4f46e5]">{notice}</div>}
         {error && <div role="alert" className="rounded-xl border border-[#D9AAA3] bg-[#FFF4F1] px-4 py-3 text-sm leading-6 text-[#8C3025]">{error}</div>}
         <div>
-          <label htmlFor="code" className="mb-2 block text-sm font-semibold text-[#243B31]">Verification code</label>
-          <input id="code" name="code" type="text" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={6} pattern="[0-9]{6}" disabled={loading} aria-invalid={Boolean(fieldErrors.code)} aria-describedby={fieldErrors.code ? "code-error" : "code-help"} className={`${inputClass} text-center text-xl font-bold tracking-[0.35em] ${fieldErrors.code ? "border-[#B84B3D]" : "border-[#DCE7DF]"}`} placeholder="000000" />
-          {fieldErrors.code ? <p id="code-error" className="mt-1.5 text-sm text-[#A33D31]">{fieldErrors.code}</p> : <p id="code-help" className="mt-1.5 text-xs text-[#6B7C72]">Only the latest code can be used.</p>}
+          <label htmlFor="code" className="mb-2 block text-sm font-semibold text-[#334155]">Verification code</label>
+          <input id="code" name="code" type="text" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={6} pattern="[0-9]{6}" disabled={loading} aria-invalid={Boolean(fieldErrors.code)} aria-describedby={fieldErrors.code ? "code-error" : "code-help"} className={`${inputClass} text-center text-xl font-bold tracking-[0.35em] ${fieldErrors.code ? "border-[#B84B3D]" : "border-[#E2E8F0]"}`} placeholder="000000" />
+          {fieldErrors.code ? <p id="code-error" className="mt-1.5 text-sm text-[#A33D31]">{fieldErrors.code}</p> : <p id="code-help" className="mt-1.5 text-xs text-[#64748B]">Only the latest code can be used.</p>}
         </div>
         <button type="submit" disabled={loading || resending} className="kj-focus-ring flex h-[46px] w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#f97316] to-[#fb923c] px-5 text-sm font-bold text-white shadow-[0_10px_22px_rgba(234,124,44,0.35)] transition hover:from-[#ea620c] hover:to-[#f08424] active:translate-y-px disabled:cursor-wait disabled:opacity-70">
           {loading ? <><span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />Verifying…</> : "Verify and sign in"}
         </button>
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-          <button type="button" onClick={returnToCredentials} disabled={loading || resending} className="kj-focus-ring rounded font-semibold text-[#5E7066] underline-offset-4 hover:text-[#ea7c2c] hover:underline">Back to sign in</button>
+          <button type="button" onClick={returnToCredentials} disabled={loading || resending} className="kj-focus-ring rounded font-semibold text-[#64748B] underline-offset-4 hover:text-[#ea7c2c] hover:underline">Back to sign in</button>
           <button type="button" onClick={resendCode} disabled={loading || resending} className="kj-focus-ring rounded font-semibold text-[#ea7c2c] underline-offset-4 hover:underline disabled:cursor-wait disabled:opacity-60">{resending ? "Sending…" : "Resend code"}</button>
         </div>
       </form>
@@ -155,19 +155,19 @@ export default function LoginForm() {
     <form onSubmit={handleCredentials} noValidate className="mt-5 space-y-4">
       {error && <div role="alert" className="rounded-xl border border-[#D9AAA3] bg-[#FFF4F1] px-4 py-3 text-sm leading-6 text-[#8C3025]">{error}</div>}
       <div>
-        <label htmlFor="email" className="mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-[#31493E]">Email Address</label>
+        <label htmlFor="email" className="mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-[#3730A3]">Email Address</label>
         <div className="relative">
           <span className={inputIcon} aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5 12 13l9-5.5M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z" />
             </svg>
           </span>
-          <input id="email" name="email" type="email" autoComplete="email" autoFocus inputMode="email" disabled={loading} aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? "email-error" : undefined} className={`${inputClass} ${fieldErrors.email ? "border-[#B84B3D]" : "border-[#E3E7E4]"}`} placeholder="you@company.com" />
+          <input id="email" name="email" type="email" autoComplete="email" autoFocus inputMode="email" disabled={loading} aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? "email-error" : undefined} className={`${inputClass} ${fieldErrors.email ? "border-[#B84B3D]" : "border-[#E2E8F0]"}`} placeholder="you@company.com" />
         </div>
         {fieldErrors.email && <p id="email-error" className="mt-1.5 text-sm text-[#A33D31]">{fieldErrors.email}</p>}
       </div>
       <div>
-        <label htmlFor="password" className="mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-[#31493E]">Password</label>
+        <label htmlFor="password" className="mb-2 block text-xs font-bold uppercase tracking-[0.08em] text-[#3730A3]">Password</label>
         <div className="relative">
           <span className={inputIcon} aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5">
@@ -175,15 +175,15 @@ export default function LoginForm() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M8 10V7a4 4 0 0 1 8 0v3" />
             </svg>
           </span>
-          <input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" disabled={loading} aria-invalid={Boolean(fieldErrors.password)} aria-describedby={fieldErrors.password ? "password-error" : undefined} className={`${inputClass} pr-12 ${fieldErrors.password ? "border-[#B84B3D]" : "border-[#E3E7E4]"}`} placeholder="Enter your password" />
-          <button type="button" onClick={() => setShowPassword((value) => !value)} disabled={loading} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="kj-focus-ring absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#5E7066] hover:bg-[#F3EDE5] hover:text-[#ea7c2c]"><EyeIcon hidden={showPassword} /></button>
+          <input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" disabled={loading} aria-invalid={Boolean(fieldErrors.password)} aria-describedby={fieldErrors.password ? "password-error" : undefined} className={`${inputClass} pr-12 ${fieldErrors.password ? "border-[#B84B3D]" : "border-[#E2E8F0]"}`} placeholder="Enter your password" />
+          <button type="button" onClick={() => setShowPassword((value) => !value)} disabled={loading} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="kj-focus-ring absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F3EDE5] hover:text-[#ea7c2c]"><EyeIcon hidden={showPassword} /></button>
         </div>
         {fieldErrors.password && <p id="password-error" className="mt-1.5 text-sm text-[#A33D31]">{fieldErrors.password}</p>}
       </div>
 
       <div className="flex items-center justify-between gap-3 pt-1">
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5E7066]">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-3.5 w-3.5 text-[#16a34a]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-3.5 w-3.5 text-[#4F46E5]">
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 3 5 6v5c0 4.6 2.8 8.2 7 10 4.2-1.8 7-5.4 7-10V6l-7-3Z" />
             <path strokeLinecap="round" strokeLinejoin="round" d="m9 12 2 2 4-5" />
           </svg>

@@ -25,7 +25,7 @@ export interface ConnectedCompany {
 }
 
 const tones: Record<WasteModuleId, { accent: string; badge: string }> = {
-  "plastic-waste": { accent: "bg-emerald-600", badge: "bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200" },
+  "plastic-waste": { accent: "bg-indigo-600", badge: "bg-indigo-50 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200" },
   "e-waste": { accent: "bg-violet-600", badge: "bg-violet-50 text-violet-800 dark:bg-violet-950 dark:text-violet-200" },
   "battery-waste": { accent: "bg-amber-600", badge: "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-200" },
   elv: { accent: "bg-blue-600", badge: "bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200" },
@@ -37,13 +37,13 @@ const modules = DASHBOARD_MODULES.map((module) => ({
   title: module.id === "elv" ? "ELV" : module.title,
 }));
 const moduleById = new Map(modules.map((module) => [module.id, module]));
-const surface = "rounded-2xl border border-slate-200 bg-white dark:border-[#354A40] dark:bg-[#213129]";
-const field = "kj-focus-ring h-11 w-full rounded-xl border border-slate-200 bg-slate-50 text-sm dark:border-[#45574D] dark:bg-[#192720]";
+const surface = "rounded-2xl border border-slate-200 bg-white dark:border-[#334155] dark:bg-[#1e293b]";
+const field = "kj-focus-ring h-11 w-full rounded-xl border border-slate-200 bg-slate-50 text-sm dark:border-[#475569] dark:bg-[#171c2c]";
 const action = "kj-focus-ring inline-flex items-center gap-0.5 rounded font-medium text-orange-700 hover:underline dark:text-orange-300";
 const yearBadge = "rounded-full bg-indigo-50 px-3 py-1 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200";
 const modalClasses = {
-  container: "dark:!bg-[#213129] dark:!text-slate-100",
-  header: "dark:!bg-[#213129]",
+  container: "dark:!bg-[#1e293b] dark:!text-slate-100",
+  header: "dark:!bg-[#1e293b]",
   title: "dark:!text-slate-100",
   close: "dark:!text-slate-300",
 };
@@ -81,7 +81,7 @@ export default function ClientConnectDirectory({ companies }: { companies: Conne
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
         {modules.map((module) => (
           <div key={module.id} className={`${surface} flex items-center gap-3 p-4`}>
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-500 dark:bg-[#192720] dark:text-slate-300">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-500 dark:bg-[#171c2c] dark:text-slate-300">
               {module.id === "e-waste" ? <LuZap aria-hidden="true" className="size-5" /> : <Icon name={module.icon} className="size-5" />}
             </span>
             <div className="flex min-w-0 flex-col-reverse">
@@ -133,7 +133,7 @@ export default function ClientConnectDirectory({ companies }: { companies: Conne
                   </div>
                   <span className={`rounded-md px-2 py-1 text-[11px] font-medium uppercase ${tone.badge}`}>{waste?.title}</span>
                 </header>
-                <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-sm dark:border-[#354A40]">
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3 text-sm dark:border-[#334155]">
                   <p className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
                     {entityType && <><LuBuilding2 aria-hidden="true" className="size-3.5 shrink-0" />{entityType}</>}
                   </p>
@@ -148,7 +148,7 @@ export default function ClientConnectDirectory({ companies }: { companies: Conne
                   {records.map((record) => (
                     <button key={record.id} type="button" aria-haspopup="dialog" onClick={() => setSelectedCompany(company)}
                       aria-label={`${legalName}, ${record.financialYear || "pre-audit details"}`}
-                      className={`kj-focus-ring rounded-full px-2.5 py-1.5 font-medium hover:underline ${record.id === latest.id ? "bg-orange-700 text-white" : "bg-slate-100 text-slate-700 dark:bg-[#192720] dark:text-slate-200"}`}>
+                      className={`kj-focus-ring rounded-full px-2.5 py-1.5 font-medium hover:underline ${record.id === latest.id ? "bg-orange-700 text-white" : "bg-slate-100 text-slate-700 dark:bg-[#171c2c] dark:text-slate-200"}`}>
                       {record.financialYear || "View details"}
                     </button>
                   ))}
@@ -181,7 +181,7 @@ export default function ClientConnectDirectory({ companies }: { companies: Conne
                     <span className={`inline-flex items-center gap-1 rounded-full px-3 py-1 ${tones[selectedCompany.wasteModule].badge}`}>
                       {selectedWaste && <Icon name={selectedWaste.icon} className="size-3.5" />}{selectedWaste?.title}
                     </span>
-                    {record.entityType && <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600 dark:bg-[#192720] dark:text-slate-200">{record.entityType}</span>}
+                    {record.entityType && <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600 dark:bg-[#171c2c] dark:text-slate-200">{record.entityType}</span>}
                   </div>
                   <dl className="mt-4 grid gap-3 sm:grid-cols-[2fr_1fr]">
                     <div>
@@ -223,7 +223,7 @@ export default function ClientConnectDirectory({ companies }: { companies: Conne
             </p>
             <div className="mt-8 flex flex-wrap justify-end gap-2">
               <button type="button" onClick={() => setSelectedRecord(null)}
-                className="kj-focus-ring min-h-10 rounded-xl border border-slate-200 px-4 text-base hover:bg-slate-50 dark:border-[#45574D] dark:hover:bg-[#192720]">
+                className="kj-focus-ring min-h-10 rounded-xl border border-slate-200 px-4 text-base hover:bg-slate-50 dark:border-[#475569] dark:hover:bg-[#171c2c]">
                 Cancel
               </button>
               <Link href={`/dashboard/client-connect/${encodeURIComponent(selectedRecord.id)}`}

@@ -141,7 +141,7 @@ function FormField({
 }) {
   return (
     <label htmlFor={id} className="block min-w-0">
-      <span className="mb-2 block text-xs font-medium text-[#344054] dark:text-[#D0D9D4]">
+      <span className="mb-2 block text-xs font-medium text-[#344054] dark:text-[#CBD5E1]">
         {label}
         {required && <span className="ml-1 text-[#E5483B]">*</span>}
       </span>
@@ -156,11 +156,11 @@ function FormField({
 }
 
 const CONTROL_CLASS =
-  "h-10 w-full rounded-md border border-[#D0D5DD] bg-white pl-10 pr-3 text-[13px] text-[#344054] shadow-sm outline-none transition placeholder:text-[#98A2B3] focus:border-[#E65B25] focus:ring-2 focus:ring-[#E65B25]/15 dark:border-[#3A4A42] dark:bg-[#192720] dark:text-[#E7EEE9] dark:placeholder:text-[#829188]";
+  "h-10 w-full rounded-md border border-[#D0D5DD] bg-white pl-10 pr-3 text-[13px] text-[#344054] shadow-sm outline-none transition placeholder:text-[#98A2B3] focus:border-[#E65B25] focus:ring-2 focus:ring-[#E65B25]/15 dark:border-[#334155] dark:bg-[#171c2c] dark:text-[#E2E8F0] dark:placeholder:text-[#94a3b8]";
 
 function SectionHeading({ icon, children }: { icon: "building" | "person"; children: ReactNode }) {
   return (
-    <h2 className="mb-5 flex items-center gap-2.5 text-sm font-semibold text-[#344054] dark:text-[#E1E8E4]">
+    <h2 className="mb-5 flex items-center gap-2.5 text-sm font-semibold text-[#344054] dark:text-[#E2E8F0]">
       <span className="text-[#E65B25]">
         <Icon name={icon === "building" ? "factory" : "clients"} className="h-4 w-4" />
       </span>
@@ -447,7 +447,7 @@ export default function PiboRegistrationForm({
     <div>
       {submitConfirmationOpen && (
         <div
-          className="fixed inset-0 z-[80] grid place-items-center bg-[#172B24]/40 p-4 backdrop-blur-[1px]"
+          className="fixed inset-0 z-[80] grid place-items-center bg-[#1E293B]/40 p-4 backdrop-blur-[1px]"
           onMouseDown={(event) => {
             if (event.currentTarget === event.target && !saving) setSubmitConfirmationOpen(false);
           }}
@@ -457,27 +457,27 @@ export default function PiboRegistrationForm({
             aria-modal="true"
             aria-labelledby="submit-client-title"
             aria-describedby="submit-client-description"
-            className="w-full max-w-[430px] overflow-hidden rounded-xl border border-[#DCE7DF] bg-white shadow-[0_24px_70px_rgba(23,43,36,0.22)] dark:border-[#3A4A42] dark:bg-[#1D2C24]"
+            className="w-full max-w-[430px] overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_24px_70px_rgba(23,43,36,0.22)] dark:border-[#334155] dark:bg-[#1E293B]"
           >
             <div className="flex gap-3 px-5 pb-4 pt-5">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#E7F0FF] text-[#2F6FED] dark:bg-[#253B55] dark:text-[#8EB5FF]">
                 <Icon name="check-circle" className="h-5 w-5" />
               </span>
               <div>
-                <h2 id="submit-client-title" className="text-base font-semibold text-[#172B24] dark:text-[#F0F5F2]">
+                <h2 id="submit-client-title" className="text-base font-semibold text-[#1E293B] dark:text-[#EEF2FF]">
                   Submit Client for Pre-Audit Check
                 </h2>
-                <p id="submit-client-description" className="mt-1 text-sm leading-5 text-[#667085] dark:text-[#AAB8B0]">
+                <p id="submit-client-description" className="mt-1 text-sm leading-5 text-[#667085] dark:text-[#94A3B8]">
                   Do you want to submit this client and start the Pre-Audit Check process?
                 </p>
               </div>
             </div>
-            <div className="flex justify-end gap-2 border-t border-[#EEF1EF] bg-[#FAFBFA] px-5 py-3 dark:border-[#354A40] dark:bg-[#192720]">
+            <div className="flex justify-end gap-2 border-t border-[#F1F5F9] bg-[#FAFBFA] px-5 py-3 dark:border-[#334155] dark:bg-[#171c2c]">
               <button
                 type="button"
                 disabled={saving}
                 onClick={() => setSubmitConfirmationOpen(false)}
-                className="kj-focus-ring min-h-9 rounded-md border border-[#D0D5DD] bg-white px-4 text-sm font-medium text-[#344054] transition hover:bg-[#F4F7F5] disabled:opacity-50 dark:border-[#45574D] dark:bg-[#26362E] dark:text-[#E1E8E4]"
+                className="kj-focus-ring min-h-9 rounded-md border border-[#D0D5DD] bg-white px-4 text-sm font-medium text-[#344054] transition hover:bg-[#F1F5F9] disabled:opacity-50 dark:border-[#475569] dark:bg-[#1E293B] dark:text-[#E2E8F0]"
               >
                 Cancel
               </button>
@@ -486,7 +486,7 @@ export default function PiboRegistrationForm({
                 type="button"
                 disabled={saving}
                 onClick={confirmSubmitClient}
-                className="kj-focus-ring min-h-9 rounded-md bg-[#12A150] px-4 text-sm font-semibold text-white transition hover:bg-[#078647] disabled:cursor-wait disabled:opacity-60"
+                className="kj-focus-ring min-h-9 rounded-md bg-[#818CF8] px-4 text-sm font-semibold text-white transition hover:bg-[#6366f1] disabled:cursor-wait disabled:opacity-60"
               >
                 {saving ? "Submitting..." : "Yes"}
               </button>
@@ -502,15 +502,15 @@ export default function PiboRegistrationForm({
             </p>
           )}
           {successMessage && !errorMessage && (
-            <p className="rounded-lg border border-[#ABEFC6] bg-[#ECFDF3] px-4 py-3 text-sm text-[#067647] dark:border-[#315E45] dark:bg-[#1E3428] dark:text-[#91D0AE]">
+            <p className="rounded-lg border border-[#E0E7FF] bg-[#EEF2FF] px-4 py-3 text-sm text-[#4f46e5] dark:border-[#4338CA] dark:bg-[#1E293B] dark:text-[#A5B4FC]">
               {successMessage}
             </p>
           )}
-          {loading && <p className="text-sm text-[#667085] dark:text-[#AAB8B0]">Loading saved registration...</p>}
+          {loading && <p className="text-sm text-[#667085] dark:text-[#94A3B8]">Loading saved registration...</p>}
         </div>
       )}
 
-      <div role="tablist" aria-label="PIBO registration steps" className="mb-5 grid grid-cols-2 gap-1.5 rounded-xl bg-[#F1F3F5] p-1.5 dark:bg-[#1E2C25] sm:grid-cols-4">
+      <div role="tablist" aria-label="PIBO registration steps" className="mb-5 grid grid-cols-2 gap-1.5 rounded-xl bg-[#F1F3F5] p-1.5 dark:bg-[#1E293B] sm:grid-cols-4">
         {PIBO_REGISTRATION_STEPS.map((step) => (
           <button
             key={step.id}
@@ -528,8 +528,8 @@ export default function PiboRegistrationForm({
             }}
             className={`kj-focus-ring flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition sm:text-sm ${
               activeStep === step.id
-                ? "bg-white text-[#E54816] shadow-sm dark:bg-[#26362E] dark:text-[#F2A17B]"
-                : "text-[#667085] hover:bg-white/70 hover:text-[#344054] disabled:cursor-not-allowed disabled:opacity-50 dark:text-[#AAB8B0] dark:hover:bg-[#26362E]"
+                ? "bg-white text-[#E54816] shadow-sm dark:bg-[#1E293B] dark:text-[#F2A17B]"
+                : "text-[#667085] hover:bg-white/70 hover:text-[#344054] disabled:cursor-not-allowed disabled:opacity-50 dark:text-[#94A3B8] dark:hover:bg-[#1E293B]"
             }`}
           >
             {step.label}
@@ -537,14 +537,14 @@ export default function PiboRegistrationForm({
               || (step.id === "address" && savedSteps.address)
               || (step.id === "documents" && savedSteps.documents)
               || (step.id === "consents" && savedSteps.consents)) && (
-              <Icon name="check-circle" className="h-3.5 w-3.5 shrink-0 text-[#12B76A]" />
+              <Icon name="check-circle" className="h-3.5 w-3.5 shrink-0 text-[#4F46E5]" />
             )}
           </button>
         ))}
       </div>
 
       {!registrationId && (
-        <p className="mb-4 text-xs text-[#667085] dark:text-[#AAB8B0]">
+        <p className="mb-4 text-xs text-[#667085] dark:text-[#94A3B8]">
           Save Client Basic Info first to continue to the address and document steps.
         </p>
       )}
@@ -726,7 +726,7 @@ export default function PiboRegistrationForm({
             <button
               type="submit"
               disabled={saving || loading}
-              className="kj-focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#276749] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1F553B] disabled:cursor-wait disabled:opacity-60"
+              className="kj-focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#4338CA] disabled:cursor-wait disabled:opacity-60"
             >
               {saving ? "Saving client details..." : "Save & Continue to Company Address"}
               {!saving && <Icon name="arrow" className="h-4 w-4" />}

@@ -60,17 +60,17 @@ export default async function OnsitePlantAuditPage({ params }: {
           { label: "Onsite Audit" },
         ]} />
 
-        <header className="mt-4 rounded-xl border border-[#DCE7DF] bg-white p-4 shadow-sm dark:border-[#354A40] dark:bg-[#213129] sm:p-5">
+        <header className="mt-4 rounded-xl border border-[#E2E8F0] bg-white p-4 shadow-sm dark:border-[#334155] dark:bg-[#1e293b] sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[#FFF5E8] text-[#D96520] dark:bg-[#443126] dark:text-[#F0A276]"><Icon name="factory" className="h-[18px] w-[18px]" /></span>
               <div className="min-w-0">
-                <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#276749] dark:text-[#87C9A5]">Onsite Audit</p>
-                <h1 className="mt-0.5 truncate text-lg font-bold tracking-[-0.02em] text-[#172B24] dark:text-[#F0F5F2] sm:text-xl">{plant.plantName}</h1>
-                <p className="mt-0.5 text-xs text-[#667085] dark:text-[#AAB8B0] sm:text-[13px]">{plant.plantLocation || plant.plantAddress || "Plant Unit"} · {registration.basicInfo.legalName}</p>
+                <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-[#4f46e5] dark:text-[#A5B4FC]">Onsite Audit</p>
+                <h1 className="mt-0.5 truncate text-lg font-bold tracking-[-0.02em] text-[#1E293B] dark:text-[#EEF2FF] sm:text-xl">{plant.plantName}</h1>
+                <p className="mt-0.5 text-xs text-[#667085] dark:text-[#94A3B8] sm:text-[13px]">{plant.plantLocation || plant.plantAddress || "Plant Unit"} · {registration.basicInfo.legalName}</p>
               </div>
             </div>
-            <span className="rounded-full border border-[#B7DFC5] bg-[#ECF8F0] px-2.5 py-1 text-[11px] font-semibold text-[#167A45] dark:border-[#416A52] dark:bg-[#253D30] dark:text-[#9BD2AF]">{isSupplier ? "Supplier data entry" : readOnly ? "Read-only view" : "Audit workspace"}</span>
+            <span className="rounded-full border border-[#C7D2FE] bg-[#EEF2FF] px-2.5 py-1 text-[11px] font-semibold text-[#4F46E5] dark:border-[#4F46E5] dark:bg-[#334155] dark:text-[#A5B4FC]">{isSupplier ? "Supplier data entry" : readOnly ? "Read-only view" : "Audit workspace"}</span>
           </div>
         </header>
 

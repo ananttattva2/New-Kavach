@@ -18,11 +18,11 @@ const TONE_CLASSES: Record<PlasticWasteEntityTone, { icon: string; tag: string; 
     actionBg: "group-hover:bg-[#F2EFE4] dark:group-hover:bg-[#3A3529]",
   },
   green: {
-    icon: "bg-[#E2F3E8] text-[#27804F] dark:bg-[#254336] dark:text-[#91D0AE]",
-    tag: "bg-[#EEF7F0] text-[#27804F] dark:bg-[#254336] dark:text-[#91D0AE]",
-    check: "text-[#27804F] dark:text-[#91D0AE]",
-    action: "text-[#27804F] dark:text-[#91D0AE]",
-    actionBg: "group-hover:bg-[#E7F2E9] dark:group-hover:bg-[#29483A]",
+    icon: "bg-[#EEF2FF] text-[#4F46E5] dark:bg-[#334155] dark:text-[#A5B4FC]",
+    tag: "bg-[#EEF2FF] text-[#4F46E5] dark:bg-[#334155] dark:text-[#A5B4FC]",
+    check: "text-[#4F46E5] dark:text-[#A5B4FC]",
+    action: "text-[#4F46E5] dark:text-[#A5B4FC]",
+    actionBg: "group-hover:bg-[#EEF2FF] dark:group-hover:bg-[#334155]",
   },
   slate: {
     icon: "bg-[#EAF0F6] text-[#5D7189] dark:bg-[#293746] dark:text-[#A9C0D8]",
@@ -39,11 +39,11 @@ const TONE_CLASSES: Record<PlasticWasteEntityTone, { icon: string; tag: string; 
     actionBg: "group-hover:bg-[#EEF1F3] dark:group-hover:bg-[#30383D]",
   },
   teal: {
-    icon: "bg-[#E2F3EF] text-[#348477] dark:bg-[#24423D] dark:text-[#91D0C1]",
-    tag: "bg-[#EDF7F4] text-[#348477] dark:bg-[#24423D] dark:text-[#91D0C1]",
-    check: "text-[#348477] dark:text-[#91D0C1]",
-    action: "text-[#348477] dark:text-[#91D0C1]",
-    actionBg: "group-hover:bg-[#E8F4F0] dark:group-hover:bg-[#24423D]",
+    icon: "bg-[#EEF2FF] text-[#4F46E5] dark:bg-[#334155] dark:text-[#A5B4FC]",
+    tag: "bg-[#EEF2FF] text-[#4F46E5] dark:bg-[#334155] dark:text-[#A5B4FC]",
+    check: "text-[#4F46E5] dark:text-[#A5B4FC]",
+    action: "text-[#4F46E5] dark:text-[#A5B4FC]",
+    actionBg: "group-hover:bg-[#EEF2FF] dark:group-hover:bg-[#334155]",
   },
   mauve: {
     icon: "bg-[#F0ECEE] text-[#806B76] dark:bg-[#3B3036] dark:text-[#D0B7C2]",
@@ -127,7 +127,7 @@ export default function PlasticWasteEntityGrid() {
                 }
               }}
               data-tone={entity.tone}
-              className="kj-focus-ring kavach-entity-card group relative flex min-h-[286px] cursor-pointer flex-col overflow-hidden rounded-xl border bg-white p-5 shadow-[0_8px_24px_rgba(23,43,36,0.045)] outline-none transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(23,43,36,0.09)] focus-visible:-translate-y-1 focus-visible:shadow-[0_14px_30px_rgba(23,43,36,0.09)] dark:bg-[#192720] sm:p-6"
+              className="kj-focus-ring kavach-entity-card group relative flex min-h-[286px] cursor-pointer flex-col overflow-hidden rounded-xl border bg-white p-5 shadow-[0_8px_24px_rgba(23,43,36,0.045)] outline-none transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(23,43,36,0.09)] focus-visible:-translate-y-1 focus-visible:shadow-[0_14px_30px_rgba(23,43,36,0.09)] dark:bg-[#171c2c] sm:p-6"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${tone.icon}`}>
@@ -138,16 +138,16 @@ export default function PlasticWasteEntityGrid() {
                 </span>
               </div>
 
-              <h2 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-[#172B24] dark:text-[#EDF3EF]">
+              <h2 className="mt-4 text-lg font-semibold tracking-[-0.02em] text-[#1E293B] dark:text-[#EEF2FF]">
                 {entity.label}
               </h2>
-              <p className="mt-1 text-xs leading-5 text-[#5E7066] dark:text-[#AAB8B0]">
+              <p className="mt-1 text-xs leading-5 text-[#64748B] dark:text-[#94A3B8]">
                 {entity.description}
               </p>
 
               <ul className="mt-3 mb-4 space-y-1.5">
                 {entity.roles.map((role) => (
-                  <li key={role} className="flex items-center gap-2 text-[11px] leading-4 text-[#5E7066] dark:text-[#AAB8B0]">
+                  <li key={role} className="flex items-center gap-2 text-[11px] leading-4 text-[#64748B] dark:text-[#94A3B8]">
                     <Icon name="check-circle" className={`h-3 w-3 shrink-0 ${tone.check}`} />
                     <span>{role}</span>
                   </li>
@@ -167,7 +167,7 @@ export default function PlasticWasteEntityGrid() {
 
       {selectedEntity && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0F1E17]/35 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0F172A]/35 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.currentTarget === event.target) setSelectedEntity(null);
           }}
@@ -178,14 +178,14 @@ export default function PlasticWasteEntityGrid() {
             aria-modal="true"
             aria-labelledby="entity-selection-title"
             tabIndex={-1}
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl outline-none dark:bg-[#1A2A22]"
+            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl outline-none dark:bg-[#1E293B]"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#276749] dark:text-[#8ED0AB]">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4f46e5] dark:text-[#A5B4FC]">
                   Entity type selected
                 </p>
-                <h2 id="entity-selection-title" className="mt-2 text-xl font-bold text-[#172B24] dark:text-[#EDF3EF]">
+                <h2 id="entity-selection-title" className="mt-2 text-xl font-bold text-[#1E293B] dark:text-[#EEF2FF]">
                   {selectedEntity.label}
                 </h2>
               </div>
@@ -194,18 +194,18 @@ export default function PlasticWasteEntityGrid() {
                 onClick={() => setSelectedEntity(null)}
                 aria-label="Close"
                 data-dialog-close
-                className="kj-focus-ring flex h-9 w-9 items-center justify-center rounded-lg text-[#5E7066] hover:bg-[#F1F6F2] dark:text-[#AAB8B0] dark:hover:bg-[#25372E]"
+                className="kj-focus-ring flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#EEF2FF] dark:text-[#94A3B8] dark:hover:bg-[#1E293B]"
               >
                 <Icon name="close" className="h-5 w-5" />
               </button>
             </div>
-            <p className="mt-4 text-sm leading-6 text-[#5E7066] dark:text-[#AAB8B0]">
+            <p className="mt-4 text-sm leading-6 text-[#64748B] dark:text-[#94A3B8]">
               The registration form for this entity type will be available in a later step.
             </p>
             <button
               type="button"
               onClick={() => setSelectedEntity(null)}
-              className="kj-focus-ring mt-6 w-full rounded-xl bg-[#276749] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#1F553B]"
+              className="kj-focus-ring mt-6 w-full rounded-xl bg-[#4f46e5] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#4338CA]"
             >
               Back to entity types
             </button>

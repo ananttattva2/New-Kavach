@@ -17,8 +17,8 @@ export default async function AddPiboClientPage() {
         ]} />
         <header className="mt-5">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#E65B25]">Producer, Importer & Brand Owner</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#172B24] dark:text-[#F0F5F2] sm:text-[28px]">Register New Client</h1>
-          <p className="mt-2 text-sm text-[#5E7066] dark:text-[#AAB8B0]">Add the client details to begin the PIBO registration.</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#1E293B] dark:text-[#EEF2FF] sm:text-[28px]">Register New Client</h1>
+          <p className="mt-2 text-sm text-[#64748B] dark:text-[#94A3B8]">Add the client details to begin the PIBO registration.</p>
         </header>
         <section aria-label="PIBO client registration" className="mt-6"><PiboRegistrationForm /></section>
       </div>

@@ -14,7 +14,7 @@ export default function AppShell({ user, children }: {
   const closeMobile = useCallback(() => setMobileOpen(false), []);
 
   return (
-    <div className="dashboard-shell min-h-dvh bg-white text-[#172B24] dark:bg-[#101A16] dark:text-[#E7EEE9]">
+    <div className="dashboard-shell min-h-dvh bg-white text-[#1E293B] dark:bg-[#0F172A] dark:text-[#E2E8F0]">
       <Header user={user} onOpenNavigation={() => setMobileOpen(true)} />
       <div className="dashboard-layout mx-auto flex max-w-[1800px]">
         <Sidebar role={user.role} permissions={user.permissions} collapsed={collapsed} mobileOpen={mobileOpen} onToggleCollapse={() => setCollapsed((value) => !value)} onCloseMobile={closeMobile} />

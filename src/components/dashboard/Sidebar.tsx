@@ -142,7 +142,7 @@ export default function Sidebar({ role, permissions, collapsed, mobileOpen, onTo
         <NavContent role={role} permissions={permissions} collapsed={collapsed} onExpand={onToggleCollapse} />
       </aside>
 
-      {mobileOpen && <div className="fixed inset-0 z-50 bg-[#0F1E17]/35 backdrop-blur-[2px] lg:hidden" onMouseDown={onCloseMobile}>
+      {mobileOpen && <div className="fixed inset-0 z-50 bg-[#0F172A]/35 backdrop-blur-[2px] lg:hidden" onMouseDown={onCloseMobile}>
         <aside ref={drawerRef} role="dialog" aria-modal="true" aria-label="Navigation" onMouseDown={(event) => event.stopPropagation()} className="h-full w-[min(86vw,310px)] border-r border-[#E2E8F0] bg-white shadow-2xl dark:border-[#30374B] dark:bg-[#171C2C]">
           <div className="flex h-[72px] items-center justify-between border-b border-[#E2E8F0] px-4 dark:border-[#30374B]"><div className="flex items-center gap-3"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4F46E5] text-white"><Icon name="shield" className="h-5 w-5" /></span><div><p className="text-sm font-extrabold text-[#1E293B] dark:text-[#F1F5F9]">ANANT KAVACH</p><p className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#4F46E5] dark:text-[#A5B4FC]">Audit Platform</p></div></div><button type="button" onClick={onCloseMobile} aria-label="Close navigation" className="kj-focus-ring flex h-9 w-9 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#F1F5FF] dark:text-[#94A3B8] dark:hover:bg-[#252B43]"><Icon name="close" /></button></div>
           <div className="h-[calc(100dvh-72px)] overflow-y-auto"><NavContent role={role} permissions={permissions} collapsed={false} onNavigate={onCloseMobile} /></div>

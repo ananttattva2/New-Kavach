@@ -21,7 +21,7 @@ function stateKey(value: string) {
   return aliases[key] ?? key;
 }
 
-const palette = ["#a7e7c2", "#69c895", "#299567", "#126344"];
+const palette = ["#c7d2fe", "#a5b4fc", "#6366f1", "#4338ca"];
 const format = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 3 }).format;
 
 export default function IndiaSupplierMap({ rows, selected, onSelect }: {
@@ -41,7 +41,7 @@ export default function IndiaSupplierMap({ rows, selected, onSelect }: {
     <section aria-labelledby="supplier-map-title" className="min-w-0 self-start overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3.5 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"><LuMapPin aria-hidden="true" className="size-4" /></span>
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-indigo-50 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200"><LuMapPin aria-hidden="true" className="size-4" /></span>
           <h3 id="supplier-map-title" className="text-sm font-bold text-[#102653] dark:text-slate-100">Supplier Coverage in India</h3>
         </div>
         <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">{selected || "Select a state"}</span>

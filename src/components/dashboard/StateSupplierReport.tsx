@@ -23,7 +23,7 @@ export interface StateSupplierRow {
 
 const format = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 3 }).format;
 const column = "px-3 py-3 text-right";
-const expand = "kj-focus-ring inline-flex items-center gap-2 rounded-md text-left font-semibold hover:text-emerald-700 dark:hover:text-emerald-300";
+const expand = "kj-focus-ring inline-flex items-center gap-2 rounded-md text-left font-semibold hover:text-indigo-700 dark:hover:text-indigo-300";
 
 function StateSuppliers({ row }: { row: StateSupplierRow }) {
   const [supplier, setSupplier] = useState<string | null>(null);

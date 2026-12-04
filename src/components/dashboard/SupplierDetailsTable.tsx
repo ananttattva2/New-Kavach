@@ -283,7 +283,7 @@ export default function SupplierDetailsTable({ registrationId, plantId, finished
   }
 
   const readonlyText = (value: string) => (
-    <span className="block min-h-8 rounded-md bg-[#F5F7F5] px-2 py-1.5 text-xs text-[#53645B] dark:bg-[#2A3A31] dark:text-[#B6C4BC]">{value || "—"}</span>
+    <span className="block min-h-8 rounded-md bg-[#F5F7F5] px-2 py-1.5 text-xs text-[#475569] dark:bg-[#334155] dark:text-[#CBD5E1]">{value || "—"}</span>
   );
 
   const allColumns: TableColumnsType<JoinedRow> = [
@@ -408,13 +408,13 @@ export default function SupplierDetailsTable({ registrationId, plantId, finished
           optionFilterProp="label"
         />
       </Modal>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#F3F8F5] px-4 py-3 dark:bg-[#26382F]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#EEF2FF] px-4 py-3 dark:bg-[#1E293B]">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#276749] dark:text-[#87C9A5]">Supplier records</span>
-            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#5E7066] shadow-sm dark:bg-[#213129] dark:text-[#B6C4BC]">{rows.length} supplier row{rows.length === 1 ? "" : "s"}</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#4f46e5] dark:text-[#A5B4FC]">Supplier records</span>
+            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#64748B] shadow-sm dark:bg-[#1e293b] dark:text-[#CBD5E1]">{rows.length} supplier row{rows.length === 1 ? "" : "s"}</span>
           </div>
-          <p className="mt-1 text-[11px] text-[#66766D] dark:text-[#AAB8B0]">{supplierEditMode ? "Update Supplier Status, Food Grade, EPR Certificate Number, and FSSAI details for your supplier rows. Component and supplier identity fields remain read-only." : "Component and supplier identity details are fetched from Finished Goods and Component Details. Certificate and FSSAI fields unlock based on status and food grade."}</p>
+          <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8]">{supplierEditMode ? "Update Supplier Status, Food Grade, EPR Certificate Number, and FSSAI details for your supplier rows. Component and supplier identity fields remain read-only." : "Component and supplier identity details are fetched from Finished Goods and Component Details. Certificate and FSSAI fields unlock based on status and food grade."}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <input ref={importInput} type="file" accept=".xlsx,.xls" className="hidden" onChange={(event) => event.target.files?.[0] && void importExcel(event.target.files[0])} />
@@ -425,7 +425,7 @@ export default function SupplierDetailsTable({ registrationId, plantId, finished
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#DCE7DF] bg-white dark:border-[#354A40] dark:bg-[#213129]">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white dark:border-[#334155] dark:bg-[#1e293b]">
         <Table<JoinedRow>
           rowKey="id"
           columns={columns}

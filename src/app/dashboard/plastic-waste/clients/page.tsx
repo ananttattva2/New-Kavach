@@ -66,7 +66,7 @@ export default async function PlasticWasteClientsPage() {
     <main className="min-h-[calc(100dvh-72px)] px-3 py-6 sm:px-4 sm:py-8 xl:px-6 xl:py-9">
       <div className="mx-auto w-full max-w-[1780px]">
         <Breadcrumb items={[{ label: "Dashboard", href: "/dashboard" }, { label: "Plastic Waste", href: "/dashboard/plastic-waste" }, { label: "Clients" }]} />
-        <header className="mt-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#276749] dark:text-[#87C9A5]">KAVACH Audit</p><h1 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#172B24] dark:text-[#F0F5F2] sm:text-[28px]">Plastic Waste Portfolio</h1><p className="mt-2 text-sm text-[#5E7066] dark:text-[#AAB8B0]">Manage client registrations and open submitted audit records.</p></header>
+        <header className="mt-5"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4f46e5] dark:text-[#A5B4FC]">KAVACH Audit</p><h1 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#1E293B] dark:text-[#EEF2FF] sm:text-[28px]">Plastic Waste Portfolio</h1><p className="mt-2 text-sm text-[#64748B] dark:text-[#94A3B8]">Manage client registrations and open submitted audit records.</p></header>
         <section aria-label="Plastic Waste clients" className="mt-6">
           <PlasticWasteClientList
             clients={clients}

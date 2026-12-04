@@ -18,9 +18,9 @@ export default async function UserManagementPage() {
         ]} />
         <header className="mt-5 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#276749] dark:text-[#87C9A5]">Administration</p>
-            <h1 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#172B24] dark:text-[#F0F5F2] sm:text-[28px]">User management</h1>
-            <p className="mt-2 text-sm text-[#5E7066] dark:text-[#AAB8B0]">Invite teammates, assign a role, and choose what they can access.</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4f46e5] dark:text-[#A5B4FC]">Administration</p>
+            <h1 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-[#1E293B] dark:text-[#EEF2FF] sm:text-[28px]">User management</h1>
+            <p className="mt-2 text-sm text-[#64748B] dark:text-[#94A3B8]">Invite teammates, assign a role, and choose what they can access.</p>
           </div>
         </header>
         <section className="mt-6" aria-label="Manage KAVACH users">

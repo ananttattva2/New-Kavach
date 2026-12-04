@@ -12,15 +12,15 @@ import type { IPiboRegistration } from "@/models/PiboRegistration";
 const sections = ["Company Details", "Industry-wise Details", "Category-wise Details", "Polymer-wise Details", "State-wise Details", "Supplier-wise Details", "Supplier CTO Check"];
 const number = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 3 });
 const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
-const heading = "detailed-subheading mb-3 text-base font-bold text-[#173c36] dark:text-emerald-100";
+const heading = "detailed-subheading mb-3 text-base font-bold text-[#334155] dark:text-indigo-100";
 const empty = "text-sm text-slate-600 dark:text-slate-300";
 const sectionId = (index: number) => `detail-section-${index + 1}`;
 
 function ReportSection({ index, children }: { index: number; children: ReactNode }) {
   return (
     <section id={sectionId(index)} aria-labelledby={`${sectionId(index)}-title`} className="detailed-report-section scroll-mt-44 space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900">
-      <h2 id={`${sectionId(index)}-title`} className="detailed-section-title flex items-center gap-3 border-b border-emerald-100 pb-3 text-xl font-bold text-[#102653] dark:border-slate-700 dark:text-blue-100">
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-emerald-50 text-sm font-extrabold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">{String(index + 1).padStart(2, "0")}</span>
+      <h2 id={`${sectionId(index)}-title`} className="detailed-section-title flex items-center gap-3 border-b border-indigo-100 pb-3 text-xl font-bold text-[#102653] dark:border-slate-700 dark:text-blue-100">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-indigo-50 text-sm font-extrabold text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200">{String(index + 1).padStart(2, "0")}</span>
         {sections[index]}
       </h2>
       {children}
@@ -39,7 +39,7 @@ function Table({ label, columns, rows }: { label: string; columns: string[]; row
     <div className="detailed-table-frame overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
       <table aria-label={label} className={`w-full border-collapse text-left text-xs leading-relaxed tabular-nums ${columns.length >= 7 ? "detailed-wide-table min-w-[760px]" : ""}`}>
         {columns[0] === "Field" && <colgroup><col className="w-[34%]" /><col /></colgroup>}
-        <thead className="bg-[#edf5f2] text-[#20473c] dark:bg-slate-800 dark:text-slate-100">
+        <thead className="bg-[#eef2ff] text-[#334155] dark:bg-slate-800 dark:text-slate-100">
           <tr>{columns.map((column) => <th key={column} scope="col" className={`px-3 py-2.5 font-bold ${numeric(column) ? "text-right" : ""}`}>{column}</th>)}</tr>
         </thead>
         <tbody>
@@ -51,7 +51,7 @@ function Table({ label, columns, rows }: { label: string; columns: string[]; row
             </tr>
           ))}
         </tbody>
-        {total && <tfoot className="border-t border-emerald-200 bg-emerald-50 font-bold text-emerald-950 dark:border-slate-700 dark:bg-emerald-950 dark:text-emerald-100">
+        {total && <tfoot className="border-t border-indigo-200 bg-indigo-50 font-bold text-indigo-950 dark:border-slate-700 dark:bg-indigo-950 dark:text-indigo-100">
           <tr>{total.map((cell, index) => index === 0
             ? <th key={index} scope="row" className="px-3 py-2.5">{cell}</th>
             : <td key={index} className={`px-3 py-2.5 ${numeric(columns[index]) ? "text-right" : ""}`}>{cell}</td>)}</tr>
@@ -132,8 +132,8 @@ function AddressCard({ title, address }: { title: string; address?: PiboOfficeAd
   const value = address && [address.line1, address.line2, address.line3, address.city, address.state, address.postalCode]
     .map((part) => part?.trim()).filter(Boolean).join(", ");
   return (
-    <div className="rounded-lg border border-emerald-100 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
-      <h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-emerald-800 dark:text-emerald-200">{title}</h4>
+    <div className="rounded-lg border border-indigo-100 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+      <h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-indigo-800 dark:text-indigo-200">{title}</h4>
       <p className="text-sm break-words">{value || "—"}</p>
     </div>
   );
@@ -200,7 +200,7 @@ function MonthlyBars({ rows }: { rows: (typeof blankSpend & { month: string })[]
   const months = [...byMonth].map(([month, entries]) => ({ month, ...sumSpend(entries) }));
   return (
     <div className="detailed-month-bars grid gap-2 sm:grid-cols-3">
-      {([["purchase", "Purchase (MT)", "bg-blue-600"], ["recycled", "Recycled (MT)", "bg-emerald-600"], ["virgin", "Virgin (MT)", "bg-violet-600"]] as const).map(([key, label, color]) => {
+      {([["purchase", "Purchase (MT)", "bg-blue-600"], ["recycled", "Recycled (MT)", "bg-indigo-600"], ["virgin", "Virgin (MT)", "bg-violet-600"]] as const).map(([key, label, color]) => {
         const max = Math.max(0, ...months.map((month) => month[key]));
         return (
           <div key={key} className="rounded-lg border border-slate-200 p-2 dark:border-slate-700">
@@ -313,7 +313,7 @@ export default function ClientDetailedReport({ registration, registrationId }: {
   });
 
   return (
-    <main className="client-detailed-print mx-auto max-w-[1440px] space-y-4 bg-slate-100 p-3 text-slate-900 sm:p-5 dark:bg-[#101A16] dark:text-slate-100">
+    <main className="client-detailed-print mx-auto max-w-[1440px] space-y-4 bg-slate-100 p-3 text-slate-900 sm:p-5 dark:bg-[#0F172A] dark:text-slate-100">
       <div className="sticky top-[72px] z-30 rounded-xl border border-slate-200 bg-white/95 shadow-sm backdrop-blur print:hidden dark:border-slate-700 dark:bg-slate-900/95">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-3 py-2 dark:border-slate-700">
           <Link href={reportUrl} className="kj-focus-ring inline-flex items-center gap-2 rounded px-2 text-sm font-semibold text-[#102653] hover:underline dark:text-blue-100"><LuArrowLeft aria-hidden="true" /> Back to review</Link>
@@ -321,7 +321,7 @@ export default function ClientDetailedReport({ registration, registrationId }: {
         </div>
         <nav aria-label="Jump to report section" className="flex gap-1 overflow-x-auto px-3 py-2">
           {sections.map((section, index) => (
-            <a key={section} href={`#${sectionId(index)}`} className="kj-focus-ring shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-emerald-50 hover:text-emerald-900 dark:text-slate-300 dark:hover:bg-slate-800">
+            <a key={section} href={`#${sectionId(index)}`} className="kj-focus-ring shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-900 dark:text-slate-300 dark:hover:bg-slate-800">
               {index + 1}. {section}
             </a>
           ))}
@@ -329,9 +329,9 @@ export default function ClientDetailedReport({ registration, registrationId }: {
       </div>
       <section className="detailed-report-index overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
         <div className="detailed-cover-banner flex items-start gap-4 bg-[#102653] p-6 text-white sm:p-9">
-          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-emerald-200"><LuShieldCheck aria-hidden="true" className="size-7" /></span>
+          <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-indigo-200"><LuShieldCheck aria-hidden="true" className="size-7" /></span>
           <div>
-            <p className="text-sm font-bold text-emerald-200">KAVACH Detailed Compliance Report</p>
+            <p className="text-sm font-bold text-indigo-200">KAVACH Detailed Compliance Report</p>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{basicInfo.legalName}</h1>
             <p className="mt-2 text-sm text-slate-200">{[basicInfo.financialYear && `FY ${basicInfo.financialYear}`, basicInfo.piboCategory].filter(Boolean).join(" · ")}</p>
           </div>
@@ -342,7 +342,7 @@ export default function ClientDetailedReport({ registration, registrationId }: {
             {sections.map((section, index) => (
               <li key={section}>
                 <a href={`#${sectionId(index)}`} className="kj-focus-ring flex items-center gap-3 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-[#102653] hover:bg-slate-50 dark:border-slate-700 dark:text-blue-100 dark:hover:bg-slate-800">
-                  <span className="grid size-7 place-items-center rounded-lg bg-emerald-50 text-xs font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">{index + 1}</span>
+                  <span className="grid size-7 place-items-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">{index + 1}</span>
                   {section}<LuArrowUpRight aria-hidden="true" className="ml-auto size-4 print:hidden" />
                 </a>
               </li>
@@ -388,8 +388,8 @@ export default function ClientDetailedReport({ registration, registrationId }: {
               ...ctoRecords.map((record) => ["CTO/CCA", record.consentOrderNumber, record] as const)]
               .filter(([, , record]) => contactText(record.factoryHead) || contactText(record.contactPerson));
             return (
-              <div key={key} className="space-y-3 rounded-xl border border-emerald-100 p-3 dark:border-slate-700">
-                <h4 className="rounded-lg bg-emerald-50 px-3 py-2 text-sm font-bold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">Plant Unit · {name}</h4>
+              <div key={key} className="space-y-3 rounded-xl border border-indigo-100 p-3 dark:border-slate-700">
+                <h4 className="rounded-lg bg-indigo-50 px-3 py-2 text-sm font-bold text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200">Plant Unit · {name}</h4>
                 <div><h5 className="mb-1 text-xs font-bold">Consent to Establish (CTE)</h5>
                   <Table label={`${name} CTE details`} columns={["Consent no.", "Category", "Issue date", "Valid up to", "Location", "Address", "Attachment"]}
                     rows={cteRecords.map((record) => [record.consentNumber || null, record.category || null, record.issueDate || null,
@@ -427,12 +427,12 @@ export default function ClientDetailedReport({ registration, registrationId }: {
         {!industries.length && <p className={empty}>No industry records available.</p>}
         <div className="detailed-industry-cards grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {industries.map(({ name, records }) => (
-            <div key={name} className="overflow-hidden rounded-xl border border-emerald-100 dark:border-slate-700">
-              <h3 className="bg-emerald-50 px-3 py-2 text-center text-sm font-bold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">{name}</h3>
+            <div key={name} className="overflow-hidden rounded-xl border border-indigo-100 dark:border-slate-700">
+              <h3 className="bg-indigo-50 px-3 py-2 text-center text-sm font-bold text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200">{name}</h3>
               <dl className="grid grid-cols-4 divide-x divide-slate-100 py-3 text-center dark:divide-slate-700">
                 {[
                   ["Total SKUs", records.length, ""],
-                  ["Compliant", records.filter(({ sku }) => sku.status === "Compliant").length, "text-emerald-700 dark:text-emerald-300"],
+                  ["Compliant", records.filter(({ sku }) => sku.status === "Compliant").length, "text-indigo-700 dark:text-indigo-300"],
                   ["Non-compliant", records.filter(({ sku }) => sku.status === "Non-compliant").length, "text-red-700 dark:text-red-300"],
                   ["Pending", records.filter(({ sku }) => sku.status === "Pending audit").length, "text-amber-700 dark:text-amber-300"],
                 ].map(([label, value, tone]) => <div key={label}><dt className="text-[10px]">{label}</dt><dd className={`text-lg font-bold ${tone}`}>{value}</dd></div>)}
@@ -450,7 +450,7 @@ export default function ClientDetailedReport({ registration, registrationId }: {
           });
           return (
             <article key={JSON.stringify([name, sku.id])} className="detailed-sku-page space-y-3">
-              <h3 className="rounded-lg bg-emerald-50 px-4 py-2 text-base font-bold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">{name}</h3>
+              <h3 className="rounded-lg bg-indigo-50 px-4 py-2 text-base font-bold text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200">{name}</h3>
               <div className="detailed-sku-profile grid items-start gap-3 sm:grid-cols-[2fr_1fr]">
                 <FieldCard title="SKU details" fields={{
                   skuCode: sku.code, skuDescription: sku.description, packSize: packSizes.join(", "), clientPlant: sku.plant, complianceStatus: sku.status,
@@ -467,7 +467,7 @@ export default function ClientDetailedReport({ registration, registrationId }: {
                     saved?.categoryOfEpr || null, saved?.thicknessMicron || null, component?.status || "Pending audit"];
                 })} />
               {images.length > 0 && <div className="detailed-image-page space-y-3">
-                <h4 className="rounded-lg bg-emerald-50 px-4 py-3 text-center text-lg font-bold text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200">
+                <h4 className="rounded-lg bg-indigo-50 px-4 py-3 text-center text-lg font-bold text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200">
                   Component Images <span className="block text-xs">{name} / {sku.code || sku.description}</span>
                 </h4>
                 <div className="detailed-image-grid grid grid-cols-2 gap-3 sm:grid-cols-3">

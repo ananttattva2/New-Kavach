@@ -153,11 +153,11 @@ export default function SupplierCtoTable({ registrationId, plantId, finishedGood
   }
 
   const readonlyText = (value: string) => (
-    <span className="block min-h-8 rounded-md bg-[#F5F7F5] px-2 py-1.5 text-xs text-[#53645B] dark:bg-[#2A3A31] dark:text-[#B6C4BC]">{value || "—"}</span>
+    <span className="block min-h-8 rounded-md bg-[#F5F7F5] px-2 py-1.5 text-xs text-[#475569] dark:bg-[#334155] dark:text-[#CBD5E1]">{value || "—"}</span>
   );
 
   const statusTag = (status: string) => (
-    <Tag color={status === "Registered" ? "green" : "gold"} className="m-0 text-xs">{status}</Tag>
+    <Tag color={status === "Registered" ? "geekblue" : "gold"} className="m-0 text-xs">{status}</Tag>
   );
 
   const columns: TableColumnsType<JoinedRow> = [
@@ -168,7 +168,7 @@ export default function SupplierCtoTable({ registrationId, plantId, finishedGood
       title: "Registration Status",
       width: 170,
       render: (_value, row) => row.supplierStatus === "Registered" ? (
-        <Tag color="green" className="m-0 text-xs">Approved</Tag>
+        <Tag color="geekblue" className="m-0 text-xs">Approved</Tag>
       ) : (
         <Select
           value={row.registrationStatus}
@@ -244,7 +244,7 @@ export default function SupplierCtoTable({ registrationId, plantId, finishedGood
               href={`/api/pibo-registrations/${registrationId}/product-compliance/${encodeURIComponent(plantId)}/files/cto-${row.id}?fileId=${row.ctoFileId}`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1 text-xs text-[#276749] hover:underline"
+              className="flex items-center gap-1 text-xs text-[#4f46e5] hover:underline"
             >
               <EyeOutlined /> View
             </a>
@@ -273,7 +273,7 @@ export default function SupplierCtoTable({ registrationId, plantId, finishedGood
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#B54708] dark:text-[#F0A276]">Auto-fetched from Supplier Details</span>
-            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#5E7066] shadow-sm dark:bg-[#213129] dark:text-[#B6C4BC]">{joinedRows.length} unique supplier{joinedRows.length === 1 ? "" : "s"}</span>
+            <span className="rounded-full bg-white px-2 py-1 text-[10px] font-medium text-[#64748B] shadow-sm dark:bg-[#1e293b] dark:text-[#CBD5E1]">{joinedRows.length} unique supplier{joinedRows.length === 1 ? "" : "s"}</span>
           </div>
           <p className="mt-1 text-[11px] text-[#7A6557] dark:text-[#C5B2A5]">Supplier Name and Supplier Status are fetched from the Supplier Details tab. Registered suppliers are automatically marked Approved; unregistered suppliers can be set to Approved, In Progress, or Pending.</p>
         </div>
@@ -287,7 +287,7 @@ export default function SupplierCtoTable({ registrationId, plantId, finishedGood
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#DCE7DF] bg-white dark:border-[#354A40] dark:bg-[#213129]">
+      <div className="rounded-xl border border-[#E2E8F0] bg-white dark:border-[#334155] dark:bg-[#1e293b]">
         <Table<JoinedRow>
           rowKey="id"
           columns={columns}

@@ -37,7 +37,7 @@ export default async function ClientConnectPage() {
   const directory = Array.from(companies.values()).sort((a, b) => a.legalName.localeCompare(b.legalName));
 
   return (
-    <main className="min-h-[calc(100dvh-72px)] bg-slate-100 px-4 py-6 sm:px-6 lg:px-8 dark:bg-[#101A16]">
+    <main className="min-h-[calc(100dvh-72px)] bg-slate-100 px-4 py-6 sm:px-6 lg:px-8 dark:bg-[#0F172A]">
       <Breadcrumb items={[{ label: "Client Connect" }]} />
       <ClientConnectDirectory companies={directory} />
     </main>

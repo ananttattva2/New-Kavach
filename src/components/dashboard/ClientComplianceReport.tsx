@@ -232,7 +232,7 @@ function addVolumes(total: Volumes, row: Volumes) {
 
 const panelTones = {
   profile: "border-[#dce5ef] bg-[#ebf1f7] text-[#243f60] dark:border-[#304263] dark:bg-[#202f49] dark:text-blue-100",
-  performance: "border-[#dbe8de] bg-[#eaf2ec] text-[#244b3a] dark:border-[#365046] dark:bg-[#223a32] dark:text-emerald-100",
+  performance: "border-[#e0e7ff] bg-[#eef2ff] text-[#334155] dark:border-[#4338ca] dark:bg-[#1e293b] dark:text-indigo-100",
   breakdown: "border-[#e9e3da] bg-[#f3f0eb] text-[#514438] dark:border-[#51463d] dark:bg-[#362f29] dark:text-stone-100",
 };
 
@@ -320,18 +320,18 @@ export default function ClientComplianceReport({ registration, registrationId, c
   };
 
   return (
-    <main className="client-compliance-print mx-auto max-w-[1780px] space-y-4 bg-slate-100 px-3 py-5 text-slate-900 sm:px-5 dark:bg-[#101A16] dark:text-slate-100">
+    <main className="client-compliance-print mx-auto max-w-[1780px] space-y-4 bg-slate-100 px-3 py-5 text-slate-900 sm:px-5 dark:bg-[#0F172A] dark:text-slate-100">
       <div className="print:hidden"><Breadcrumb items={[{ label: "Client Connect", href: "/dashboard/client-connect" }, { label: "Compliance Summary" }]} /></div>
       <div className="space-y-3" aria-label="Client compliance summary">
         <header className="report-banner grid items-center gap-4 rounded-2xl bg-[#102653] bg-linear-to-br from-[#102653] to-[#16384d] p-5 text-white shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:p-6">
-          <span className="grid size-12 place-items-center rounded-xl bg-white/10 text-emerald-200">
+          <span className="grid size-12 place-items-center rounded-xl bg-white/10 text-indigo-200">
             <LuShieldCheck aria-hidden="true" className="size-7" />
           </span>
           <div>
-            <p className="text-xs font-semibold tracking-wide text-emerald-200">KAVACH Compliance Report</p>
+            <p className="text-xs font-semibold tracking-wide text-indigo-200">KAVACH Compliance Report</p>
             <h1 className="mt-1 break-words text-xl font-extrabold tracking-tight lg:text-2xl">{basicInfo.legalName}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-              {basicInfo.financialYear && <span className="rounded-md bg-emerald-300/15 px-2 py-1 font-bold text-emerald-100">FY {basicInfo.financialYear}</span>}
+              {basicInfo.financialYear && <span className="rounded-md bg-indigo-300/15 px-2 py-1 font-bold text-indigo-100">FY {basicInfo.financialYear}</span>}
               {basicInfo.piboCategory && <span className="text-slate-200">{basicInfo.piboCategory}</span>}
             </div>
           </div>
@@ -395,13 +395,13 @@ export default function ClientComplianceReport({ registration, registrationId, c
           <div className="report-performance grid gap-3 xl:grid-cols-[2fr_3fr]">
             <Panel tone="performance" title={`Target vs Achieved${basicInfo.financialYear ? ` · FY ${basicInfo.financialYear}` : ""}`}>
               <div className="grid gap-2 p-3 sm:grid-cols-2">
-                {([["Recycled", total.recycled, targets?.recycled, "bg-emerald-50 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100"], ["Virgin", total.virgin, targets?.virgin, "bg-blue-50 text-blue-900 dark:bg-blue-950 dark:text-blue-100"]] as const).map(([label, value, target, color]) => (
+                {([["Recycled", total.recycled, targets?.recycled, "bg-indigo-50 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-100"], ["Virgin", total.virgin, targets?.virgin, "bg-blue-50 text-blue-900 dark:bg-blue-950 dark:text-blue-100"]] as const).map(([label, value, target, color]) => (
                   <div key={label} className={`${color} rounded-lg p-3`}>
                     <h3 className="text-xs font-bold uppercase">{label} material</h3>
                     <p className="my-2 text-2xl font-bold leading-tight tabular-nums">{quantity(value)}{hasPurchases && <span className="ml-1 text-sm">MT</span>}</p>
                     {total.purchase > 0 && (
                       <div aria-hidden="true" className="mb-3 h-2 overflow-hidden rounded-full bg-slate-300/60 dark:bg-slate-700">
-                        <div className={label === "Recycled" ? "h-full bg-emerald-600" : "h-full bg-blue-600"}
+                        <div className={label === "Recycled" ? "h-full bg-indigo-600" : "h-full bg-blue-600"}
                           style={{ width: `${Math.max(0, Math.min(100, value / total.purchase * 100))}%` }} />
                       </div>
                     )}

@@ -23,12 +23,12 @@ import {
 import { DocumentFileControl } from "@/components/dashboard/PiboRegistrationSteps";
 
 const INPUT_CLASS =
-  "h-9 w-full min-w-0 rounded-md border border-[#D0D5DD] bg-white px-2.5 text-[11px] text-[#344054] outline-none transition placeholder:text-[#98A2B3] hover:border-[#AEBAB2] focus:border-[#12A150] focus:ring-2 focus:ring-[#12A150]/15 dark:border-[#3A4A42] dark:bg-[#192720] dark:text-[#E7EEE9]";
+  "h-9 w-full min-w-0 rounded-md border border-[#D0D5DD] bg-white px-2.5 text-[11px] text-[#344054] outline-none transition placeholder:text-[#98A2B3] hover:border-[#94A3B8] focus:border-[#818CF8] focus:ring-2 focus:ring-[#818CF8]/15 dark:border-[#334155] dark:bg-[#171c2c] dark:text-[#E2E8F0]";
 const SELECT_CLASS = `${INPUT_CLASS} pr-6`;
-const SECTION_CLASS = "overflow-hidden rounded-xl border border-[#E6ECE8] bg-white shadow-[0_2px_8px_rgba(23,43,36,0.045)] dark:border-[#354A40] dark:bg-[#192720]";
+const SECTION_CLASS = "overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_2px_8px_rgba(23,43,36,0.045)] dark:border-[#334155] dark:bg-[#171c2c]";
 const HEAD_CELL_CLASS =
-  "border-b border-[#E4E9E6] bg-[#F8FAF9] px-3 py-2.5 text-left text-[9px] font-bold uppercase tracking-[0.045em] text-[#475467] dark:border-[#354A40] dark:bg-[#1D2B23] dark:text-[#BFCBC4]";
-const BODY_CELL_CLASS = "border-b border-[#EEF2EF] px-3 py-3 align-top text-[11px] text-[#475467] dark:border-[#354A40] dark:text-[#C4D0C9]";
+  "border-b border-[#E2E8F0] bg-[#F8FAF9] px-3 py-2.5 text-left text-[9px] font-bold uppercase tracking-[0.045em] text-[#475467] dark:border-[#334155] dark:bg-[#1E293B] dark:text-[#CBD5E1]";
+const BODY_CELL_CLASS = "border-b border-[#F1F5F9] px-3 py-3 align-top text-[11px] text-[#475467] dark:border-[#334155] dark:text-[#CBD5E1]";
 
 function createContact(): PiboContactDetails {
   return { name: "", designation: "", phone: "", email: "" };
@@ -144,8 +144,8 @@ function TableSection({
 }) {
   return (
     <section className={SECTION_CLASS}>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8EDE9] px-4 py-3 dark:border-[#354A40]">
-        <h3 className="text-xs font-bold text-[#344054] dark:text-[#E1E8E4]">{title}</h3>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] px-4 py-3 dark:border-[#334155]">
+        <h3 className="text-xs font-bold text-[#344054] dark:text-[#E2E8F0]">{title}</h3>
         {action && <div className="max-w-full">{action}</div>}
       </div>
       {children}
@@ -158,7 +158,7 @@ function AddRowButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="kj-focus-ring inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border border-[#B7DEC7] bg-[#EDF9F1] px-3 text-[10px] font-bold text-[#176B4A] transition hover:border-[#8FCAA7] hover:bg-[#DFF3E6] dark:border-[#315E45] dark:bg-[#1E3428] dark:text-[#B5E5C9]"
+      className="kj-focus-ring inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md border border-[#C7D2FE] bg-[#EEF2FF] px-3 text-[10px] font-bold text-[#4F46E5] transition hover:border-[#A5B4FC] hover:bg-[#EEF2FF] dark:border-[#4338CA] dark:bg-[#1E293B] dark:text-[#C7D2FE]"
     >
       <span className="text-sm leading-none">+</span>
       Add Row
@@ -265,7 +265,7 @@ function CapacityTable({
       title={title}
       action={<AddRowButton onClick={addRow} />}
     >
-      <div className="m-3 overflow-x-auto rounded-lg border border-[#DDE3DF] dark:border-[#354A40]">
+      <div className="m-3 overflow-x-auto rounded-lg border border-[#E2E8F0] dark:border-[#334155]">
         <table className="w-full min-w-[780px] border-separate border-spacing-0">
           <thead>
             <tr>
@@ -276,9 +276,9 @@ function CapacityTable({
           </thead>
           <tbody>
             {rows.length === 0 ? (
-              <tr><td colSpan={5} className="bg-[#FBFCFB] px-4 py-8 text-center dark:bg-[#1B2922]"><p className="text-[11px] font-medium text-[#667085] dark:text-[#AAB8B0]">No rows added yet.</p><p className="mt-1 text-[9px] text-[#98A2B3]">Use Add Row to enter plant capacity details.</p></td></tr>
+              <tr><td colSpan={5} className="bg-[#FBFCFB] px-4 py-8 text-center dark:bg-[#1E293B]"><p className="text-[11px] font-medium text-[#667085] dark:text-[#94A3B8]">No rows added yet.</p><p className="mt-1 text-[9px] text-[#98A2B3]">Use Add Row to enter plant capacity details.</p></td></tr>
             ) : rows.map((row) => (
-              <tr key={row.id} className="transition hover:bg-[#FAFCFB] dark:hover:bg-[#1D2B24]">
+              <tr key={row.id} className="transition hover:bg-[#FAFCFB] dark:hover:bg-[#1E293B]">
                 {editingRows.has(row.id) ? <>
                 <td className={`${BODY_CELL_CLASS} min-w-[180px]`}>
                   <select aria-label={`${title} plant name`} value={row.plantName} onChange={(event) => onChange(row.id, "plantName", event.target.value)} className={SELECT_CLASS}>
@@ -291,7 +291,7 @@ function CapacityTable({
                   <CompactSelect label={`${title} unit of measure`} value={row.uom} options={PIBO_UOM_OPTIONS} onChange={(value) => onChange(row.id, "uom", value)} />
                 </td>
                 </> : <>
-                  <td className={BODY_CELL_CLASS}><DetailText className="font-semibold text-[#344054] dark:text-[#E1E8E4]">{row.plantName}</DetailText></td>
+                  <td className={BODY_CELL_CLASS}><DetailText className="font-semibold text-[#344054] dark:text-[#E2E8F0]">{row.plantName}</DetailText></td>
                   <td className={BODY_CELL_CLASS}><DetailText>{row.productName}</DetailText></td>
                   <td className={BODY_CELL_CLASS}><DetailText>{row.quantity}</DetailText></td>
                   <td className={BODY_CELL_CLASS}><DetailText>{row.uom}</DetailText></td>
@@ -309,26 +309,26 @@ function CapacityTable({
 type PlantDetail = PiboCtePlantDetail | PiboCtoPlantDetail;
 
 function DetailText({ children, className = "" }: { children?: string; className?: string }) {
-  return <span className={`block whitespace-normal leading-5 text-[#475467] dark:text-[#C4D0C9] ${className}`}>{children?.trim() || "—"}</span>;
+  return <span className={`block whitespace-normal leading-5 text-[#475467] dark:text-[#CBD5E1] ${className}`}>{children?.trim() || "—"}</span>;
 }
 
 function ContactSummary({ contact }: { contact: PiboContactDetails }) {
   return (
     <div className="min-w-[170px] space-y-0.5 leading-5">
-      <DetailText className="font-semibold text-[#344054] dark:text-[#E1E8E4]">{contact.name}</DetailText>
-      {contact.designation && <DetailText className="text-[10px] text-[#667085] dark:text-[#9FADA5]">{contact.designation}</DetailText>}
+      <DetailText className="font-semibold text-[#344054] dark:text-[#E2E8F0]">{contact.name}</DetailText>
+      {contact.designation && <DetailText className="text-[10px] text-[#667085] dark:text-[#94A3B8]">{contact.designation}</DetailText>}
       <DetailText className="text-[10px]">{contact.phone}</DetailText>
-      <DetailText className="break-all text-[10px] text-[#667085] dark:text-[#9FADA5]">{contact.email}</DetailText>
+      <DetailText className="break-all text-[10px] text-[#667085] dark:text-[#94A3B8]">{contact.email}</DetailText>
     </div>
   );
 }
 
 function RowActionButton({ label, icon, tone, disabled, onClick }: { label: string; icon: "edit" | "undo" | "trash" | "check-circle"; tone: "green" | "neutral" | "danger"; disabled?: boolean; onClick: () => void }) {
   const toneClass = tone === "green"
-    ? "bg-[#12B76A] text-white hover:bg-[#0E9F5B]"
+    ? "bg-[#818CF8] text-white hover:bg-[#818CF8]"
     : tone === "danger"
       ? "bg-[#FFF1F0] text-[#D92D20] hover:bg-[#FEE4E2] dark:bg-[#3B2925] dark:text-[#F2A7A0]"
-      : "bg-[#F2F4F7] text-[#667085] hover:bg-[#E4E7EC] dark:bg-[#28362F] dark:text-[#B8C5BE]";
+      : "bg-[#F2F4F7] text-[#667085] hover:bg-[#E4E7EC] dark:bg-[#1E293B] dark:text-[#CBD5E1]";
   return (
     <button type="button" onClick={onClick} disabled={disabled} aria-label={label} title={label} className={`kj-focus-ring flex h-7 w-7 items-center justify-center rounded-md transition ${toneClass} disabled:cursor-not-allowed disabled:opacity-40`}>
       <Icon name={icon} className="h-3.5 w-3.5" />
@@ -402,17 +402,17 @@ function PlantLocationTable({
 
   return (
     <TableSection title={title}>
-      <div className="m-3 overflow-x-auto rounded-lg border border-[#DDE3DF] bg-white shadow-[0_2px_6px_rgba(23,43,36,0.04)] dark:border-[#354A40] dark:bg-[#192720]">
+      <div className="m-3 overflow-x-auto rounded-lg border border-[#E2E8F0] bg-white shadow-[0_2px_6px_rgba(23,43,36,0.04)] dark:border-[#334155] dark:bg-[#171c2c]">
         <table className="w-full min-w-[1580px] border-separate border-spacing-0">
           <thead>
-            <tr>{allHeadings.map((heading) => <th key={heading} className={`${HEAD_CELL_CLASS} ${heading === "Actions" ? "sticky right-0 z-10 min-w-[116px] bg-[#F8FAF9] shadow-[-4px_0_8px_rgba(23,43,36,0.03)] dark:bg-[#1D2B23]" : ""}`}>{heading}</th>)}</tr>
+            <tr>{allHeadings.map((heading) => <th key={heading} className={`${HEAD_CELL_CLASS} ${heading === "Actions" ? "sticky right-0 z-10 min-w-[116px] bg-[#F8FAF9] shadow-[-4px_0_8px_rgba(23,43,36,0.03)] dark:bg-[#1E293B]" : ""}`}>{heading}</th>)}</tr>
           </thead>
           <tbody>
             {rows.map((row, index) => {
               const documentKey = `${kind}-${row.id}`;
               const editing = editingRows.has(row.id);
               return (
-                <tr key={row.id} className="transition hover:bg-[#FAFCFB] dark:hover:bg-[#1D2B24]">
+                <tr key={row.id} className="transition hover:bg-[#FAFCFB] dark:hover:bg-[#1E293B]">
                   {editing ? <>
                   {kind === "cto" && (
                     <td className={`${BODY_CELL_CLASS} min-w-[130px]`}>
@@ -485,7 +485,7 @@ function PlantLocationTable({
                   </td>
                   </> : <>
                     {kind === "cto" && <td className={`${BODY_CELL_CLASS} min-w-[120px]`}><DetailText>{(row as PiboCtoPlantDetail).consentType}</DetailText></td>}
-                    <td className={`${BODY_CELL_CLASS} min-w-[120px]`}><DetailText className="font-semibold text-[#344054] dark:text-[#E1E8E4]">{row.plantName}</DetailText></td>
+                    <td className={`${BODY_CELL_CLASS} min-w-[120px]`}><DetailText className="font-semibold text-[#344054] dark:text-[#E2E8F0]">{row.plantName}</DetailText></td>
                     {kind === "cte" ? <td className={`${BODY_CELL_CLASS} min-w-[130px]`}><DetailText>{(row as PiboCtePlantDetail).consentNumber}</DetailText></td> : <td className={`${BODY_CELL_CLASS} min-w-[110px]`}><DetailText>{(row as PiboCtoPlantDetail).industryType}</DetailText></td>}
                     <td className={`${BODY_CELL_CLASS} min-w-[90px]`}><DetailText>{row.category}</DetailText></td>
                     {kind === "cto" && <td className={`${BODY_CELL_CLASS} min-w-[140px]`}><DetailText>{(row as PiboCtoPlantDetail).consentOrderNumber}</DetailText></td>}
@@ -496,10 +496,10 @@ function PlantLocationTable({
                     <td className={`${BODY_CELL_CLASS} min-w-[185px]`}><ContactSummary contact={row.factoryHead} /></td>
                     <td className={`${BODY_CELL_CLASS} min-w-[185px]`}><ContactSummary contact={row.contactPerson} /></td>
                     <td className={`${BODY_CELL_CLASS} min-w-[190px]`}>
-                      {row.fileId ? <div className="space-y-1.5"><span className="inline-flex max-w-[175px] items-center gap-1.5 rounded-full bg-[#ECFDF3] px-2.5 py-1 text-[9px] font-semibold text-[#078647] dark:bg-[#1D3A29] dark:text-[#A8E4C2]"><Icon name="check-circle" className="h-3 w-3 shrink-0" /><span className="truncate" title={row.fileName}>{row.fileName || "Document uploaded"}</span></span><a href={`/api/pibo-registrations/${registrationId}/files/${documentKey}?fileId=${row.fileId}`} target="_blank" rel="noreferrer" className="block text-[10px] font-semibold text-[#12A150] hover:underline">View document</a></div> : <span className="text-[10px] text-[#98A2B3]">No document uploaded</span>}
+                      {row.fileId ? <div className="space-y-1.5"><span className="inline-flex max-w-[175px] items-center gap-1.5 rounded-full bg-[#EEF2FF] px-2.5 py-1 text-[9px] font-semibold text-[#4F46E5] dark:bg-[#1E293B] dark:text-[#C7D2FE]"><Icon name="check-circle" className="h-3 w-3 shrink-0" /><span className="truncate" title={row.fileName}>{row.fileName || "Document uploaded"}</span></span><a href={`/api/pibo-registrations/${registrationId}/files/${documentKey}?fileId=${row.fileId}`} target="_blank" rel="noreferrer" className="block text-[10px] font-semibold text-[#4F46E5] hover:underline">View document</a></div> : <span className="text-[10px] text-[#98A2B3]">No document uploaded</span>}
                     </td>
                   </>}
-                  <td className={`${BODY_CELL_CLASS} sticky right-0 min-w-[116px] bg-white shadow-[-4px_0_8px_rgba(23,43,36,0.03)] dark:bg-[#192720]`}>
+                  <td className={`${BODY_CELL_CLASS} sticky right-0 min-w-[116px] bg-white shadow-[-4px_0_8px_rgba(23,43,36,0.03)] dark:bg-[#171c2c]`}>
                     <div className="flex items-center gap-1.5">
                       <RowActionButton label={editing ? "Finish editing row" : "Edit row"} icon={editing ? "check-circle" : "edit"} tone="green" onClick={() => editing ? stopEditing(row.id) : startEditing(row)} />
                       <RowActionButton label="Undo row changes" icon="undo" tone="neutral" disabled={!editing} onClick={() => undoEditing(row.id)} />
@@ -512,7 +512,7 @@ function PlantLocationTable({
           </tbody>
         </table>
       </div>
-      <p className="border-t border-[#F1F4F2] px-3 py-2 text-[9px] text-[#667085] dark:border-[#354A40] dark:text-[#AAB8B0]">
+      <p className="border-t border-[#F1F5F9] px-3 py-2 text-[9px] text-[#667085] dark:border-[#334155] dark:text-[#94A3B8]">
         {rows.length} row{rows.length === 1 ? "" : "s"} linked to the plant location count.
       </p>
     </TableSection>
@@ -578,14 +578,14 @@ function RegulationRows({
       title={title}
       action={<AddRowButton onClick={addRow} />}
     >
-      <div className="m-3 overflow-x-auto rounded-lg border border-[#DDE3DF] dark:border-[#354A40]">
+      <div className="m-3 overflow-x-auto rounded-lg border border-[#E2E8F0] dark:border-[#334155]">
         <table className="w-full min-w-[900px] border-separate border-spacing-0">
           <thead>
             <tr>{headings.map((heading) => <th key={heading} className={HEAD_CELL_CLASS}>{heading}</th>)}</tr>
           </thead>
           <tbody>
             {rows.map((row, index) => (
-              <tr key={row.id} className="bg-white transition hover:bg-[#FAFCFB] dark:bg-[#192720] dark:hover:bg-[#1D2B24]">
+              <tr key={row.id} className="bg-white transition hover:bg-[#FAFCFB] dark:bg-[#171c2c] dark:hover:bg-[#1E293B]">
                 <td className={BODY_CELL_CLASS}>{index + 1}</td>
                 {editingRows.has(row.id) ? <>
                 <td className={`${BODY_CELL_CLASS} min-w-[160px]`}>
@@ -614,7 +614,7 @@ function RegulationRows({
                   <CompactSelect label={`${title} unit`} value={row.uom} options={PIBO_UOM_OPTIONS} onChange={(value) => onChange(row.id, "uom", value)} />
                 </td>
                 </> : <>
-                  <td className={BODY_CELL_CLASS}><DetailText className="font-semibold text-[#344054] dark:text-[#E1E8E4]">{row.plantName}</DetailText></td>
+                  <td className={BODY_CELL_CLASS}><DetailText className="font-semibold text-[#344054] dark:text-[#E2E8F0]">{row.plantName}</DetailText></td>
                   {kind === "water" ? <><td className={BODY_CELL_CLASS}><DetailText>{(row as PiboWaterRegulation).description}</DetailText></td><td className={BODY_CELL_CLASS}><DetailText>{(row as PiboWaterRegulation).permittedQuantity}</DetailText></td></> : kind === "air" ? <><td className={BODY_CELL_CLASS}><DetailText>{(row as PiboAirRegulation).parameters}</DetailText></td><td className={BODY_CELL_CLASS}><DetailText>{(row as PiboAirRegulation).permissibleLimit}</DetailText></td></> : <><td className={BODY_CELL_CLASS}><DetailText>{(row as PiboHazardousWasteRegulation).wasteName}</DetailText></td><td className={BODY_CELL_CLASS}><DetailText>{(row as PiboHazardousWasteRegulation).disposalFacility}</DetailText></td><td className={BODY_CELL_CLASS}><DetailText>{(row as PiboHazardousWasteRegulation).quantity}</DetailText></td></>}
                   <td className={BODY_CELL_CLASS}><DetailText>{row.uom}</DetailText></td>
                 </>}
@@ -622,7 +622,7 @@ function RegulationRows({
               </tr>
             ))}
             {rows.length === 0 && (
-              <tr><td colSpan={headings.length} className="bg-[#FBFCFB] px-4 py-8 text-center dark:bg-[#1B2922]"><p className="text-[11px] font-medium text-[#667085] dark:text-[#AAB8B0]">No rows added yet.</p><p className="mt-1 text-[9px] text-[#98A2B3]">Use Add Row to enter {title.toLowerCase()} regulation details.</p></td></tr>
+              <tr><td colSpan={headings.length} className="bg-[#FBFCFB] px-4 py-8 text-center dark:bg-[#1E293B]"><p className="text-[11px] font-medium text-[#667085] dark:text-[#94A3B8]">No rows added yet.</p><p className="mt-1 text-[9px] text-[#98A2B3]">Use Add Row to enter {title.toLowerCase()} regulation details.</p></td></tr>
             )}
           </tbody>
         </table>
@@ -775,7 +775,7 @@ export default function PiboConsentsStep({
       className="space-y-3"
     >
       <section className={`${SECTION_CLASS} p-3`}>
-        <label className="block max-w-52 text-[10px] font-medium text-[#475467] dark:text-[#C4D0C9]">
+        <label className="block max-w-52 text-[10px] font-medium text-[#475467] dark:text-[#CBD5E1]">
           Number of Plant Locations
           <input
             aria-label="Number of Plant Locations"
@@ -788,7 +788,7 @@ export default function PiboConsentsStep({
             className={`${INPUT_CLASS} mt-1.5 max-w-24`}
           />
         </label>
-        <p className="mt-2 text-[9px] text-[#667085] dark:text-[#AAB8B0]">
+        <p className="mt-2 text-[9px] text-[#667085] dark:text-[#94A3B8]">
           CTE Details and CTO/CCA Details each show one row per plant location.
         </p>
       </section>
@@ -880,12 +880,12 @@ export default function PiboConsentsStep({
       >
         <div className="space-y-2 p-3">
           {value.additionalPlantDetails.length === 0 && (
-            <div className="rounded-lg bg-[#FBFCFB] px-4 py-7 text-center dark:bg-[#1B2922]"><p className="text-[11px] font-medium text-[#667085] dark:text-[#AAB8B0]">No additional details added.</p><p className="mt-1 text-[9px] text-[#98A2B3]">Select a plant and use Add Row to enter investment and water details.</p></div>
+            <div className="rounded-lg bg-[#FBFCFB] px-4 py-7 text-center dark:bg-[#1E293B]"><p className="text-[11px] font-medium text-[#667085] dark:text-[#94A3B8]">No additional details added.</p><p className="mt-1 text-[9px] text-[#98A2B3]">Select a plant and use Add Row to enter investment and water details.</p></div>
           )}
           {value.additionalPlantDetails.map((row) => (
-            <div key={row.id} className="rounded-md bg-[#F6F8F7] p-2.5 dark:bg-[#1E2B24]">
+            <div key={row.id} className="rounded-md bg-[#F6F8F7] p-2.5 dark:bg-[#1E293B]">
               <div className="mb-2 flex items-center justify-between">
-                <p className="text-[10px] font-semibold text-[#344054] dark:text-[#E1E8E4]">Plant Name: {row.plantName || "Select a plant"}</p>
+                <p className="text-[10px] font-semibold text-[#344054] dark:text-[#E2E8F0]">Plant Name: {row.plantName || "Select a plant"}</p>
                 <RemoveRowButton
                   label="Remove additional plant details"
                   onClick={() => onChange({
@@ -896,14 +896,14 @@ export default function PiboConsentsStep({
               </div>
               <div className="grid gap-2 md:grid-cols-3">
                 <CompactInput label="Total capital investment in lakhs" value={row.totalCapitalInvestment} onChange={(next) => onChange({ ...value, additionalPlantDetails: value.additionalPlantDetails.map((item) => item.id === row.id ? { ...item, totalCapitalInvestment: next } : item) })} placeholder="Total Capital Investment in Lakhs" />
-                <label className="block text-[9px] font-medium text-[#475467] dark:text-[#C4D0C9]">
+                <label className="block text-[9px] font-medium text-[#475467] dark:text-[#CBD5E1]">
                   Usage of Ground / Bore Well Water
                   <select aria-label="Usage of ground or bore well water" value={row.waterSource} onChange={(event) => onChange({ ...value, additionalPlantDetails: value.additionalPlantDetails.map((item) => item.id === row.id ? { ...item, waterSource: event.target.value } : item) })} className={`${SELECT_CLASS} mt-1`}>
                     <option value="">Select</option>
                     {PIBO_WATER_SOURCES.map((option) => <option key={option}>{option}</option>)}
                   </select>
                 </label>
-                <label className="block text-[9px] font-medium text-[#475467] dark:text-[#C4D0C9]">
+                <label className="block text-[9px] font-medium text-[#475467] dark:text-[#CBD5E1]">
                   CGWA NOC Requirement
                   <select aria-label="CGWA NOC requirement" value={row.cgwaNocRequirement} onChange={(event) => onChange({ ...value, additionalPlantDetails: value.additionalPlantDetails.map((item) => item.id === row.id ? { ...item, cgwaNocRequirement: event.target.value } : item) })} className={`${SELECT_CLASS} mt-1`}>
                     <option value="">Select</option>
@@ -923,8 +923,8 @@ export default function PiboConsentsStep({
             return (
               <label key={regulation} className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-[10px] transition ${
                 checked
-                  ? "border-[#B2DDC7] bg-[#ECFDF3] text-[#176B4A] dark:border-[#315E45] dark:bg-[#1E3428] dark:text-[#B5E5C9]"
-                  : "border-[#D0D5DD] bg-white text-[#475467] dark:border-[#3A4A42] dark:bg-[#192720] dark:text-[#C4D0C9]"
+                  ? "border-[#C7D2FE] bg-[#EEF2FF] text-[#4F46E5] dark:border-[#4338CA] dark:bg-[#1E293B] dark:text-[#C7D2FE]"
+                  : "border-[#D0D5DD] bg-white text-[#475467] dark:border-[#334155] dark:bg-[#171c2c] dark:text-[#CBD5E1]"
               }`}>
                 <input
                   type="checkbox"
@@ -935,7 +935,7 @@ export default function PiboConsentsStep({
                       ? value.regulationsCovered.filter((item) => item !== regulation)
                       : [...value.regulationsCovered, regulation],
                   })}
-                  className="accent-[#12B76A]"
+                  className="accent-[#818CF8]"
                 />
                 {regulation}
               </label>
@@ -993,11 +993,11 @@ export default function PiboConsentsStep({
         />
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EEF1EF] pt-3 dark:border-[#354A40]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F1F5F9] pt-3 dark:border-[#334155]">
         <button
           type="button"
           onClick={onPrevious}
-          className="kj-focus-ring rounded-md bg-[#F4F7F5] px-4 py-2 text-[10px] font-medium text-[#475467] hover:bg-[#EAF1EC] dark:bg-[#192720] dark:text-[#D0D9D4]"
+          className="kj-focus-ring rounded-md bg-[#F1F5F9] px-4 py-2 text-[10px] font-medium text-[#475467] hover:bg-[#EEF2FF] dark:bg-[#171c2c] dark:text-[#CBD5E1]"
         >
           Previous
         </button>
@@ -1006,14 +1006,14 @@ export default function PiboConsentsStep({
             type="submit"
             value="save"
             disabled={saving || Object.values(uploadingKeys).some(Boolean)}
-            className="kj-focus-ring rounded-md bg-[#F4F7F5] px-4 py-2 text-[10px] font-semibold text-[#344054] hover:bg-[#EAF1EC] disabled:opacity-50 dark:bg-[#192720] dark:text-[#E1E8E4]"
+            className="kj-focus-ring rounded-md bg-[#F1F5F9] px-4 py-2 text-[10px] font-semibold text-[#344054] hover:bg-[#EEF2FF] disabled:opacity-50 dark:bg-[#171c2c] dark:text-[#E2E8F0]"
           >
             Save CTE & CTO/CCA Details
           </button>
           {submitted ? (
             <Link
               href={`/dashboard/plastic-waste/audit/${encodeURIComponent(registrationId)}`}
-              className="kj-focus-ring inline-flex items-center gap-1.5 rounded-md bg-[#276749] px-4 py-2 text-[10px] font-semibold text-white transition hover:bg-[#1F553B]"
+              className="kj-focus-ring inline-flex items-center gap-1.5 rounded-md bg-[#4f46e5] px-4 py-2 text-[10px] font-semibold text-white transition hover:bg-[#4338CA]"
             >
               <Icon name="check-circle" className="h-3.5 w-3.5" />
               View Submitted Client
@@ -1023,7 +1023,7 @@ export default function PiboConsentsStep({
               type="submit"
               value="submit"
               disabled={saving || Object.values(uploadingKeys).some(Boolean)}
-              className="kj-focus-ring inline-flex items-center gap-1.5 rounded-md bg-[#12A150] px-4 py-2 text-[10px] font-semibold text-white transition hover:bg-[#078647] disabled:cursor-wait disabled:opacity-60"
+              className="kj-focus-ring inline-flex items-center gap-1.5 rounded-md bg-[#818CF8] px-4 py-2 text-[10px] font-semibold text-white transition hover:bg-[#6366f1] disabled:cursor-wait disabled:opacity-60"
             >
               <Icon name="check-circle" className="h-3.5 w-3.5" />
               {saving ? "Saving..." : "Submit Client"}

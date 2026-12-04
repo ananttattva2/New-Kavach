@@ -14,10 +14,10 @@ import {
 } from "@/config/pibo-registration";
 
 const ADDRESS_INPUT_CLASS =
-  "h-10 w-full rounded-md border border-[#D0D5DD] bg-white px-3 text-[13px] text-[#344054] shadow-sm outline-none transition placeholder:text-[#98A2B3] focus:border-[#E65B25] focus:ring-2 focus:ring-[#E65B25]/15 dark:border-[#3A4A42] dark:bg-[#192720] dark:text-[#E7EEE9] dark:placeholder:text-[#829188]";
+  "h-10 w-full rounded-md border border-[#D0D5DD] bg-white px-3 text-[13px] text-[#344054] shadow-sm outline-none transition placeholder:text-[#98A2B3] focus:border-[#E65B25] focus:ring-2 focus:ring-[#E65B25]/15 dark:border-[#334155] dark:bg-[#171c2c] dark:text-[#E2E8F0] dark:placeholder:text-[#94a3b8]";
 
 const DOCUMENT_INPUT_CLASS =
-  "h-9 w-full min-w-0 rounded-md border border-[#D0D5DD] bg-white px-2.5 text-xs text-[#344054] outline-none transition placeholder:text-[#98A2B3] focus:border-[#E65B25] focus:ring-2 focus:ring-[#E65B25]/15 dark:border-[#3A4A42] dark:bg-[#192720] dark:text-[#E7EEE9]";
+  "h-9 w-full min-w-0 rounded-md border border-[#D0D5DD] bg-white px-2.5 text-xs text-[#344054] outline-none transition placeholder:text-[#98A2B3] focus:border-[#E65B25] focus:ring-2 focus:ring-[#E65B25]/15 dark:border-[#334155] dark:bg-[#171c2c] dark:text-[#E2E8F0]";
 
 function AddressInput({
   label,
@@ -40,7 +40,7 @@ function AddressInput({
 }) {
   return (
     <label className="block min-w-0">
-      <span className="mb-1.5 block text-xs font-medium text-[#344054] dark:text-[#D0D9D4]">
+      <span className="mb-1.5 block text-xs font-medium text-[#344054] dark:text-[#CBD5E1]">
         {label}
         {required && <span className="ml-1 text-[#E5483B]">*</span>}
       </span>
@@ -136,8 +136,8 @@ function AddressSection({
 }) {
   return (
     <section className="rounded-xl bg-white p-5 shadow-[0_1px_3px_rgba(23,43,36,0.05)] sm:p-6">
-      <div className="mb-5 flex items-center justify-between gap-4 border-b border-[#EEF1EF] pb-2.5 dark:border-[#354A40]">
-        <h2 className="text-sm font-semibold text-[#344054] dark:text-[#E1E8E4]">{title}</h2>
+      <div className="mb-5 flex items-center justify-between gap-4 border-b border-[#F1F5F9] pb-2.5 dark:border-[#334155]">
+        <h2 className="text-sm font-semibold text-[#344054] dark:text-[#E2E8F0]">{title}</h2>
         {trailing}
       </div>
       {children}
@@ -179,7 +179,7 @@ export function PiboAddressStep({
       <AddressSection
         title="Communication Office Address"
         trailing={
-          <label className="flex cursor-pointer items-center gap-2 text-xs text-[#475467] dark:text-[#C4D0C9]">
+          <label className="flex cursor-pointer items-center gap-2 text-xs text-[#475467] dark:text-[#CBD5E1]">
             <input
               type="checkbox"
               checked={value.sameAsRegistered}
@@ -191,14 +191,14 @@ export function PiboAddressStep({
                   ...(sameAsRegistered ? { communication: { ...value.registered } } : {}),
                 });
               }}
-              className="h-4 w-4 accent-[#276749]"
+              className="h-4 w-4 accent-[#4f46e5]"
             />
             Same as Registered
           </label>
         }
       >
         {value.sameAsRegistered ? (
-          <p className="rounded-lg bg-[#F5F7F8] px-4 py-3 text-sm text-[#667085] dark:bg-[#1D2B23] dark:text-[#AAB8B0]">
+          <p className="rounded-lg bg-[#F5F7F8] px-4 py-3 text-sm text-[#667085] dark:bg-[#1E293B] dark:text-[#94A3B8]">
             Communication address will match the registered office address.
           </p>
         ) : (
@@ -213,7 +213,7 @@ export function PiboAddressStep({
         <button
           type="submit"
           disabled={saving}
-          className="kj-focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#276749] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1F553B] disabled:cursor-wait disabled:opacity-60"
+          className="kj-focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#4338CA] disabled:cursor-wait disabled:opacity-60"
         >
           {saving ? "Saving address..." : "Save & Continue to Company Documents"}
           {!saving && <Icon name="arrow" className="h-4 w-4" />}
@@ -361,13 +361,13 @@ export function PiboDocumentsStep({
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       <section className="rounded-xl bg-white p-4 shadow-[0_1px_3px_rgba(23,43,36,0.05)] sm:p-6">
-        <div className="mb-4 border-b border-[#EEF1EF] pb-2.5 dark:border-[#354A40]">
-          <h2 className="text-sm font-semibold text-[#344054] dark:text-[#E1E8E4]">Company Documents</h2>
+        <div className="mb-4 border-b border-[#F1F5F9] pb-2.5 dark:border-[#334155]">
+          <h2 className="text-sm font-semibold text-[#344054] dark:text-[#E2E8F0]">Company Documents</h2>
         </div>
-        <div className="overflow-x-auto rounded-lg dark:border-[#354A40]">
+        <div className="overflow-x-auto rounded-lg dark:border-[#334155]">
           <table className="w-full min-w-[900px] border-collapse text-left">
-            <thead className="bg-[#F8F9FA] dark:bg-[#1D2B23]">
-              <tr className="text-[9px] font-bold uppercase tracking-wide text-[#667085] dark:text-[#AAB8B0]">
+            <thead className="bg-[#F8F9FA] dark:bg-[#1E293B]">
+              <tr className="text-[9px] font-bold uppercase tracking-wide text-[#667085] dark:text-[#94A3B8]">
                 <th className="px-3 py-3">Document Type</th>
                 <th className="px-3 py-3">Certificate Number</th>
                 <th className="px-3 py-3">Date</th>
@@ -379,8 +379,8 @@ export function PiboDocumentsStep({
                 const document = value.certificates.find((item) => item.type === documentType.id);
                 if (!document) return null;
                 return (
-                  <tr key={documentType.id} className="border-t border-[#F1F4F2] dark:border-[#354A40]">
-                    <th scope="row" className="px-3 py-3 text-xs font-medium text-[#344054] dark:text-[#D0D9D4]">
+                  <tr key={documentType.id} className="border-t border-[#F1F5F9] dark:border-[#334155]">
+                    <th scope="row" className="px-3 py-3 text-xs font-medium text-[#344054] dark:text-[#CBD5E1]">
                       {documentType.label}
                     </th>
                     <td className="px-3 py-2.5">
@@ -420,8 +420,8 @@ export function PiboDocumentsStep({
       </section>
 
       <section className="rounded-xl bg-white p-4 shadow-[0_1px_3px_rgba(23,43,36,0.05)] sm:p-6">
-        <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#EEF1EF] pb-2.5 dark:border-[#354A40]">
-          <h2 className="text-sm font-semibold text-[#344054] dark:text-[#E1E8E4]">MSME Details</h2>
+        <div className="mb-3 flex items-center justify-between gap-3 border-b border-[#F1F5F9] pb-2.5 dark:border-[#334155]">
+          <h2 className="text-sm font-semibold text-[#344054] dark:text-[#E2E8F0]">MSME Details</h2>
           <button
             type="button"
             onClick={() => onChange({
@@ -447,8 +447,8 @@ export function PiboDocumentsStep({
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[980px] border-collapse text-left">
-            <thead className="bg-[#E6FBF1] dark:bg-[#1B3B2C]">
-              <tr className="text-[9px] font-bold uppercase tracking-wide text-[#176B4A] dark:text-[#B5E5C9]">
+            <thead className="bg-[#EEF2FF] dark:bg-[#1E293B]">
+              <tr className="text-[9px] font-bold uppercase tracking-wide text-[#4F46E5] dark:text-[#C7D2FE]">
                 <th className="px-2 py-3">Year</th>
                 <th className="px-2 py-3">Status</th>
                 <th className="px-2 py-3">Major Activity</th>
@@ -461,14 +461,14 @@ export function PiboDocumentsStep({
             <tbody>
               {value.msmeDetails.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="border-b border-[#F1F4F2] px-3 py-6 text-center text-xs text-[#667085] dark:border-[#354A40] dark:text-[#AAB8B0]">
+                  <td colSpan={7} className="border-b border-[#F1F5F9] px-3 py-6 text-center text-xs text-[#667085] dark:border-[#334155] dark:text-[#94A3B8]">
                     No MSME records added yet.
                   </td>
                 </tr>
               ) : value.msmeDetails.map((row) => {
                 const documentKey = `msme-${row.id}`;
                 return (
-                  <tr key={row.id} className="border-b border-[#F1F4F2] dark:border-[#354A40]">
+                  <tr key={row.id} className="border-b border-[#F1F5F9] dark:border-[#334155]">
                     <td className="px-2 py-2">
                       <select
                         aria-label="MSME financial year"
@@ -556,7 +556,7 @@ export function PiboDocumentsStep({
         <button
           type="submit"
           disabled={saving || Object.values(uploadingKeys).some(Boolean)}
-          className="kj-focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#276749] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#1F553B] disabled:cursor-wait disabled:opacity-60"
+          className="kj-focus-ring inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#4338CA] disabled:cursor-wait disabled:opacity-60"
         >
           {saving ? "Saving documents..." : "Save Company Documents"}
           {!saving && <Icon name="check-circle" className="h-4 w-4" />}

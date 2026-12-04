@@ -40,11 +40,11 @@ export default async function LoginPage() {
   ];
 
   return (
-    <main className="relative h-dvh overflow-hidden bg-[#0d3b2a] text-white">
+    <main className="relative h-dvh overflow-hidden bg-[#1e1b4b] text-white">
       {/* Background gradients */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0d3b2a] via-[#175239] to-[#1e6b4a]" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1e1b4b] via-[#312e81] to-[#3730a3]" />
       <div className="pointer-events-none absolute -right-40 -top-32 h-[620px] w-[620px] rounded-full bg-[#ea7c2c]/40 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-[-200px] left-1/3 h-[500px] w-[500px] rounded-full bg-[#10b981]/20 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-[-200px] left-1/3 h-[500px] w-[500px] rounded-full bg-[#818cf8]/20 blur-[120px]" />
       {/* Subtle dotted pattern */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -94,7 +94,7 @@ export default async function LoginPage() {
           <section className="hidden min-w-0 flex-1 flex-col justify-between lg:flex">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/80 ring-1 ring-white/15 backdrop-blur-sm">
-                <span className="h-2 w-2 rounded-full bg-[#34d399]" />
+                <span className="h-2 w-2 rounded-full bg-[#a5b4fc]" />
                 Trusted by 500+ compliance teams
               </span>
 
@@ -116,7 +116,7 @@ export default async function LoginPage() {
                     key={f.title}
                     className="rounded-2xl bg-white/8 p-3 ring-1 ring-white/12 backdrop-blur-sm transition hover:bg-white/12"
                   >
-                    <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#34d399]/15 text-[#34d399]">
+                    <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-[#a5b4fc]/15 text-[#a5b4fc]">
                       {f.icon}
                     </div>
                     <p className="text-sm font-bold text-white">{f.title}</p>
@@ -141,19 +141,19 @@ export default async function LoginPage() {
 
           {/* Right login card */}
           <section className="flex w-full min-h-0 items-center justify-center lg:w-[520px] lg:shrink-0 xl:w-[560px]">
-            <div className="w-full rounded-[26px] bg-white p-7 text-[#172B24] shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-black/5 sm:p-9">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#EDF7F0] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#276749]">
-                <span className="h-2 w-2 rounded-full bg-[#276749]" />
+            <div className="w-full rounded-[26px] bg-white p-7 text-[#1E293B] shadow-[0_30px_80px_rgba(0,0,0,0.35)] ring-1 ring-black/5 sm:p-9">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF2FF] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#4f46e5]">
+                <span className="h-2 w-2 rounded-full bg-[#4f46e5]" />
                 Secure Login
               </span>
-              <h2 className="mt-4 text-[28px] font-extrabold tracking-[-0.03em] text-[#172B24]">
-                Welcome <span className="bg-gradient-to-r from-[#16a34a] to-[#276749] bg-clip-text text-transparent">Back!</span>
+              <h2 className="mt-4 text-[28px] font-extrabold tracking-[-0.03em] text-[#1E293B]">
+                Welcome <span className="bg-gradient-to-r from-[#818cf8] to-[#4f46e5] bg-clip-text text-transparent">Back!</span>
               </h2>
-              <p className="mt-2 text-sm text-[#5E7066]">Sign in to your compliance dashboard.</p>
+              <p className="mt-2 text-sm text-[#64748B]">Sign in to your compliance dashboard.</p>
 
               <LoginForm />
 
-              <p className="mt-6 text-center text-xs text-[#8B9A91]">
+              <p className="mt-6 text-center text-xs text-[#94A3B8]">
                 © 2025 ANANT KAVACH Audit Platform. All rights reserved.
               </p>
             </div>
