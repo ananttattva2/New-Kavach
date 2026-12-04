@@ -29,3 +29,8 @@ export const acceptUserInviteSchema = z.object({
   token: z.string().regex(/^[A-Za-z0-9_-]{43}$/, "This invitation link is invalid."),
   password: z.string().min(12, "Use a password with at least 12 characters.").max(128),
 });
+
+export const createUserSchema = createUserInviteSchema.extend({
+  password: z.string().min(12, "Use a password with at least 12 characters.")
+    .refine((password) => new TextEncoder().encode(password).length <= 72, "Use a password of at most 72 bytes."),
+});

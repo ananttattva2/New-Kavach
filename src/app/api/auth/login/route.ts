@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { connectToDatabase } from "@/lib/mongodb";
+import { prepareLoginResponse } from "@/lib/login-session";
 import { sendLoginOtpEmail } from "@/lib/mail";
 import { generateOtp, hashOtp, maskEmail, OTP_TTL_MS } from "@/lib/otp";
 import { loginSchema } from "@/lib/validation";
@@ -26,6 +27,16 @@ export async function POST(request: Request) {
 
     if (!user || !passwordMatches || !user.isActive) {
       return NextResponse.json({ error: "The email or password is incorrect." }, { status: 401 });
+    }
+
+    if (user.skipOtpOnFirstSignIn && !user.lastLoginAt) {
+      const response = await prepareLoginResponse(user, parsed.data.remember);
+      const consumed = await User.updateOne(
+        { _id: user._id, isActive: true, passwordHash: user.passwordHash, skipOtpOnFirstSignIn: true, lastLoginAt: null },
+        { $set: { lastLoginAt: new Date(), skipOtpOnFirstSignIn: false } },
+      );
+      if (consumed.modifiedCount === 1) return response;
+      return NextResponse.json({ error: "Your first sign-in has already been used. Sign in again to request a verification code." }, { status: 409 });
     }
 
     await LoginOtp.deleteMany({ userId: user._id });

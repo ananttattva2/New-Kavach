@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongodb";
-import { createSessionToken, SESSION_COOKIE } from "@/lib/auth";
+import { prepareLoginResponse } from "@/lib/login-session";
 import { isOtpValid, OTP_MAX_ATTEMPTS } from "@/lib/otp";
-import { permissionsForRole } from "@/lib/permissions";
 import { verifyOtpSchema } from "@/lib/validation";
 import LoginOtp from "@/models/LoginOtp";
 import User from "@/models/User";
@@ -58,28 +57,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "This account is not available." }, { status: 403 });
     }
 
-    const token = await createSessionToken(
-      {
-        sub: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        permissions: permissionsForRole(user.role, user.permissions),
-        supplierName: user.supplierName ?? "",
-      },
-      consumed.remember,
-    );
+    const response = await prepareLoginResponse(user, consumed.remember);
     user.lastLoginAt = new Date();
     await user.save();
-
-    const response = NextResponse.json({ ok: true });
-    response.cookies.set(SESSION_COOKIE, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: "/",
-      ...(consumed.remember ? { maxAge: 60 * 60 * 24 * 30 } : {}),
-    });
     return response;
   } catch (error) {
     console.error("OTP verification failed:", error);

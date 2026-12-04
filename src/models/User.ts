@@ -10,6 +10,7 @@ export interface IUser {
   permissions?: PermissionId[];
   supplierName?: string;
   isActive: boolean;
+  skipOtpOnFirstSignIn?: boolean;
   lastLoginAt?: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -24,6 +25,7 @@ const UserSchema = new Schema<IUser>(
     permissions: { type: [String], enum: PERMISSION_IDS, default: undefined },
     supplierName: { type: String, trim: true, maxlength: 200 },
     isActive: { type: Boolean, default: true },
+    skipOtpOnFirstSignIn: { type: Boolean, default: false },
     lastLoginAt: { type: Date },
   },
   { timestamps: true },

@@ -67,6 +67,8 @@ export default function UserManagementPanel({
   const [activeTab, setActiveTab] = useState<"users" | "invitations">("users");
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [direct, setDirect] = useState(false);
+  const [password, setPassword] = useState("");
   const [draft, setDraft] = useState<InviteDraft>(() => initialDraft(actorRole, actorPermissions));
   const [saving, setSaving] = useState(false);
   const [busyInviteId, setBusyInviteId] = useState<string | null>(null);
@@ -122,7 +124,9 @@ export default function UserManagementPanel({
     [assignablePermissions],
   );
 
-  function openInviteDialog() {
+  function openUserDialog(createDirectly: boolean) {
+    setDirect(createDirectly);
+    setPassword("");
     setDraft(initialDraft(actorRole, actorPermissions));
     setError("");
     setNotice("");
@@ -148,7 +152,7 @@ export default function UserManagementPanel({
     }));
   }
 
-  async function submitInvite(event: FormEvent<HTMLFormElement>) {
+  async function submitUser(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSaving(true);
     setError("");
@@ -157,16 +161,17 @@ export default function UserManagementPanel({
       const response = await fetch("/api/admin/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(draft),
+        body: JSON.stringify(direct ? { ...draft, mode: "create", password } : draft),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error ?? "We could not send this invitation.");
+      if (!response.ok) throw new Error(result.error ?? (direct ? "We could not add this user." : "We could not send this invitation."));
       setDialogOpen(false);
-      setNotice(`Invitation sent to ${draft.email}.`);
-      setActiveTab("invitations");
+      setPassword("");
+      setNotice(direct ? `User added for ${draft.email}.` : `Invitation sent to ${draft.email}.`);
+      setActiveTab(direct ? "users" : "invitations");
       await loadUsers();
     } catch (inviteError) {
-      setError(inviteError instanceof Error ? inviteError.message : "We could not send this invitation.");
+      setError(inviteError instanceof Error ? inviteError.message : direct ? "We could not add this user." : "We could not send this invitation.");
     } finally {
       setSaving(false);
     }
@@ -197,10 +202,15 @@ export default function UserManagementPanel({
           <h2 className="text-base font-bold text-[#1E293B] dark:text-[#EEF2FF]">People</h2>
           <p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">Manage workspace access for your team.</p>
         </div>
-        <button type="button" onClick={openInviteDialog} className="kj-focus-ring inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#4f46e5] px-4 text-sm font-bold text-white shadow-[0_4px_12px_rgba(39,103,73,0.18)] transition hover:bg-[#4338CA]">
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => openUserDialog(true)} className="kj-focus-ring min-h-10 rounded-xl border border-indigo-200 px-4 text-sm font-bold text-indigo-700 hover:bg-indigo-50 dark:border-indigo-700 dark:text-indigo-200 dark:hover:bg-indigo-950">
+            Add user
+          </button>
+        <button type="button" onClick={() => openUserDialog(false)} className="kj-focus-ring inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#4f46e5] px-4 text-sm font-bold text-white shadow-[0_4px_12px_rgba(39,103,73,0.18)] transition hover:bg-[#4338CA]">
           <Icon name="user" className="h-4 w-4" />
           Invite user
         </button>
+        </div>
       </div>
 
       {notice && <p role="status" className="rounded-xl bg-[#EEF2FF] px-4 py-3 text-sm font-medium text-[#4f46e5] dark:bg-[#1E293B] dark:text-[#C7D2FE]">{notice}</p>}
@@ -269,10 +279,10 @@ export default function UserManagementPanel({
 
       {dialogOpen && (
         <div className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-[#0F172A]/35 p-3 backdrop-blur-sm sm:p-5" role="dialog" aria-modal="true" aria-labelledby="invite-user-title" onMouseDown={(event) => { if (event.currentTarget === event.target && !saving) setDialogOpen(false); }}>
-          <form onSubmit={(event) => void submitInvite(event)} className="my-auto max-h-[calc(100dvh-24px)] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-[0_24px_80px_rgba(15,30,23,0.22)] dark:bg-[#1E293B] sm:max-h-[calc(100dvh-40px)] sm:p-7">
+          <form onSubmit={(event) => void submitUser(event)} className="my-auto max-h-[calc(100dvh-24px)] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-[0_24px_80px_rgba(15,30,23,0.22)] dark:bg-[#1E293B] sm:max-h-[calc(100dvh-40px)] sm:p-7">
             <div className="flex items-start justify-between gap-4">
-              <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4f46e5] dark:text-[#A5B4FC]">Team access</p><h2 id="invite-user-title" className="mt-1 text-xl font-bold text-[#1E293B] dark:text-[#EEF2FF]">Invite a user</h2><p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]">We’ll email a one-time link so they can set their password.</p></div>
-              <button type="button" onClick={() => setDialogOpen(false)} aria-label="Close invitation form" disabled={saving} className="kj-focus-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#EEF2FF] disabled:opacity-50 dark:text-[#94A3B8] dark:hover:bg-[#1E293B]"><Icon name="close" className="h-4 w-4" /></button>
+              <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#4f46e5] dark:text-[#A5B4FC]">Team access</p><h2 id="invite-user-title" className="mt-1 text-xl font-bold text-[#1E293B] dark:text-[#EEF2FF]">{direct ? "Add a user" : "Invite a user"}</h2><p className="mt-1 text-sm text-[#64748B] dark:text-[#94A3B8]"> {direct ? "Set the initial password. The first sign-in uses the password only." : "We will email a one-time link so they can set their password."}</p></div>
+              <button type="button" onClick={() => setDialogOpen(false)} aria-label="Close user form" disabled={saving} className="kj-focus-ring flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#64748B] hover:bg-[#EEF2FF] disabled:opacity-50 dark:text-[#94A3B8] dark:hover:bg-[#1E293B]"><Icon name="close" className="h-4 w-4" /></button>
             </div>
 
             {error && <p role="alert" className="mt-5 rounded-xl bg-[#FFF4F1] px-4 py-3 text-sm text-[#9A3B2E] dark:bg-[#382723] dark:text-[#F2A7A0]">{error}</p>}
@@ -284,6 +294,13 @@ export default function UserManagementPanel({
               <label className="block text-xs font-semibold text-[#475569] dark:text-[#CBD5E1]">Work email
                 <input required type="email" maxLength={254} autoComplete="email" value={draft.email} onChange={(event) => setDraft((current) => ({ ...current, email: event.target.value }))} className="kj-focus-ring mt-1.5 h-10 w-full rounded-lg bg-[#FAFCFA] px-3 text-sm font-normal text-[#1E293B] ring-1 ring-[#E2E8F0] focus:bg-white dark:bg-[#1E293B] dark:text-[#EEF2FF] dark:ring-[#475569]" />
               </label>
+              {direct && (
+                <label className="block text-xs font-semibold text-[#475569] sm:col-span-2 dark:text-[#CBD5E1]">Initial password
+                  <input type="password" required minLength={12} maxLength={72} autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)}
+                    className="kj-focus-ring mt-1.5 h-10 w-full rounded-lg bg-[#FAFCFA] px-3 text-sm font-normal ring-1 ring-[#E2E8F0] dark:bg-[#1E293B] dark:ring-[#475569]" />
+                  <span className="mt-1 block font-normal text-slate-500 dark:text-slate-400">Use at least 12 characters.</span>
+                </label>
+              )}
               <label className="block text-xs font-semibold text-[#475569] dark:text-[#CBD5E1] sm:col-span-2">Role
                 <select value={draft.role} onChange={(event) => updateRole(event.target.value as UserRole)} className="kj-focus-ring mt-1.5 h-10 w-full rounded-lg bg-[#FAFCFA] px-3 text-sm font-normal text-[#1E293B] ring-1 ring-[#E2E8F0] dark:bg-[#1E293B] dark:text-[#EEF2FF] dark:ring-[#475569]">
                   {assignableRoles.map((role) => <option key={role} value={role}>{role}</option>)}
@@ -326,7 +343,7 @@ export default function UserManagementPanel({
 
             <div className="mt-6 flex flex-wrap justify-end gap-2">
               <button type="button" disabled={saving} onClick={() => setDialogOpen(false)} className="kj-focus-ring min-h-10 rounded-lg px-4 text-sm font-semibold text-[#475569] hover:bg-[#EEF2FF] disabled:opacity-50 dark:text-[#CBD5E1] dark:hover:bg-[#1E293B]">Cancel</button>
-              <button type="submit" disabled={saving} className="kj-focus-ring min-h-10 rounded-lg bg-[#4f46e5] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[#4338CA] disabled:cursor-wait disabled:opacity-60">{saving ? "Sending invite…" : "Send invitation"}</button>
+              <button type="submit" disabled={saving} className="kj-focus-ring min-h-10 rounded-lg bg-[#4f46e5] px-5 text-sm font-bold text-white shadow-sm transition hover:bg-[#4338CA] disabled:cursor-wait disabled:opacity-60">{direct ? (saving ? "Adding user..." : "Add user") : (saving ? "Sending invite..." : "Send invitation")}</button>
             </div>
           </form>
         </div>

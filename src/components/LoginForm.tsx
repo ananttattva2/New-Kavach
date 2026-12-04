@@ -6,7 +6,7 @@ import { FormEvent, useState } from "react";
 import { EyeIcon } from "@/components/EyeIcon";
 
 type FieldErrors = { email?: string; password?: string; code?: string };
-type LoginResponse = { error?: string; requiresOtp?: boolean; challengeId?: string; maskedEmail?: string };
+type LoginResponse = { ok?: boolean; error?: string; requiresOtp?: boolean; challengeId?: string; maskedEmail?: string };
 
 const inputClass =
   "kj-focus-ring h-[46px] w-full rounded-xl border bg-white pl-11 pr-4 text-[14px] text-[#1E293B] shadow-[0_1px_2px_rgba(23,43,36,0.03)] transition placeholder:text-[#94A3B8] hover:border-[#d6c3b0] focus:border-[#ea7c2c] focus:ring-4 focus:ring-[#f4b860]/25 focus:outline-none disabled:cursor-not-allowed disabled:bg-[#F1F5F9]";
@@ -48,6 +48,11 @@ export default function LoginForm() {
         body: JSON.stringify({ email, password, remember: form.get("remember") === "on" }),
       });
       const data = (await response.json()) as LoginResponse;
+      if (response.ok && data.ok && data.requiresOtp === false) {
+        router.replace("/dashboard");
+        router.refresh();
+        return;
+      }
       if (!response.ok || !data.requiresOtp || !data.challengeId) {
         setError(data.error ?? "Unable to start verification. Please try again.");
         return;

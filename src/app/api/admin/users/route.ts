@@ -1,10 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
+import bcrypt from "bcryptjs";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { canAssignPermission, canAssignRole, canManageUsers, permissionsForRole, PERMISSION_IDS } from "@/lib/permissions";
 import { connectToDatabase } from "@/lib/mongodb";
 import { getSession } from "@/lib/auth";
-import { createUserInviteSchema } from "@/lib/validation";
+import { createUserInviteSchema, createUserSchema } from "@/lib/validation";
 import { sendUserInviteEmail } from "@/lib/mail";
 import User from "@/models/User";
 import UserInvite from "@/models/UserInvite";
@@ -79,10 +80,12 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const session = await getSession();
-  if (!session) return NextResponse.json({ error: "Sign in to invite users." }, { status: 401 });
+  if (!session) return NextResponse.json({ error: "Sign in to manage users." }, { status: 401 });
   if (!canManageUsers(session.role, session.permissions)) return forbiddenResponse();
 
-  const parsed = createUserInviteSchema.safeParse(await request.json().catch(() => null));
+  const body = await request.json().catch(() => null);
+  const direct = body?.mode === "create";
+  const parsed = direct ? createUserSchema.safeParse(body) : createUserInviteSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message ?? "Check the user details and try again." },
@@ -91,7 +94,7 @@ export async function POST(request: Request) {
   }
 
   if (!canAssignRole(session.role, parsed.data.role)) {
-    return NextResponse.json({ error: "Only a Super Admin can invite an Admin or Super Admin." }, { status: 403 });
+    return NextResponse.json({ error: "Only a Super Admin can assign the Admin or Super Admin role." }, { status: 403 });
   }
 
   const permissions = parsed.data.role === "Super Admin"
@@ -115,6 +118,23 @@ export async function POST(request: Request) {
     await UserInvite.deleteMany({ email: parsed.data.email, acceptedAt: null, expiresAt: { $lte: now } });
     if (await UserInvite.exists({ email: parsed.data.email, acceptedAt: null })) {
       return NextResponse.json({ error: "An invitation is already pending for this email address." }, { status: 409 });
+    }
+
+    if ("password" in parsed.data && typeof parsed.data.password === "string") {
+      if (parsed.data.role === "Supplier" && (parsed.data.supplierName?.length ?? 0) < 2) {
+        return NextResponse.json({ error: "Enter the supplier name." }, { status: 400 });
+      }
+      await User.create({
+        name: parsed.data.name,
+        email: parsed.data.email,
+        role: parsed.data.role,
+        permissions,
+        supplierName: parsed.data.role === "Supplier" ? parsed.data.supplierName : undefined,
+        passwordHash: await bcrypt.hash(parsed.data.password, 12),
+        isActive: true,
+        skipOtpOnFirstSignIn: true,
+      });
+      return NextResponse.json({ ok: true }, { status: 201 });
     }
 
     const token = randomBytes(32).toString("base64url");
@@ -165,7 +185,8 @@ export async function POST(request: Request) {
     if (typeof error === "object" && error !== null && "code" in error && error.code === 11000) {
       return NextResponse.json({ error: "An account or invitation already exists for this email address." }, { status: 409 });
     }
-    console.error("User invitation failed:", error);
-    return NextResponse.json({ error: "We could not create this invitation right now." }, { status: 500 });
+    if (direct) console.error("User creation failed.");
+    else console.error("User invitation failed:", error);
+    return NextResponse.json({ error: direct ? "We could not add this user right now." : "We could not create this invitation right now." }, { status: 500 });
   }
 }
