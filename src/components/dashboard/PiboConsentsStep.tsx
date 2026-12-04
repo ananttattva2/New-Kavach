@@ -325,7 +325,7 @@ function ContactSummary({ contact }: { contact: PiboContactDetails }) {
 
 function RowActionButton({ label, icon, tone, disabled, onClick }: { label: string; icon: "edit" | "undo" | "trash" | "check-circle"; tone: "green" | "neutral" | "danger"; disabled?: boolean; onClick: () => void }) {
   const toneClass = tone === "green"
-    ? "bg-[#818CF8] text-white hover:bg-[#818CF8]"
+    ? "bg-[#4F46E5] text-white hover:bg-[#4338CA]"
     : tone === "danger"
       ? "bg-[#FFF1F0] text-[#D92D20] hover:bg-[#FEE4E2] dark:bg-[#3B2925] dark:text-[#F2A7A0]"
       : "bg-[#F2F4F7] text-[#667085] hover:bg-[#E4E7EC] dark:bg-[#1E293B] dark:text-[#CBD5E1]";
@@ -1023,7 +1023,7 @@ export default function PiboConsentsStep({
               type="submit"
               value="submit"
               disabled={saving || Object.values(uploadingKeys).some(Boolean)}
-              className="kj-focus-ring inline-flex items-center gap-1.5 rounded-md bg-[#818CF8] px-4 py-2 text-[10px] font-semibold text-white transition hover:bg-[#6366f1] disabled:cursor-wait disabled:opacity-60"
+              className="kj-focus-ring inline-flex items-center gap-1.5 rounded-md bg-[#4F46E5] px-4 py-2 text-[10px] font-semibold text-white transition hover:bg-[#4338CA] disabled:cursor-wait disabled:opacity-60"
             >
               <Icon name="check-circle" className="h-3.5 w-3.5" />
               {saving ? "Saving..." : "Submit Client"}

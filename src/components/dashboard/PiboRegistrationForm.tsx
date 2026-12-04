@@ -486,7 +486,7 @@ export default function PiboRegistrationForm({
                 type="button"
                 disabled={saving}
                 onClick={confirmSubmitClient}
-                className="kj-focus-ring min-h-9 rounded-md bg-[#818CF8] px-4 text-sm font-semibold text-white transition hover:bg-[#6366f1] disabled:cursor-wait disabled:opacity-60"
+                className="kj-focus-ring min-h-9 rounded-md bg-[#4F46E5] px-4 text-sm font-semibold text-white transition hover:bg-[#4338CA] disabled:cursor-wait disabled:opacity-60"
               >
                 {saving ? "Submitting..." : "Yes"}
               </button>
