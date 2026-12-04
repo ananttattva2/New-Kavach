@@ -214,7 +214,7 @@ export default function PiboAuditReview({
 
           {onsitePlants.length ? onsitePlants.map((plant) => {
             return (
-              <article key={plant.id} className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_2px_8px_rgba(23,43,36,0.05)] dark:border-[#334155] dark:bg-[#1e293b]">
+              <article key={plant.id} className="overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_2px_8px_rgba(23,43,36,0.05)] motion-safe:animate-[kavach-audit-enter_320ms_ease-out_both] dark:border-[#334155] dark:bg-[#1e293b]">
                 <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#FFF5E8] text-[#D96520] dark:bg-[#443126] dark:text-[#F0A276]">
@@ -227,10 +227,11 @@ export default function PiboAuditReview({
                   </div>
                   <Link
                     href={`/dashboard/plastic-waste/audit/${encodeURIComponent(data.registrationId)}/onsite/${encodeURIComponent(plant.id)}`}
-                    className="kj-focus-ring inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#4f46e5] bg-white px-5 text-sm font-semibold text-[#4f46e5] shadow-sm transition hover:bg-[#EEF2FF] sm:w-auto dark:bg-[#1e293b] dark:text-[#A5B4FC] dark:hover:bg-[#334155]"
+                    className="kj-focus-ring group inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#4f46e5] bg-white px-5 text-sm font-semibold text-[#4f46e5] shadow-sm transition-colors hover:bg-[#EEF2FF] sm:w-auto dark:bg-[#1e293b] dark:text-[#A5B4FC] dark:hover:bg-[#334155]"
                   >
-                    <Icon name="check-circle" className="h-4 w-4" />
+                    <Icon name="check-circle" className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5" />
                     Start Audit
+                    <Icon name="arrow" className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1" />
                   </Link>
                 </div>
               </article>

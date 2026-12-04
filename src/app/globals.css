@@ -438,3 +438,8 @@ html.dark .kavach-table .ant-table-content::-webkit-scrollbar-thumb { background
   .client-detailed-print .detailed-spend-totals { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .client-detailed-print .detailed-sku-page { break-before: page; }
 }
+
+@keyframes kavach-audit-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
