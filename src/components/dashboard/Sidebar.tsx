@@ -45,7 +45,7 @@ function NavContent({ role, permissions, collapsed, onNavigate, onExpand }: {
           return (
             <li key={item.label}>
               {item.href && item.available ? (
-                <Link href={item.href} onClick={onNavigate} title={collapsed ? item.label : undefined} aria-current={isActive(pathname, item.href) ? "page" : undefined} className={interactive}>
+                <Link href={item.href} onClick={onNavigate} title={collapsed ? item.label : undefined} aria-label={collapsed ? item.label : undefined} aria-current={isActive(pathname, item.href) ? "page" : undefined} className={interactive}>
                   <span className={glyph}><Icon name={item.icon} className="size-[18px]" /></span>
                   {!collapsed && <span className="truncate">{item.label}</span>}
                 </Link>
@@ -53,7 +53,7 @@ function NavContent({ role, permissions, collapsed, onNavigate, onExpand }: {
                 <button type="button" onClick={() => {
                   if (collapsed) onExpand?.();
                   setExpanded((current) => ({ ...current, [item.label]: collapsed || !open }));
-                }} title={collapsed ? item.label : undefined} aria-expanded={open && !collapsed} className={interactive}>
+                }} title={collapsed ? item.label : undefined} aria-label={collapsed ? item.label : undefined} aria-expanded={open && !collapsed} className={interactive}>
                   <span className={glyph}><Icon name={item.icon} className="size-[18px]" /></span>
                   {!collapsed && <><span className="min-w-0 flex-1 truncate text-left">{item.label}</span><Icon name="chevron" className={`h-4 w-4 transition ${open ? "rotate-180" : ""}`} /></>}
                 </button>
@@ -135,7 +135,7 @@ export default function Sidebar({ role, permissions, collapsed, mobileOpen, onTo
 
   return (
     <>
-      <aside className={`sticky top-[72px] hidden h-[calc(100dvh-72px)] shrink-0 border-r border-[#DCE7DF] bg-[#FAFCFA] transition-[width] duration-200 motion-reduce:transition-none dark:border-[#2C4137] dark:bg-[#17261F] dark:shadow-none lg:block ${collapsed ? "w-[72px]" : "w-[240px]"}`}>
+      <aside className={`sticky top-[72px] hidden h-[calc(100dvh-72px)] shrink-0 border-r border-[#DCE7DF] bg-white transition-[width] duration-200 motion-reduce:transition-none dark:border-[#2C4137] dark:bg-[#17261F] dark:shadow-none lg:block ${collapsed ? "w-[72px]" : "w-[240px]"}`}>
         <button type="button" onClick={onToggleCollapse} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} className="kj-focus-ring absolute -right-4 top-5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#DCE7DF] bg-white text-[#4F6358] shadow-sm hover:text-[#174A36] dark:border-[#3B5145] dark:bg-[#203129] dark:text-[#B2C2B9]">
           <Icon name="collapse" className={`h-4 w-4 transition ${collapsed ? "rotate-180" : ""}`} />
         </button>

@@ -59,7 +59,6 @@ export default function Header({ user, onOpenNavigation }: { user: ShellUser; on
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#D7EBDD] text-[11px] font-extrabold text-[#276749] dark:bg-[#2B4C3C] dark:text-[#B5E0C8] sm:h-8 sm:w-8 sm:text-xs">{initials}</span>
                 <span className="hidden min-w-0 text-left md:block">
                   <span className="block max-w-40 truncate text-xs font-bold text-[#172B24] dark:text-[#EDF3EF]">{user.name}</span>
-                  <span className="block max-w-40 truncate text-[10px] text-[#5E7066] dark:text-[#9FB1A7]">{user.role}</span>
                 </span>
                 <Icon name="chevron" className="hidden h-4 w-4 text-[#708078] md:block" />
               </button>
@@ -69,7 +68,6 @@ export default function Header({ user, onOpenNavigation }: { user: ShellUser; on
                   <div className="p-4">
                     <p className="truncate text-sm font-bold text-[#172B24] dark:text-[#EDF3EF]">{user.name}</p>
                     <p className="mt-1 truncate text-xs text-[#5E7066] dark:text-[#AAB8B0]">{user.email}</p>
-                    <span className="mt-2 inline-flex rounded-full bg-[#EDF4EF] px-2.5 py-1 text-[10px] font-bold text-[#276749] dark:bg-[#29483A] dark:text-[#A9DBBE]">{user.role}</span>
                   </div>
                   <div className="p-2">
                     <button type="button" onClick={() => { setProfileOpen(true); setUserMenuOpen(false); }} className="kj-focus-ring flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-[#31463C] hover:bg-[#F1F6F2] dark:text-[#D5E1DA] dark:hover:bg-[#25372E]"><Icon name="user" className="h-4 w-4" /> Profile</button>
@@ -86,7 +84,7 @@ export default function Header({ user, onOpenNavigation }: { user: ShellUser; on
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0F1E17]/35 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="profile-title" onMouseDown={(event) => { if (event.currentTarget === event.target) setProfileOpen(false); }}>
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl dark:bg-[#1A2A22]">
             <div className="flex items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#276749] dark:text-[#8ED0AB]">Signed-in profile</p><h2 id="profile-title" className="mt-2 text-xl font-bold text-[#172B24] dark:text-[#EDF3EF]">{user.name}</h2></div><button type="button" onClick={() => setProfileOpen(false)} aria-label="Close profile" className="kj-focus-ring flex h-9 w-9 items-center justify-center rounded-lg text-[#5E7066] hover:bg-[#F1F6F2] dark:hover:bg-[#25372E]"><Icon name="close" className="h-5 w-5" /></button></div>
-            <dl className="mt-6 space-y-4 text-sm"><div><dt className="text-xs font-semibold uppercase tracking-wide text-[#718179] dark:text-[#91A198]">Email</dt><dd className="mt-1 break-all font-medium text-[#31463C] dark:text-[#D5E1DA]">{user.email}</dd></div><div><dt className="text-xs font-semibold uppercase tracking-wide text-[#718179] dark:text-[#91A198]">Role</dt><dd className="mt-1 font-medium text-[#31463C] dark:text-[#D5E1DA]">{user.role}</dd></div></dl>
+            <dl className="mt-6 space-y-4 text-sm"><div><dt className="text-xs font-semibold uppercase tracking-wide text-[#718179] dark:text-[#91A198]">Email</dt><dd className="mt-1 break-all font-medium text-[#31463C] dark:text-[#D5E1DA]">{user.email}</dd></div></dl>
           </div>
         </div>
       )}
