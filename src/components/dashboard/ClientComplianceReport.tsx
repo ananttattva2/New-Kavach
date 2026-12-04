@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { LuArrowRight, LuBuilding2, LuCircleCheck, LuCircleX, LuClipboardList, LuFactory, LuFileBadge, LuIndianRupee, LuPackage, LuRecycle, LuShieldCheck, LuShoppingCart, LuTarget, LuUserCheck, LuUserX, LuUsers } from "react-icons/lu";
+import { LuBuilding2, LuCircleCheck, LuCircleX, LuClipboardList, LuFactory, LuFileBadge, LuIndianRupee, LuPackage, LuRecycle, LuShieldCheck, LuShoppingCart, LuTarget, LuUserCheck, LuUserX, LuUsers } from "react-icons/lu";
 import type { ReactNode } from "react";
 import AnimatedFigure from "@/components/dashboard/AnimatedFigure";
 import ComplianceSummaryTable from "@/components/dashboard/ComplianceSummaryTable";
@@ -341,10 +341,6 @@ export default function ClientComplianceReport({ registration, registrationId, c
               className="kj-focus-ring inline-flex min-h-10 items-center rounded-xl border border-white/25 bg-white/10 px-3 text-sm font-semibold text-white! hover:bg-white/20">
               Detailed Report PDF
             </Link>}
-            <Link href={`/dashboard/client-connect/${encodeURIComponent(registrationId)}/pre-audit`}
-            className="kj-focus-ring inline-flex min-h-10 w-fit items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-3 text-sm font-semibold text-white! hover:bg-white/20">
-            Pre-Audit Details <LuArrowRight aria-hidden="true" className="size-4" />
-            </Link>
           </div>
         </header>
 
