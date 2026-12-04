@@ -105,11 +105,12 @@ function ReportImage({ image, name }: { image: AuditImage; name: string }) {
 }
 
 function SpendTable({ title, rows }: { title: string; rows: ComponentSpend[] }) {
+  const totals = sumSpend(rows);
   return <Table label={title} columns={["Supplier", "SKU", "Component", "Purchase (MT)", "Recycled (MT)", "Virgin (MT)", "Recycled amount", "Virgin amount"]}
-    rows={rows.map((row) => [
+    rows={[...rows.map((row) => [
       row.supplier || "—", row.product || "—", row.component || "—", number.format(row.purchase),
       number.format(row.recycled), number.format(row.virgin), money.format(row.recycledAmount), money.format(row.virginAmount),
-    ])} />;
+    ]), ...(rows.length ? [["Total", null, null, ...spendValues(totals).slice(0, 5)]] : [])]} />;
 }
 
 function FieldCard({ title, fields }: { title: string; fields: object }) {
@@ -509,7 +510,10 @@ export default function ClientDetailedReport({ registration, registrationId }: {
       ))}
       <ReportSection index={4}>
         <Table label="State totals" columns={["State", "Suppliers", "SKUs", "Purchase (MT)", "Recycled (MT)", "Virgin (MT)"]}
-          rows={audit.stateRows.map((row) => [row.state, row.suppliers.length, row.skuCount, number.format(row.purchase), number.format(row.recycled), number.format(row.virgin)])} />
+          rows={[
+            ...audit.stateRows.map((row) => [row.state, row.suppliers.length, row.skuCount, number.format(row.purchase), number.format(row.recycled), number.format(row.virgin)]),
+            ...(audit.stateRows.length ? [["Total", audit.suppliers, audit.skuCount, ...spendValues(audit.total).slice(0, 3)]] : []),
+          ]} />
         {audit.stateRows.map((row) => (
           <div key={row.state}>
             <h3 className={heading}>{row.state}</h3>
