@@ -21,18 +21,21 @@ function RateComparison({ rate, increase }: { rate: number | null; increase: num
   );
 }
 
-export default function FinanceInsights({ year, categories, prices, actualSpend, recordedSpendComplete }: {
+export default function FinanceInsights({ year, categories, polymers, prices, actualSpend, recordedSpendComplete }: {
   year: string;
   categories: ForecastCategory[];
+  polymers: ForecastCategory[];
   prices: MaterialPrices;
   actualSpend: number | null;
   recordedSpendComplete: boolean;
 }) {
-  const [plan, setPlan] = useState<Record<string, string>>({});
+  const [view, setView] = useState<"category" | "polymer">("category");
+  const [plansByView, setPlansByView] = useState<Record<typeof view, Record<string, string>>>({ category: {}, polymer: {} });
   const [recycledSwing, setRecycledSwing] = useState("10");
   const [virginSwing, setVirginSwing] = useState("10");
-  const plans = categories.map((category) => {
-    const entered = plan[category.name];
+  const groupLabel = view === "category" ? "EPR category" : "Polymer";
+  const plans = (view === "category" ? categories : polymers).map((category) => {
+    const entered = plansByView[view][category.name];
     const value = Number(entered);
     const invalid = entered !== undefined && entered !== "" && (!Number.isFinite(value) || value < category.purchased || value < 0);
     return { category, entered, invalid, forecast: entered && !invalid ? forecastCategory(category, value, prices) : null };
@@ -52,9 +55,19 @@ export default function FinanceInsights({ year, categories, prices, actualSpend,
 
   return (
     <section aria-labelledby="finance-insights-title" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm print:hidden sm:p-5 dark:border-slate-700 dark:bg-slate-900">
-      <header>
-        <h2 id="finance-insights-title" className="text-lg font-bold text-[#102653] dark:text-blue-100">Finance Insights</h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Enter your planned total purchases for {year ? `FY ${year}` : "the year"} to estimate remaining material spend.</p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 id="finance-insights-title" className="text-lg font-bold text-[#102653] dark:text-blue-100">Finance Insights</h2>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Enter your planned total purchases for {year ? `FY ${year}` : "the year"} to estimate remaining material spend.</p>
+        </div>
+        <div role="group" aria-label="Forecast grouping" className="flex gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+          {([["category", "Category-wise"], ["polymer", "Polymer-wise"]] as const).map(([option, label]) => (
+            <button key={option} type="button" aria-pressed={view === option} onClick={() => setView(option)}
+              className="kj-focus-ring rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-600 hover:bg-white aria-pressed:bg-indigo-600 aria-pressed:text-white aria-pressed:hover:bg-indigo-600 dark:text-slate-300 dark:hover:bg-slate-700">
+              {label}
+            </button>
+          ))}
+        </div>
       </header>
       <dl className="grid gap-2 sm:grid-cols-3">
         {[
@@ -67,14 +80,15 @@ export default function FinanceInsights({ year, categories, prices, actualSpend,
         </div>)}
       </dl>
       <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
-        <table aria-label="Purchase plan and remaining quantities by category" className="w-full min-w-[850px] text-sm">
+        <table aria-label={`Purchase plan and remaining quantities by ${groupLabel.toLowerCase()}`} className="w-full min-w-[850px] text-sm">
           <thead className="bg-slate-50 text-xs text-slate-700 dark:bg-slate-800 dark:text-slate-200">
             <tr>
-              <th scope="col" className="px-3 py-2.5 text-left">EPR category</th>
+              <th scope="col" className="px-3 py-2.5 text-left">{groupLabel}</th>
               {["Purchased (MT)", "Full-year plan (MT)", "Recycled target", "Remaining recycled (MT)", "Remaining virgin (MT)", "Recycled rate / MT", "Virgin rate / MT"].map((label) => <th key={label} scope="col" className={cell}>{label}</th>)}
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-slate-700">
+            {!plans.length && <tr><td colSpan={8} className="p-4 text-sm text-slate-600 dark:text-slate-300">No {groupLabel.toLowerCase()} records available.</td></tr>}
             {plans.map(({ category, entered, invalid, forecast }) => (
               <tr key={category.name}>
                 <th scope="row" className="px-3 py-2.5 text-left font-semibold">{category.name}</th>
@@ -84,10 +98,10 @@ export default function FinanceInsights({ year, categories, prices, actualSpend,
                     aria-invalid={invalid} placeholder="MT" className={input} value={entered ?? ""}
                     onChange={(event) => {
                       const value = event.currentTarget.value;
-                      setPlan((previous) => ({ ...previous, [category.name]: value }));
+                      setPlansByView((previous) => ({ ...previous, [view]: { ...previous[view], [category.name]: value } }));
                     }} />
                 </td>
-                <td className={cell}>{category.targetPercent === null ? "—" : `${category.targetPercent}%`}</td>
+                <td className={cell}>{category.targetPercent === null ? "—" : `${quantity.format(category.targetPercent)}%`}</td>
                 <td className={cell}>{mt(forecast?.recycled ?? null)}</td>
                 <td className={cell}>{mt(forecast?.virgin ?? null)}</td>
                 <td className={cell}><RateComparison rate={weightedPrice(category.prices.recycled) ?? weightedPrice(prices.recycled)} increase={recycledPriceChange} /></td>
@@ -129,8 +143,9 @@ export default function FinanceInsights({ year, categories, prices, actualSpend,
         })}
       </div>
       <p className="text-xs text-slate-600 dark:text-slate-300">
-        Blank categories are excluded from remaining spend. Enter a plan for every category already purchased to see year-end spend.
-        Rates use recorded purchases for each category, with the overall rate as a fallback. Forecasts require a rate for each material still needed and a saved target for each category with remaining purchases.
+        Blank rows are excluded from remaining spend. Enter a plan for every row with recorded purchases to see year-end spend.
+        Rates use the selected grouping, with overall material rates as a fallback.
+        {view === "polymer" ? " Polymer targets are estimates weighted by the recorded EPR category mix. A target is unavailable without a usable purchase mix and matching category targets." : " Forecasts use the saved EPR category targets for the selected year."}
       </p>
       {!recordedSpendComplete && <p className="text-sm text-amber-800 dark:text-amber-200">Some recorded quantities have no valid rate. Recorded spend includes priced quantities only, and year-end spend is unavailable.</p>}
     </section>

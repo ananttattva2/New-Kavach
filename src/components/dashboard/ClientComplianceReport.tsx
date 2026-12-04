@@ -36,6 +36,8 @@ export function collectAudit(registration: IPiboRegistration, registrationId: st
   const total = emptyVolumes();
   const prices = emptyPrices();
   const categoryPrices = new Map<string, MaterialPrices>();
+  const polymerPrices = new Map<string, MaterialPrices>();
+  const polymerCategoryPurchases = new Map<string, Map<string, number>>();
   const componentsByGroup = {
     category: new Map<string, ComponentSpend[]>(),
     polymer: new Map<string, ComponentSpend[]>(),
@@ -139,18 +141,23 @@ export function collectAudit(registration: IPiboRegistration, registrationId: st
       const category = component?.categoryOfEpr?.trim() || "Unspecified";
       if (purchase) {
         const categoryBasis = categoryPrices.get(category) ?? emptyPrices();
+        const polymerBasis = polymerPrices.get(polymer) ?? emptyPrices();
         for (const [material, rawRate, quantity] of [
           ["recycled", purchase.recycledRate, volumes.recycled],
           ["virgin", purchase.virginRate, volumes.virgin],
         ] as const) {
           const rate = Number.parseFloat(rawRate ?? "");
           if (!Number.isFinite(rate) || rate < 0 || quantity <= 0) continue;
-          for (const basis of [prices[material], categoryBasis[material]]) {
+          for (const basis of [prices[material], categoryBasis[material], polymerBasis[material]]) {
             basis.quantity += quantity;
             basis.amount += quantity * rate;
           }
         }
         categoryPrices.set(category, categoryBasis);
+        polymerPrices.set(polymer, polymerBasis);
+        const mix = polymerCategoryPurchases.get(polymer) ?? new Map<string, number>();
+        mix.set(category, (mix.get(category) ?? 0) + volumes.purchase);
+        polymerCategoryPurchases.set(polymer, mix);
       }
       const industry = good.industryCategory?.trim() || "Unspecified";
       const detail: ComponentSpend = {
@@ -238,7 +245,7 @@ export function collectAudit(registration: IPiboRegistration, registrationId: st
       }),
     };
   });
-  return { total, groups, prices, categoryPrices, componentsByGroup, stateRows, supplierRows, purchaseRecords, skuDetails, skuCount: skuDetails.length, compliant, nonCompliant, suppliers: suppliers.size, registered, unregistered };
+  return { total, groups, prices, categoryPrices, polymerPrices, polymerCategoryPurchases, componentsByGroup, stateRows, supplierRows, purchaseRecords, skuDetails, skuCount: skuDetails.length, compliant, nonCompliant, suppliers: suppliers.size, registered, unregistered };
 }
 
 function addVolumes(total: Volumes, row: Volumes) {
@@ -322,6 +329,16 @@ export default function ClientComplianceReport({ registration, registrationId, c
     targetPercent: financeTargets.get(name) ?? null,
     prices: audit.categoryPrices.get(name) ?? emptyPrices(),
   }));
+  const financePolymers = [...groups.polymer].sort(([a], [b]) => a.localeCompare(b)).map(([name, volumes]) => {
+    const mixTarget = calculateUrepQuantities(audit.polymerCategoryPurchases.get(name) ?? [], urepTargets, basicInfo.financialYear);
+    return {
+      name,
+      purchased: volumes.purchase,
+      recycled: volumes.recycled,
+      targetPercent: mixTarget && volumes.purchase > 0 ? mixTarget.recycled / volumes.purchase * 100 : null,
+      prices: audit.polymerPrices.get(name) ?? emptyPrices(),
+    };
+  });
   const recordedSpendComplete = Math.abs(total.recycled - audit.prices.recycled.quantity) < 1e-6
     && Math.abs(total.virgin - audit.prices.virgin.quantity) < 1e-6;
   const hasPurchases = audit.purchaseRecords > 0;
@@ -505,7 +522,7 @@ export default function ClientComplianceReport({ registration, registrationId, c
                 totals={{ suppliers: audit.suppliers, skuCount: audit.skuCount, purchase: total.purchase, recycled: total.recycled, virgin: total.virgin }} />
             }><Breakdown label="State" rows={groups.state} showSuppliers hasPurchases={hasPurchases} /></Panel>
           </div>
-          <FinanceInsights key={registrationId} year={basicInfo.financialYear} categories={financeCategories}
+          <FinanceInsights key={registrationId} year={basicInfo.financialYear} categories={financeCategories} polymers={financePolymers}
             prices={audit.prices} actualSpend={hasPurchases || financeCategories.length ? audit.prices.recycled.amount + audit.prices.virgin.amount : null}
             recordedSpendComplete={recordedSpendComplete} />
         </>}
