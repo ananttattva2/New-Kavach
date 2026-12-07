@@ -2,6 +2,7 @@ import Breadcrumb from "@/components/dashboard/Breadcrumb";
 import PlasticWasteClientList, { type PlasticWasteClientSummary } from "@/components/dashboard/PlasticWasteClientList";
 import SupplierProductComplianceList from "@/components/dashboard/SupplierProductComplianceList";
 import { requireNavigationAccess } from "@/lib/auth";
+import { normalizeCompanyName } from "@/lib/company-identity";
 import { clientVisibilityFilter, hasPermission } from "@/lib/permissions";
 import { supplierPlantIds } from "@/lib/supplier-scoping";
 import { connectToDatabase } from "@/lib/mongodb";
@@ -22,7 +23,9 @@ export default async function PlasticWasteClientsPage() {
     ],
   };
 
-  const registrations = await PiboRegistration.find(query).sort({ updatedAt: -1 }).lean();
+  const registrations = await PiboRegistration.find(query)
+    .sort(isSupplier ? { updatedAt: -1 } : { "basicInfo.financialYear": -1, updatedAt: -1, _id: 1 })
+    .lean();
 
   if (isSupplier) {
     const records = registrations.flatMap((registration) => {
@@ -50,6 +53,10 @@ export default async function PlasticWasteClientsPage() {
 
   const clients: PlasticWasteClientSummary[] = registrations.map((registration) => ({
     id: String(registration._id),
+    companyGroup: JSON.stringify([
+      registration.createdBy,
+      normalizeCompanyName(registration.basicInfo.legalName) || String(registration._id),
+    ]),
     legalName: registration.basicInfo.legalName,
     tradeName: registration.basicInfo.tradeName,
     entityType: registration.basicInfo.piboCategory,
@@ -57,7 +64,7 @@ export default async function PlasticWasteClientsPage() {
     contactName: registration.basicInfo.coordinatingName || registration.basicInfo.authorisedName,
     contactEmail: registration.basicInfo.coordinatingEmail || registration.basicInfo.authorisedEmail,
     contactPhone: registration.basicInfo.coordinatingPhone || registration.basicInfo.authorisedPhone,
-    state: registration.address?.registered.state || registration.address?.communication.state || "",
+    state: registration.address?.registered?.state || registration.address?.communication?.state || "",
     status: registration.status ?? "draft",
     updatedDate: registration.updatedAt.toISOString().slice(0, 10),
   }));

@@ -28,6 +28,42 @@ function invalidRegistrationId(registrationId: string) {
   return !isValidObjectId(registrationId);
 }
 
+export async function DELETE(_request: Request, { params }: RouteContext) {
+  const session = await getSession();
+  if (!session) {
+    return NextResponse.json({ error: "Sign in to delete this registration." }, { status: 401 });
+  }
+  if (!hasPermission(session.permissions, "clients.manage")) {
+    return NextResponse.json({ error: "You do not have permission to delete client registrations." }, { status: 403 });
+  }
+
+  const { registrationId } = await params;
+  if (invalidRegistrationId(registrationId)) {
+    return NextResponse.json({ error: "This registration could not be found." }, { status: 404 });
+  }
+
+  const visibility = clientVisibilityFilter(session.role, session.sub);
+  try {
+    await connectToDatabase();
+    const registration = await PiboRegistration.findOneAndDelete({
+      _id: registrationId,
+      ...visibility,
+      wasteModule: { $in: ["plastic-waste", null] },
+    }).select("_id").lean();
+
+    if (!registration && await PiboRegistration.exists({ _id: registrationId })) {
+      return NextResponse.json({ error: "This registration could not be found." }, { status: 404 });
+    }
+
+    // Keep cleanup retryable if deletion succeeded but removing the files failed.
+    await PiboRegistrationFile.deleteMany({ registrationId, ...visibility });
+    return new Response(null, { status: 204 });
+  } catch (error) {
+    console.error("PIBO registration deletion failed:", error);
+    return NextResponse.json({ error: "Could not finish deleting this registration. Please retry." }, { status: 500 });
+  }
+}
+
 function getReferencedFileIds(documents: PiboDocumentsData, consents: PiboConsentData | null) {
   return [...new Set([
     ...documents.certificates.map((certificate) => certificate.fileId),
